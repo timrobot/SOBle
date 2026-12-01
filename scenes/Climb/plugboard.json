@@ -1,84 +1,137 @@
 {
-  "connectivity": "ble",
-  "microcontrollers": {
-    "0": {
-      "motor_control": {
-        "type": "outgoing",
-        "cmdid": 0,
-        "body": {
-          "front_left_mecanum_wheel": {
-            "dtype": "int8",
-            "min_limit": -100,
-            "max_limit": 100
-          },
-          "front_right_mecanum_wheel": {
-            "dtype": "int8",
-            "min_limit": -100,
-            "max_limit": 100
-          },
-          "rear_left_mecanum_wheel": {
-            "dtype": "int8",
-            "min_limit": -100,
-            "max_limit": 100
-          },
-          "rear_right_mecanum_wheel": {
-            "dtype": "int8",
-            "min_limit": -100,
-            "max_limit": 100
-          },
-          "J1": {
-            "dtype": "uint16",
-            "min_limit": 981,
-            "max_limit": 3029
-          },
-          "J2": {
-            "dtype": "uint16",
-            "min_limit": 1207,
-            "max_limit": 3084
-          },
-          "J3": {
-            "dtype": "uint16",
-            "min_limit": 1070,
-            "max_limit": 2834
+  "entities": {
+    "front_left_wheel": {
+      "type": "rotary_velocity_actuator",
+      "min_limit": -7.854,
+      "max_limit": 7.854,
+      "show_ui": false,
+      "communicate": true,
+      "microcontroller": 0,
+      "invert": false,
+      "int8_range": "100"
+    },
+    "front_right_wheel": {
+      "type": "rotary_velocity_actuator",
+      "min_limit": -7.854,
+      "max_limit": 7.854,
+      "show_ui": false,
+      "communicate": true,
+      "microcontroller": 0,
+      "invert": false,
+      "int8_range": "100"
+    },
+    "rear_left_wheel": {
+      "type": "rotary_velocity_actuator",
+      "min_limit": -7.854,
+      "max_limit": 7.854,
+      "show_ui": false,
+      "communicate": true,
+      "microcontroller": 0,
+      "invert": false,
+      "int8_range": "100"
+    },
+    "rear_right_wheel": {
+      "type": "rotary_velocity_actuator",
+      "min_limit": -7.854,
+      "max_limit": 7.854,
+      "show_ui": false,
+      "communicate": true,
+      "microcontroller": 0,
+      "invert": false,
+      "int8_range": "100"
+    },
+    "J1": {
+      "type": "rotary_position_actuator",
+      "direct_control": false,
+      "communicate_in": true,
+      "communicate_out": true,
+      "microcontroller": 0,
+      "format": "uint16_12",
+      "invert": false,
+      "zero_offset": 0,
+      "min_limit": 981,
+      "max_limit": 3029,
+      "secondary": {
+        "enabled": true,
+        "format": "int32_32"
+      }
+    },
+    "J2": {
+      "type": "rotary_position_actuator",
+      "direct_control": false,
+      "communicate_in": true,
+      "communicate_out": true,
+      "microcontroller": 0,
+      "format": "uint16_12",
+      "invert": true,
+      "zero_offset": 0,
+      "min_limit": 1207,
+      "max_limit": 3084,
+      "secondary": {
+        "enabled": true,
+        "format": "int32_32"
+      }
+    },
+    "J3": {
+      "type": "rotary_position_actuator",
+      "direct_control": false,
+      "communicate_in": true,
+      "communicate_out": true,
+      "microcontroller": 0,
+      "format": "uint16_12",
+      "invert": false,
+      "zero_offset": 0,
+      "min_limit": 1070,
+      "max_limit": 2834,
+      "secondary": {
+        "enabled": true,
+        "format": "int32_32"
+      }
+    },
+    "Height": {
+      "type": "virtual",
+      "min_limit": 2.0,
+      "max_limit": 14.0,
+      "communicate_out": false,
+      "microcontroller": 0,
+      "format": "uint16_12"
+    },
+    "Forward": {
+      "type": "virtual",
+      "min_limit": 0.0,
+      "max_limit": 8.0,
+      "communicate_out": false,
+      "microcontroller": 0,
+      "format": "uint16_12"
+    }
+  },
+  "communication": {
+    "connectivity": "ble",
+    "microcontrollers": {
+      "0": {
+        "tx": {
+          "type": "outgoing",
+          "cmdid": 0,
+          "bit_layout": {
+            "front_left_wheel": [0, 7],
+            "front_right_wheel": [8, 15],
+            "rear_left_wheel": [16, 23],
+            "rear_right_wheel": [24, 31],
+            "J1": [32, 43],
+            "J2": [48, 59],
+            "J3": [64, 75]
           }
-        }
-      },
-      "sensor_data": {
-        "type": "incoming",
-        "responseid": 0,
-        "body": {
-          "J1": {
-            "dtype": "uint16",
-            "count": 1,
-            "min_limit": 981,
-            "max_limit": 3029
-          },
-          "J2": {
-            "dtype": "uint16",
-            "count": 1,
-            "min_limit": 1207,
-            "max_limit": 3084
-          },
-          "J3": {
-            "dtype": "uint16",
-            "count": 1,
-            "min_limit": 1070,
-            "max_limit": 2834
-          },
-          "J1_secondary": {
-            "dtype": "int32",
-            "min_limit": -2147483648,
-            "max_limit": 2147483647
-          },
-          "J2_secondary": {
-            "dtype": "int32",
-            "min_limit": -2147483648,
-            "max_limit": 2147483647
-          },
-          "J3_secondary": {
-            "dtype": "int32",
-            "min_limit": -2147483648,
-            "max_limit": 2147483647
+        },
+        "rx": {
+          "type": "incoming",
+          "responseid": 0,
+          "bit_layout": {
+            "J1": [0, 11],
+            "J2": [16, 27],
+            "J3": [32, 43],
+            "J1_secondary": [48, 79],
+            "J2_secondary": [80, 111],
+            "J3_secondary": [112, 143]
           }
         }
       }
@@ -88,10 +141,10 @@
     "climb": {
       "enabled": true,
       "input_output": [
-        "front_left_mecanum_wheel",
-        "front_right_mecanum_wheel",
-        "rear_left_mecanum_wheel",
-        "rear_right_mecanum_wheel",
+        "front_left_wheel",
+        "front_right_wheel",
+        "rear_left_wheel",
+        "rear_right_wheel",
         "J1",
         "J2",
         "J3"
@@ -101,107 +154,14 @@
       "gauge": {
         "height": {
           "type": "position",
-          "displayMode": "slider",
           "min_limit": 2.05,
           "max_limit": 10.4
         },
         "forward": {
           "type": "position",
-          "displayMode": "slider",
           "min_limit": 1.07,
-          "max_limit": 11.66
+          "max_limit": 10.6
         }
-      }
-    }
-  },
-  "interface": {
-    "control": {
-      "front_left_mecanum_wheel": {
-        "type": "velocity",
-        "min_limit": -7.854,
-        "max_limit": 7.854,
-        "showVelocityReading": false
-      },
-      "front_right_mecanum_wheel": {
-        "type": "velocity",
-        "min_limit": -7.854,
-        "max_limit": 7.854,
-        "showVelocityReading": false
-      },
-      "rear_left_mecanum_wheel": {
-        "type": "velocity",
-        "min_limit": -7.854,
-        "max_limit": 7.854,
-        "showVelocityReading": false
-      },
-      "rear_right_mecanum_wheel": {
-        "type": "velocity",
-        "min_limit": -7.854,
-        "max_limit": 7.854,
-        "showVelocityReading": false
-      },
-      "J1": {
-        "type": "position",
-        "min_limit": -90,
-        "max_limit": 90,
-        "displayStyle": "dial",
-        "secondary": {
-          "name": "J1_secondary"
-        }
-      },
-      "J2": {
-        "type": "position",
-        "min_limit": 0,
-        "max_limit": 165,
-        "invert": true,
-        "displayStyle": "dial",
-        "secondary": {
-          "name": "J2_secondary"
-        }
-      },
-      "J3": {
-        "type": "position",
-        "min_limit": 0,
-        "max_limit": 155,
-        "displayStyle": "dial",
-        "secondary": {
-          "name": "J3_secondary"
-        }
-      }
-    },
-    "sensors": {
-      "step_1_pad": {
-        "ignore": true
-      },
-      "step_2_pad": {
-        "ignore": true
-      },
-      "step_3_pad": {
-        "ignore": true
-      },
-      "step_4_pad": {
-        "ignore": true
-      },
-      "step_5_pad": {
-        "ignore": true
-      },
-      "step_6_pad": {
-        "ignore": true
-      },
-      "step_7_pad": {
-        "ignore": true
-      },
-      "step_8_pad": {
-        "ignore": true
-      },
-      "step_9_pad": {
-        "ignore": true
-      },
-      "goal_pad": {
-        "ignore": true
-      },
-      "foot_bottom": {
-        "ignore": true
       }
     }
   }

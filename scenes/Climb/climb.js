@@ -5,7 +5,7 @@
  *   generic / steam: lx / ly / rx → four 45° omni wheels.
  *   mobile:          -ly forward, lx yaw right → differential drive.
  * Buttons (climb.py 1–4):
- *   a → height 10.4 in   b → forward 11.66 in (+60 rpm wheels if height > 5 in)
+ *   a → height 10.4 in   b → forward 10.6 in (+60 rpm wheels if height > 5 in)
  *   y → height 2.05 in   x → forward 1.07 in (−60 rpm wheels if height > 5 in)
  *
  * Runs at the 10 Hz (`LIFT_DT = 0.1 s`) motor_control plan rate (matching
@@ -13,6 +13,9 @@
  * linearly ramped between 10 Hz packets at the physics / firmware rate.
  * Pressing a/b/y/x immediately switches the active target (no settle tolerance
  * or latch wait), holding the other axis at its current commanded value.
+ *
+ * Height and forward paths use the closed-form inverse Jacobian from
+ * stair_climber/model.md (`jacobian_joint_rates` + `scale_joint_rates`).
  */
 
 const INCH = 0.0254;
@@ -23,7 +26,7 @@ const REACH_LIMIT_IN = 14.8;
 
 const CLIMB_HEIGHT_IN = 10.4;
 const KEY3_HEIGHT_IN = 2.05;
-const KEY2_FORWARD_IN = 11.66;
+const KEY2_FORWARD_IN = 10.6;
 const HOME_FORWARD_IN = 1.07;
 const WHEEL_ROLL_MIN_HEIGHT_IN = 5.0;
 
@@ -33,14 +36,10 @@ const WHEEL_RAD_S = (WHEEL_RPM * 2 * Math.PI) / 60;
 const KEY2_WHEEL = (60 * 2 * Math.PI) / 60;
 const KEY4_WHEEL = (-60 * 2 * Math.PI) / 60;
 
-/** 10 Hz plan interval and leg speed caps (matching env.py: 15, 15, 20 rpm). */
+/** 10 Hz plan interval; J1/J2/J3 all capped at 15 rpm (matching env.py). */
 const LIFT_DT = 0.1;
-const J1_MAX_RPM = 15;
-const J2_MAX_RPM = 15;
-const J3_MAX_RPM = 20;
-const CAP_J1_DEG = ((J1_MAX_RPM * 360) / 60) * LIFT_DT; // 9.0° per 0.1 s
-const CAP_J2_DEG = ((J2_MAX_RPM * 360) / 60) * LIFT_DT; // 9.0° per 0.1 s
-const CAP_J3_DEG = ((J3_MAX_RPM * 360) / 60) * LIFT_DT; // 12.0° per 0.1 s
+const LEG_MAX_RPM = [15, 15, 15];
+const LEG_MAX_OMEGA = LEG_MAX_RPM.map((rpm) => (rpm * 2 * Math.PI) / 60);
 
 const J1_MIN_DEG = -90;
 const J1_MAX_DEG = 90;
@@ -58,16 +57,9 @@ const J2_MIN_RAD = J2_MIN_DEG * RAD;
 const J2_MAX_RAD = J2_MAX_DEG * RAD;
 const J3_MIN_RAD = J3_MIN_DEG * RAD;
 const J3_MAX_RAD = J3_MAX_DEG * RAD;
-const CAP_J1_RAD = CAP_J1_DEG * RAD;
-const CAP_J2_RAD = CAP_J2_DEG * RAD;
-const CAP_J3_RAD = CAP_J3_DEG * RAD;
 
 function clamp(v, lo, hi) {
   return Math.min(hi, Math.max(lo, v));
-}
-
-function rateLimit(cur, tgt, maxStep) {
-  return cur + clamp(tgt - cur, -maxStep, maxStep);
 }
 
 function ankleDropIn(heightIn) {
@@ -157,110 +149,72 @@ function padPressed(gamepad, name) {
   return (gamepad?.[name] ?? 0) > 0.5;
 }
 
-function closestOption(options, hint, lo, hi) {
-  const legal = options.filter((q) => q >= lo - 1e-9 && q <= hi + 1e-9);
-  const pool = legal.length ? legal : options;
-  let best = pool[0];
-  let bestDist = Math.abs(best - hint);
-  for (let i = 1; i < pool.length; i += 1) {
-    const d = Math.abs(pool[i] - hint);
-    if (d < bestDist) {
-      bestDist = d;
-      best = pool[i];
-    }
-  }
-  return best;
+/**
+ * Relative joint rates from ankle velocity in the model.md frame.
+ * Frame: +x forward, +y down (drop). Joints are θ₀₁, θ₁₂, θ₂₃ = q1, q2, q3.
+ * Exact port of env.py:jacobian_joint_rates.
+ */
+function jacobianJointRates(q1, q2, q3, dx, dy) {
+  const s12 = Math.sin(q2);
+  if (Math.abs(s12) < 1e-9) return [0, 0, 0];
+  const bCs = L1 * L2 * s12;
+  const dTheta12 = (
+    -(L2 * Math.cos(q3) + L1 * Math.cos(q2 + q3)) / bCs * dx
+    - (L2 * Math.sin(q3) + L1 * Math.sin(q2 + q3)) / bCs * dy
+  );
+  const dTheta23 = (
+    Math.cos(q2 + q3) / (L2 * s12) * dx
+    + Math.sin(q2 + q3) / (L2 * s12) * dy
+  );
+  const dTheta01 = -dTheta12 - dTheta23;
+  return [dTheta01, dTheta12, dTheta23];
 }
 
-/** Knee angle (rad) that puts the ankle at horizontal position x for this hip angle. */
-function q2ForAnkleX(q1, x, hint) {
-  const cosine = -(x + L1 * Math.cos(q1)) / L2;
-  if (cosine < -1 - 1e-9 || cosine > 1 + 1e-9) return null;
-  const angle = Math.acos(clamp(cosine, -1, 1));
-  return closestOption([angle - q1, -angle - q1], hint, J2_MIN_RAD, J2_MAX_RAD);
-}
-
-/** Hip angle (rad) that puts the ankle at horizontal position x for this knee angle. */
-function q1ForAnkleX(q2, x, hint) {
-  const along = L1 + L2 * Math.cos(q2);
-  const across = L2 * Math.sin(q2);
-  const radius = Math.hypot(along, across);
-  if (radius < 1e-12 || Math.abs(x) > radius + 1e-9) return null;
-  const phase = Math.atan2(-along, across);
-  const base = Math.asin(clamp(x / radius, -1, 1));
-  const options = [];
-  for (let q1 of [base - phase, Math.PI - base - phase]) {
-    while (q1 - hint > Math.PI) q1 -= 2 * Math.PI;
-    while (hint - q1 > Math.PI) q1 += 2 * Math.PI;
-    options.push(q1);
-  }
-  return closestOption(options, hint, J1_MIN_RAD, J1_MAX_RAD);
+/** Map relative rates to rad/s so the peak |rate| hits that joint's RPM cap. */
+function scaleJointRates(dTheta) {
+  let peak = 0;
+  for (const delta of dTheta) peak = Math.max(peak, Math.abs(delta));
+  if (peak < 1e-12) return [0, 0, 0];
+  return dTheta.map((delta, i) => (delta / peak) * LEG_MAX_OMEGA[i]);
 }
 
 /**
- * Joint step over LIFT_DT (0.1 s) that moves the ankle straight up or down
- * while holding ankle x fixed (exact port of env.py:lift_step).
+ * Joint rates (rad/s) for the next LIFT_DT of a straight ankle move.
+ * Exact port of env.py:_path_rates — inverse-Jacobian rates scaled to the RPM
+ * cap, then slowed if the remaining Cartesian step finishes sooner than LIFT_DT.
  */
-function liftStepDeg(j1Deg, j2Deg, j3Deg, targetH, targetF) {
-  const q1 = j1Deg * RAD;
-  const q2 = j2Deg * RAD;
-  const q3 = j3Deg * RAD;
-  const xGoal = -targetF * INCH;
-  const [q1Target, q2Target] = legJointsRad(targetH, targetF);
-
-  let dq1 = clamp(q1Target - q1, -CAP_J1_RAD, CAP_J1_RAD);
-  let dq2 = clamp(q2Target - q2, -CAP_J2_RAD, CAP_J2_RAD);
-  if (Math.abs(anklePosRad(q1 + dq1, q2 + dq2).x - xGoal) > 1e-6) {
-    const q2Hit = q2ForAnkleX(q1 + dq1, xGoal, q2 + dq2);
-    if (q2Hit != null && Math.abs(q2Hit - q2) <= CAP_J2_RAD + 1e-12) {
-      dq2 = q2Hit - q2;
-    } else {
-      const q1Hit = q1ForAnkleX(q2 + dq2, xGoal, q1 + dq1);
-      if (q1Hit != null) {
-        dq1 = clamp(q1Hit - q1, -CAP_J1_RAD, CAP_J1_RAD);
-      }
-    }
-  }
-  const n1 = clamp(q1 + dq1, J1_MIN_RAD, J1_MAX_RAD);
-  const n2 = clamp(q2 + dq2, J2_MIN_RAD, J2_MAX_RAD);
-  const q3Next = clamp(Math.PI - n1 - n2, J3_MIN_RAD, J3_MAX_RAD);
-  const n3 = clamp(q3 + clamp(q3Next - q3, -CAP_J3_RAD, CAP_J3_RAD), J3_MIN_RAD, J3_MAX_RAD);
-  return { j1: n1 * DEG, j2: n2 * DEG, j3: n3 * DEG };
-}
-
-/**
- * Joint step over LIFT_DT (0.1 s) that slides the ankle horizontally at constant
- * drop using the ankle velocity Jacobian (exact port of env.py:horizontal_step).
- */
-function horizontalStepDeg(j1Deg, j2Deg, j3Deg, targetH, targetF) {
-  const q1 = j1Deg * RAD;
-  const q2 = j2Deg * RAD;
-  const q3 = j3Deg * RAD;
+function pathRatesRad(q1, q2, q3, targetH, targetF) {
+  const { x, z } = anklePosRad(q1, q2);
   const xGoal = -targetF * INCH;
   const zGoal = -ankleDropIn(targetH) * INCH;
-
-  const { x, z } = anklePosRad(q1, q2);
-  const s = Math.sin(q1 + q2);
-  const c = Math.cos(q1 + q2);
-  const det = L2 * (z * c - x * s);
+  // model.md +y is drop (down), so y = -z.
   const dx = xGoal - x;
-  const dz = zGoal - z;
-
-  let dq1 = 0;
-  let dq2 = 0;
-  if (Math.abs(det) >= 1e-9) {
-    dq1 = ((-L2 * c) * dx - (L2 * s) * dz) / det;
-    dq2 = (-x * dx - z * dz) / det;
-    let scale = 1;
-    if (Math.abs(dq1) > CAP_J1_RAD) scale = Math.min(scale, CAP_J1_RAD / Math.abs(dq1));
-    if (Math.abs(dq2) > CAP_J2_RAD) scale = Math.min(scale, CAP_J2_RAD / Math.abs(dq2));
-    dq1 *= scale;
-    dq2 *= scale;
+  const dy = (-zGoal) - (-z);
+  if (Math.abs(dx) < 1e-9 && Math.abs(dy) < 1e-9) return [0, 0, 0];
+  const dTheta = jacobianJointRates(q1, q2, q3, dx, dy);
+  const omega = scaleJointRates(dTheta);
+  const finish = dTheta.map((delta) => delta / LIFT_DT);
+  let scale = 1;
+  for (let i = 0; i < omega.length; i += 1) {
+    if (Math.abs(omega[i]) > Math.abs(finish[i]) && Math.abs(finish[i]) > 1e-12) {
+      scale = Math.min(scale, Math.abs(finish[i]) / Math.abs(omega[i]));
+    }
   }
-  const n1 = clamp(q1 + dq1, J1_MIN_RAD, J1_MAX_RAD);
-  const n2 = clamp(q2 + dq2, J2_MIN_RAD, J2_MAX_RAD);
-  const q3Next = clamp(Math.PI - n1 - n2, J3_MIN_RAD, J3_MAX_RAD);
-  const n3 = clamp(q3 + clamp(q3Next - q3, -CAP_J3_RAD, CAP_J3_RAD), J3_MIN_RAD, J3_MAX_RAD);
+  return omega.map((rate) => rate * scale);
+}
+
+/**
+ * Advance commanded joints by one LIFT_DT using closed-form path rates.
+ * Returns degrees (interface space).
+ */
+function pathStepDeg(j1Deg, j2Deg, j3Deg, targetH, targetF) {
+  const q1 = j1Deg * RAD;
+  const q2 = j2Deg * RAD;
+  const q3 = j3Deg * RAD;
+  const [w1, w2, w3] = pathRatesRad(q1, q2, q3, targetH, targetF);
+  const n1 = clamp(q1 + w1 * LIFT_DT, J1_MIN_RAD, J1_MAX_RAD);
+  const n2 = clamp(q2 + w2 * LIFT_DT, J2_MIN_RAD, J2_MAX_RAD);
+  const n3 = clamp(q3 + w3 * LIFT_DT, J3_MIN_RAD, J3_MAX_RAD);
   return { j1: n1 * DEG, j2: n2 * DEG, j3: n3 * DEG };
 }
 
@@ -274,47 +228,45 @@ function pathArrived(j1Deg, j2Deg, targetH, targetF) {
 function omniWheels(gamepad) {
   if (!gamepad) {
     return {
-      front_left_mecanum_wheel: 0,
-      front_right_mecanum_wheel: 0,
-      rear_left_mecanum_wheel: 0,
-      rear_right_mecanum_wheel: 0,
+      front_left_wheel: 0,
+      front_right_wheel: 0,
+      rear_left_wheel: 0,
+      rear_right_wheel: 0,
     };
   }
   const lx = gamepad.lx ?? 0;
   const fwd = -(gamepad.ly ?? 0);
   // Virtual mobile gamepad (no right stick): -ly = forward, lx = yaw turn (right = CW).
-  // In scene.xml, *_left wheels sit at y = -0.1397 (physical right) and *_right at y = +0.1397 (physical left).
   if ('screenx' in gamepad && !('rx' in gamepad)) {
     const rightSide = clamp((fwd - lx) * WHEEL_RAD_S, -WHEEL_RAD_S, WHEEL_RAD_S);
     const leftSide = clamp((fwd + lx) * WHEEL_RAD_S, -WHEEL_RAD_S, WHEEL_RAD_S);
     return {
-      front_left_mecanum_wheel: rightSide,
-      front_right_mecanum_wheel: leftSide,
-      rear_left_mecanum_wheel: rightSide,
-      rear_right_mecanum_wheel: leftSide,
+      front_left_wheel: leftSide,
+      front_right_wheel: rightSide,
+      rear_left_wheel: leftSide,
+      rear_right_wheel: rightSide,
     };
   }
   const rx = gamepad.rx ?? 0;
   return {
-    front_left_mecanum_wheel: clamp((lx + fwd + rx) * WHEEL_RAD_S, -WHEEL_RAD_S, WHEEL_RAD_S),
-    front_right_mecanum_wheel: clamp((-lx + fwd - rx) * WHEEL_RAD_S, -WHEEL_RAD_S, WHEEL_RAD_S),
-    rear_left_mecanum_wheel: clamp((-lx + fwd + rx) * WHEEL_RAD_S, -WHEEL_RAD_S, WHEEL_RAD_S),
-    rear_right_mecanum_wheel: clamp((lx + fwd - rx) * WHEEL_RAD_S, -WHEEL_RAD_S, WHEEL_RAD_S),
+    front_left_wheel: clamp((lx + fwd + rx) * WHEEL_RAD_S, -WHEEL_RAD_S, WHEEL_RAD_S),
+    front_right_wheel: clamp((-lx + fwd - rx) * WHEEL_RAD_S, -WHEEL_RAD_S, WHEEL_RAD_S),
+    rear_left_wheel: clamp((-lx + fwd + rx) * WHEEL_RAD_S, -WHEEL_RAD_S, WHEEL_RAD_S),
+    rear_right_wheel: clamp((lx + fwd - rx) * WHEEL_RAD_S, -WHEEL_RAD_S, WHEEL_RAD_S),
   };
 }
 
 function tankWheels(cmd) {
   const v = clamp(cmd, -WHEEL_RAD_S, WHEEL_RAD_S);
   return {
-    front_left_mecanum_wheel: v,
-    front_right_mecanum_wheel: v,
-    rear_left_mecanum_wheel: v,
-    rear_right_mecanum_wheel: v,
+    front_left_wheel: v,
+    front_right_wheel: v,
+    rear_left_wheel: v,
+    rear_right_wheel: v,
   };
 }
 
 let mode = 'neutral';
-let axis = null;
 let targetHeight = null;
 let targetForward = null;
 let prevPad = { a: false, b: false, y: false, x: false };
@@ -323,10 +275,9 @@ let cmdJ1 = null;
 let cmdJ2 = null;
 let cmdJ3 = null;
 
-function startCommand(nextMode, nextAxis, nextH, nextF, curH, curF) {
+function startCommand(nextMode, nextH, nextF, curH, curF) {
   const [clampedH, clampedF] = approach(nextH, nextF, curH, curF);
   mode = nextMode;
-  axis = nextAxis;
   targetHeight = clampedH;
   targetForward = clampedF;
 }
@@ -352,10 +303,10 @@ export function step(input_output, _input, _iface, gamepad) {
   const x = padPressed(gamepad, 'x');
 
   // Immediate state switching on button press — no settle tolerance or latch lock.
-  if (a && !prevPad.a) startCommand('a', 'height', CLIMB_HEIGHT_IN, curF, curH, curF);
-  else if (b && !prevPad.b) startCommand('b', 'forward', curH, KEY2_FORWARD_IN, curH, curF);
-  else if (y && !prevPad.y) startCommand('y', 'height', KEY3_HEIGHT_IN, curF, curH, curF);
-  else if (x && !prevPad.x) startCommand('x', 'forward', curH, HOME_FORWARD_IN, curH, curF);
+  if (a && !prevPad.a) startCommand('a', CLIMB_HEIGHT_IN, curF, curH, curF);
+  else if (b && !prevPad.b) startCommand('b', curH, KEY2_FORWARD_IN, curH, curF);
+  else if (y && !prevPad.y) startCommand('y', KEY3_HEIGHT_IN, curF, curH, curF);
+  else if (x && !prevPad.x) startCommand('x', curH, HOME_FORWARD_IN, curH, curF);
   prevPad = { a, b, y, x };
 
   let legMoving = false;
@@ -363,22 +314,20 @@ export function step(input_output, _input, _iface, gamepad) {
     if (!pathArrived(cmdJ1, cmdJ2, targetHeight, targetForward)) {
       const prevJ1 = cmdJ1;
       const prevJ2 = cmdJ2;
-      const planned = axis === 'height'
-        ? liftStepDeg(cmdJ1, cmdJ2, cmdJ3, targetHeight, targetForward)
-        : horizontalStepDeg(cmdJ1, cmdJ2, cmdJ3, targetHeight, targetForward);
+      const planned = pathStepDeg(cmdJ1, cmdJ2, cmdJ3, targetHeight, targetForward);
       cmdJ1 = planned.j1;
       cmdJ2 = planned.j2;
       cmdJ3 = planned.j3;
       legMoving = Math.abs(cmdJ1 - prevJ1) > 1e-4 || Math.abs(cmdJ2 - prevJ2) > 1e-4;
     } else {
-      // Arrived on commanded stance: hold J1/J2 and smoothly finish keeping foot level.
-      cmdJ3 = rateLimit(cmdJ3, planarJ3Deg(cmdJ1, cmdJ2), CAP_J3_DEG);
+      // Arrived: hold J1/J2 and keep foot level on the parallel-body constraint.
+      cmdJ3 = planarJ3Deg(cmdJ1, cmdJ2);
     }
   } else {
-    // Neutral: track measured J1/J2 and smoothly align J3 toward level foot (no snap).
+    // Neutral: track measured J1/J2 and align J3 toward level foot.
     cmdJ1 = sensJ1;
     cmdJ2 = sensJ2;
-    cmdJ3 = rateLimit(sensJ3, planarJ3Deg(sensJ1, sensJ2), CAP_J3_DEG);
+    cmdJ3 = planarJ3Deg(sensJ1, sensJ2);
   }
 
   const stickActive = Math.abs(gamepad?.lx ?? 0) > 0.05
