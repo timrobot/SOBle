@@ -1,0 +1,155 @@
+{
+  "entities": {
+    "front_left_mecanum_wheel": {
+      "type": "rotary_velocity_actuator",
+      "min_limit": -7.854,
+      "max_limit": 7.854,
+      "show_ui": false,
+      "communicate": true,
+      "microcontroller": 0,
+      "invert": false,
+      "int8_range": "100"
+    },
+    "front_right_mecanum_wheel": {
+      "type": "rotary_velocity_actuator",
+      "min_limit": -7.854,
+      "max_limit": 7.854,
+      "show_ui": false,
+      "communicate": true,
+      "microcontroller": 0,
+      "invert": false,
+      "int8_range": "100"
+    },
+    "rear_left_mecanum_wheel": {
+      "type": "rotary_velocity_actuator",
+      "min_limit": -7.854,
+      "max_limit": 7.854,
+      "show_ui": false,
+      "communicate": true,
+      "microcontroller": 0,
+      "invert": false,
+      "int8_range": "100"
+    },
+    "rear_right_mecanum_wheel": {
+      "type": "rotary_velocity_actuator",
+      "min_limit": -7.854,
+      "max_limit": 7.854,
+      "show_ui": false,
+      "communicate": true,
+      "microcontroller": 0,
+      "invert": false,
+      "int8_range": "100"
+    },
+    "S1": {
+      "type": "slide_velocity_actuator",
+      "min_limit": -0.15,
+      "max_limit": 0.15,
+      "show_ui": true,
+      "communicate": true,
+      "microcontroller": 0,
+      "invert": false,
+      "int8_range": "100",
+      "stroke_min": 0.11,
+      "stroke_max": 0.21,
+      "homing_offset": 0.1125
+    },
+    "S2": {
+      "type": "slide_velocity_actuator",
+      "min_limit": -0.15,
+      "max_limit": 0.15,
+      "show_ui": true,
+      "communicate": true,
+      "microcontroller": 0,
+      "invert": false,
+      "int8_range": "100",
+      "stroke_min": 0.11,
+      "stroke_max": 0.21,
+      "homing_offset": 0.1324
+    },
+    "S3": {
+      "type": "slide_velocity_actuator",
+      "min_limit": -0.15,
+      "max_limit": 0.15,
+      "show_ui": true,
+      "communicate": true,
+      "microcontroller": 0,
+      "invert": false,
+      "int8_range": "100",
+      "stroke_min": 0.11,
+      "stroke_max": 0.16,
+      "homing_offset": 0.11
+    },
+    "J1": {
+      "type": "rotary_encoder",
+      "communicate": true,
+      "microcontroller": 0,
+      "format": "uint16_12",
+      "invert": false,
+      "zero_offset": 0,
+      "min_limit": 0,
+      "max_limit": 4095
+    },
+    "J2": {
+      "type": "rotary_encoder",
+      "communicate": true,
+      "microcontroller": 0,
+      "format": "uint16_12",
+      "invert": false,
+      "zero_offset": 0,
+      "min_limit": 0,
+      "max_limit": 4095
+    },
+    "J3": {
+      "type": "rotary_encoder",
+      "communicate": true,
+      "microcontroller": 0,
+      "format": "uint16_12",
+      "invert": false,
+      "zero_offset": 0,
+      "min_limit": 0,
+      "max_limit": 4095
+    }
+  },
+  "communication": {
+    "connectivity": "ble",
+    "microcontrollers": {
+      "0": {
+        "tx": {
+          "type": "outgoing",
+          "cmdid": 0,
+          "bit_layout": {
+            "front_left_mecanum_wheel": [0, 7],
+            "front_right_mecanum_wheel": [8, 15],
+            "rear_left_mecanum_wheel": [16, 23],
+            "rear_right_mecanum_wheel": [24, 31],
+            "S1": [32, 39],
+            "S2": [40, 47],
+            "S3": [48, 55]
+          }
+        },
+        "rx": {
+          "type": "incoming",
+          "responseid": 0,
+          "bit_layout": {
+            "J1": [0, 11],
+            "J2": [16, 27],
+            "J3": [32, 43]
+          }
+        }
+      }
+    }
+  },
+  "skills": {
+    "drive": {
+      "enabled": true,
+      "input_output": [
+        "front_left_mecanum_wheel",
+        "front_right_mecanum_wheel",
+        "rear_left_mecanum_wheel",
+        "rear_right_mecanum_wheel"
+      ],
+      "gamepad": "mobile",
+      "script": "drive.js"
+    }
+  }
+}
