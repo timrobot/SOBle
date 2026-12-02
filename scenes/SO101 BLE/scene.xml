@@ -31,8 +31,11 @@
     <default class="sts3215">
       <geom contype="0" conaffinity="0"/>
       <joint damping="0.60" frictionloss="0.052" armature="0.028"/>
-      <position kp="998.22" kv="2.731" forcerange="-2.94 2.94"/>
       <velocity kv="2.731" forcerange="-2.94 2.94"/>
+    </default>
+    <!-- Arm position gains tuned from published STS3215 step-response estimates. -->
+    <default class="sts3215_arm_position">
+      <position kp="22" kv="1.5"/>
     </default>
     <default class="omni_wheel">
       <joint type="ball" damping="0.01" frictionloss="0.001" armature="0.001"/>
@@ -50,6 +53,9 @@
   </default>
 
   <worldbody>
+    <geom name="ground" type="plane" size="6 4 0.1" material="groundplane"
+      friction="1 0.005 0.0001"/>
+
     <!-- Body origin at wheel-axle height; 4 in diameter → 2 in (0.0508 m) above ground. -->
     <body name="robot" pos="0 0 0.0508" childclass="platform">
       <freejoint name="platform_free"/>
@@ -214,6 +220,11 @@
   </worldbody>
 
   <asset>
+    <texture name="groundplane" type="2d" builtin="checker" mark="edge"
+      rgb1="0.85 0.85 0.85" rgb2="0.65 0.65 0.65" markrgb="0.9 0.9 0.9"
+      width="300" height="300"/>
+    <material name="groundplane" texture="groundplane" texuniform="true"
+      texrepeat="8 8" reflectance="0.05"/>
     <mesh name="platform_chassis" file="ChassisV2.stl"/>
     <mesh name="platform_omniwheel" file="Omniwheel.stl"/>
     <mesh name="platform_wheel" file="FrontWheel.stl"/>
@@ -252,12 +263,12 @@
     <velocity class="sts3215" name="wheel_right" joint="wheel_right"
       ctrllimited="true" ctrlrange="-5.236 5.236"/>
     <!-- SO-101 arm (so101_new_calib) -->
-    <position class="sts3215" name="shoulder_pan" joint="shoulder_pan" forcerange="-3.35 3.35" ctrlrange="-1.91986 1.91986"/>
-    <position class="sts3215" name="shoulder_lift" joint="shoulder_lift" forcerange="-3.35 3.35" ctrlrange="-1.74533 1.74533"/>
-    <position class="sts3215" name="elbow_flex" joint="elbow_flex" forcerange="-3.35 3.35" ctrlrange="-1.69 1.69"/>
-    <position class="sts3215" name="wrist_flex" joint="wrist_flex" forcerange="-3.35 3.35" ctrlrange="-1.65806 1.65806"/>
-    <position class="sts3215" name="wrist_roll" joint="wrist_roll" forcerange="-3.35 3.35" ctrlrange="-2.74385 2.84121"/>
-    <position class="sts3215" name="gripper" joint="gripper" forcerange="-3.35 3.35" ctrlrange="-0.17453 1.74533"/>
+    <position class="sts3215_arm_position" name="shoulder_pan" joint="shoulder_pan" forcerange="-3.35 3.35" ctrlrange="-1.91986 1.91986"/>
+    <position class="sts3215_arm_position" name="shoulder_lift" joint="shoulder_lift" forcerange="-3.35 3.35" ctrlrange="-1.74533 1.74533"/>
+    <position class="sts3215_arm_position" name="elbow_flex" joint="elbow_flex" forcerange="-3.35 3.35" ctrlrange="-1.69 1.69"/>
+    <position class="sts3215_arm_position" name="wrist_flex" joint="wrist_flex" forcerange="-3.35 3.35" ctrlrange="-1.65806 1.65806"/>
+    <position class="sts3215_arm_position" name="wrist_roll" joint="wrist_roll" forcerange="-3.35 3.35" ctrlrange="-2.74385 2.84121"/>
+    <position class="sts3215_arm_position" name="gripper" joint="gripper" forcerange="-3.35 3.35" ctrlrange="-0.17453 1.74533"/>
   </actuator>
 
   <sensor>

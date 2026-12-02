@@ -1,0 +1,290 @@
+{
+  "entities": {
+    "wheel_left": {
+      "type": "rotary_velocity_actuator",
+      "min_limit": -5.236,
+      "max_limit": 5.236,
+      "show_ui": false,
+      "communicate": true,
+      "microcontroller": 0,
+      "invert": false,
+      "int8_range": "100"
+    },
+    "wheel_right": {
+      "type": "rotary_velocity_actuator",
+      "min_limit": -5.236,
+      "max_limit": 5.236,
+      "show_ui": false,
+      "communicate": true,
+      "microcontroller": 0,
+      "invert": false,
+      "int8_range": "100"
+    },
+    "shoulder_pan": {
+      "type": "rotary_position_actuator",
+      "direct_control": false,
+      "communicate_in": true,
+      "communicate_out": true,
+      "microcontroller": 0,
+      "format": "uint16_12",
+      "invert": false,
+      "zero_offset": -19,
+      "min_limit": 671,
+      "max_limit": 3387,
+      "secondary": {
+        "enabled": false
+      },
+      "leader": {
+        "name": "shoulder_pan"
+      }
+    },
+    "shoulder_lift": {
+      "type": "rotary_position_actuator",
+      "direct_control": false,
+      "communicate_in": true,
+      "communicate_out": true,
+      "microcontroller": 0,
+      "format": "uint16_12",
+      "invert": false,
+      "zero_offset": -43,
+      "min_limit": 831,
+      "max_limit": 3180,
+      "secondary": {
+        "enabled": false
+      },
+      "leader": {
+        "name": "shoulder_lift"
+      }
+    },
+    "elbow_flex": {
+      "type": "rotary_position_actuator",
+      "direct_control": false,
+      "communicate_in": true,
+      "communicate_out": true,
+      "microcontroller": 0,
+      "format": "uint16_12",
+      "invert": false,
+      "zero_offset": -86,
+      "min_limit": 861,
+      "max_limit": 3064,
+      "secondary": {
+        "enabled": false
+      },
+      "leader": {
+        "name": "elbow_flex"
+      }
+    },
+    "wrist_flex": {
+      "type": "rotary_position_actuator",
+      "direct_control": false,
+      "communicate_in": true,
+      "communicate_out": true,
+      "microcontroller": 0,
+      "format": "uint16_12",
+      "invert": false,
+      "zero_offset": 9,
+      "min_limit": 913,
+      "max_limit": 3202,
+      "secondary": {
+        "enabled": false
+      },
+      "leader": {
+        "name": "wrist_flex"
+      }
+    },
+    "wrist_roll": {
+      "type": "rotary_position_actuator",
+      "direct_control": false,
+      "communicate_in": true,
+      "communicate_out": true,
+      "microcontroller": 0,
+      "format": "uint16_12",
+      "invert": false,
+      "zero_offset": -56,
+      "min_limit": 78,
+      "max_limit": 3906,
+      "secondary": {
+        "enabled": false
+      },
+      "leader": {
+        "name": "wrist_roll"
+      }
+    },
+    "gripper": {
+      "type": "rotary_position_actuator",
+      "direct_control": false,
+      "communicate_in": true,
+      "communicate_out": true,
+      "microcontroller": 0,
+      "format": "uint16_12",
+      "invert": false,
+      "zero_offset": 647,
+      "min_limit": 1974,
+      "max_limit": 3417,
+      "secondary": {
+        "enabled": false
+      },
+      "leader": {
+        "name": "gripper"
+      }
+    },
+    "wheel_left_pos": {
+      "type": "rotary_encoder",
+      "communicate": true,
+      "microcontroller": 0,
+      "format": "uint16_12",
+      "invert": false,
+      "zero_offset": 0,
+      "min_limit": 0,
+      "max_limit": 4095
+    },
+    "wheel_right_pos": {
+      "type": "rotary_encoder",
+      "communicate": true,
+      "microcontroller": 0,
+      "format": "uint16_12",
+      "invert": false,
+      "zero_offset": 0,
+      "min_limit": 0,
+      "max_limit": 4095
+    },
+    "platform_quat": {
+      "type": "imu",
+      "communicate": true,
+      "microcontroller": 0
+    }
+  },
+  "communication": {
+    "connectivity": "ble",
+    "microcontrollers": {
+      "0": {
+        "tx": {
+          "type": "outgoing",
+          "cmdid": 0,
+          "bit_layout": {
+            "wheel_left": [
+              0,
+              7
+            ],
+            "wheel_right": [
+              8,
+              15
+            ],
+            "shoulder_pan": [
+              16,
+              27
+            ],
+            "shoulder_lift": [
+              32,
+              43
+            ],
+            "elbow_flex": [
+              48,
+              59
+            ],
+            "wrist_flex": [
+              64,
+              75
+            ],
+            "wrist_roll": [
+              80,
+              91
+            ],
+            "gripper": [
+              96,
+              107
+            ]
+          }
+        },
+        "rx": {
+          "type": "incoming",
+          "responseid": 0,
+          "bit_layout": {
+            "shoulder_pan": [
+              0,
+              11
+            ],
+            "shoulder_lift": [
+              16,
+              27
+            ],
+            "elbow_flex": [
+              32,
+              43
+            ],
+            "wrist_flex": [
+              48,
+              59
+            ],
+            "wrist_roll": [
+              64,
+              75
+            ],
+            "gripper": [
+              80,
+              91
+            ],
+            "wheel_left_pos": [
+              96,
+              107
+            ],
+            "wheel_right_pos": [
+              112,
+              123
+            ],
+            "platform_quat": [
+              128,
+              191
+            ]
+          }
+        }
+      }
+    },
+    "leader": {
+      "type": "ST",
+      "servos": {
+        "shoulder_pan": {
+          "id": 1,
+          "min_limit": 675,
+          "max_limit": 3270
+        },
+        "shoulder_lift": {
+          "id": 2,
+          "min_limit": 1801,
+          "max_limit": 350
+        },
+        "elbow_flex": {
+          "id": 3,
+          "min_limit": 553,
+          "max_limit": 2544
+        },
+        "wrist_flex": {
+          "id": 4,
+          "min_limit": 105,
+          "max_limit": 2408
+        },
+        "wrist_roll": {
+          "id": 5,
+          "min_limit": 2330,
+          "max_limit": 6144
+        },
+        "gripper": {
+          "id": 6,
+          "min_limit": 2046,
+          "max_limit": 3261
+        }
+      }
+    }
+  },
+  "skills": {
+    "drive": {
+      "enabled": true,
+      "input_output": [
+        "wheel_left",
+        "wheel_right"
+      ],
+      "gamepad": "mobile",
+      "script": "drive.js"
+    }
+  }
+}

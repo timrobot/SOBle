@@ -234,12 +234,14 @@ function omniWheels(gamepad) {
       rear_right_wheel: 0,
     };
   }
-  const lx = gamepad.lx ?? 0;
-  const fwd = -(gamepad.ly ?? 0);
+  const lx = clamp(gamepad.lx ?? 0, -1, 1);
+  const fwd = clamp(-(gamepad.ly ?? 0), -1, 1);
   // Virtual mobile gamepad (no right stick): -ly = forward, lx = yaw turn (right = CW).
+  // The stick is a square limit, so each mixed side clips to [-1, 1] before scaling:
+  // full forward + full right gives left = 1, right = 0 (pivot about the right side).
   if ('screenx' in gamepad && !('rx' in gamepad)) {
-    const rightSide = clamp((fwd - lx) * WHEEL_RAD_S, -WHEEL_RAD_S, WHEEL_RAD_S);
-    const leftSide = clamp((fwd + lx) * WHEEL_RAD_S, -WHEEL_RAD_S, WHEEL_RAD_S);
+    const leftSide = clamp(fwd + lx, -1, 1) * WHEEL_RAD_S;
+    const rightSide = clamp(fwd - lx, -1, 1) * WHEEL_RAD_S;
     return {
       front_left_wheel: leftSide,
       front_right_wheel: rightSide,
@@ -247,12 +249,12 @@ function omniWheels(gamepad) {
       rear_right_wheel: rightSide,
     };
   }
-  const rx = gamepad.rx ?? 0;
+  const rx = clamp(gamepad.rx ?? 0, -1, 1);
   return {
-    front_left_wheel: clamp((lx + fwd + rx) * WHEEL_RAD_S, -WHEEL_RAD_S, WHEEL_RAD_S),
-    front_right_wheel: clamp((-lx + fwd - rx) * WHEEL_RAD_S, -WHEEL_RAD_S, WHEEL_RAD_S),
-    rear_left_wheel: clamp((-lx + fwd + rx) * WHEEL_RAD_S, -WHEEL_RAD_S, WHEEL_RAD_S),
-    rear_right_wheel: clamp((lx + fwd - rx) * WHEEL_RAD_S, -WHEEL_RAD_S, WHEEL_RAD_S),
+    front_left_wheel: clamp(lx + fwd + rx, -1, 1) * WHEEL_RAD_S,
+    front_right_wheel: clamp(-lx + fwd - rx, -1, 1) * WHEEL_RAD_S,
+    rear_left_wheel: clamp(-lx + fwd + rx, -1, 1) * WHEEL_RAD_S,
+    rear_right_wheel: clamp(lx + fwd - rx, -1, 1) * WHEEL_RAD_S,
   };
 }
 
@@ -334,11 +336,13 @@ export function step(input_output, _input, _iface, gamepad) {
     || Math.abs(gamepad?.ly ?? 0) > 0.05
     || Math.abs(gamepad?.rx ?? 0) > 0.05;
 
-  const cmdHeight = stanceFromJointsDeg(cmdJ1, cmdJ2).height;
+  const J1 = clamp(cmdJ1, J1_MIN_DEG, J1_MAX_DEG);
+  const J2 = clamp(cmdJ2, J2_MIN_DEG, J2_MAX_DEG);
+  const { height, forward } = stanceFromJointsDeg(J1, J2);
   let wheels;
-  if (mode === 'b' && cmdHeight > WHEEL_ROLL_MIN_HEIGHT_IN + 1e-9 && legMoving && !stickActive) {
+  if (mode === 'b' && height > WHEEL_ROLL_MIN_HEIGHT_IN + 1e-9 && legMoving && !stickActive) {
     wheels = tankWheels(KEY2_WHEEL);
-  } else if (mode === 'x' && cmdHeight > WHEEL_ROLL_MIN_HEIGHT_IN + 1e-9 && legMoving && !stickActive) {
+  } else if (mode === 'x' && height > WHEEL_ROLL_MIN_HEIGHT_IN + 1e-9 && legMoving && !stickActive) {
     wheels = tankWheels(KEY4_WHEEL);
   } else {
     wheels = omniWheels(gamepad);
@@ -346,9 +350,11 @@ export function step(input_output, _input, _iface, gamepad) {
 
   return {
     ...wheels,
-    J1: clamp(cmdJ1, J1_MIN_DEG, J1_MAX_DEG),
-    J2: clamp(cmdJ2, J2_MIN_DEG, J2_MAX_DEG),
+    J1,
+    J2,
     J3: clamp(cmdJ3, J3_MIN_DEG, J3_MAX_DEG),
+    height,
+    forward,
   };
 }
 

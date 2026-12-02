@@ -1,35 +1,15 @@
-# SO101 Robot - URDF and MuJoCo Description
+# SO101 BLE scene
 
-This repository contains the URDF and MuJoCo (MJCF) files for the SO101 robot.
+`scene.xml` is Plugboard’s active model. It combines a differential-drive platform and an SO-101 arm. The front wheels are velocity actuated. The two rear omni wheels use passive ball joints. The arm uses rotary position actuators. The bundled Plugboard describes BLE control and feedback, with optional serial Leader settings.
 
-## Overview
+The folder also contains arm-model and URDF source files. `so101_new_calib.xml` is a standalone calibrated arm reference. The bundled scene contains its own robot bodies and actuator defaults.
 
-- The robot model files were generated using the [onshape-to-robot](https://github.com/Rhoban/onshape-to-robot) plugin from a CAD model designed in Onshape.
-- The generated URDFs were modified to allow meshes with relative paths instead of `package://...`.
-- Base collision meshes were removed due to problematic collision behavior during simulation and planning.
+## Servo model
 
-## Calibration Methods
+The arm position class in the active scene uses `kp=22` and `kv=1.5`. The wheel velocity class uses `kv=2.731`. MuJoCo applies the force limits declared on the actuators. These modeled gains approximate a physical servo response, and the physical STS3215 uses firmware register coefficients.
 
-The MuJoCo file `scene.xml` supports two differenly calibrated SO101 robot files:
+Keep position and velocity defaults in separate classes. MuJoCo actuator shortcuts share the default actuator definition. Declaring both shortcuts in one class can replace the position parameters with velocity defaults.
 
-- **New Calibration (Default)**: Each joint's virtual zero is set to the **middle** of its joint range. Use -> `so101_new_calib.xml`. 
-- **Old Calibration**: Each joint's virtual zero is set to the configuration where the robot is **fully extended horizontally**. Use -> `so101_old_calib.xml`.
+The gripper in the active model is a hinge. Its scene controls and feedback use degrees. A normalized gripper value from another software stack needs an explicit conversion.
 
-To switch between calibration methods, modify the included robot file in `scene.xml`.
-
-## Motor Parameters
-
-Motor properties for the STS3215 motors used in the robot are adapted from the [Open Duck Mini project](https://github.com/apirrone/Open_Duck_Mini).
-
-## Gripper Note
-
-In LeRobot, the gripper is represented as a **linear joint**, where:
-
-* `0` = fully closed
-* `100` = fully open
-
-This mapping is **not yet reflected** in the current URDF and MuJoCo files. 
-
----
-
-Feel free to open an issue or contribute improvements!
+See [the scene guide](../../docs/scene.md) and [the Plugboard schema](../../docs/plugboard.md).

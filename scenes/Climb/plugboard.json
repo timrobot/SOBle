@@ -53,7 +53,7 @@
       "max_limit": 3029,
       "secondary": {
         "enabled": true,
-        "format": "int32_32"
+        "format": "int32"
       }
     },
     "J2": {
@@ -69,7 +69,7 @@
       "max_limit": 3084,
       "secondary": {
         "enabled": true,
-        "format": "int32_32"
+        "format": "int32"
       }
     },
     "J3": {
@@ -85,24 +85,26 @@
       "max_limit": 2834,
       "secondary": {
         "enabled": true,
-        "format": "int32_32"
+        "format": "int32"
       }
     },
-    "Height": {
+    "height": {
       "type": "virtual",
-      "min_limit": 2.0,
-      "max_limit": 14.0,
-      "communicate_out": false,
+      "unit": "in",
+      "min_limit": 2.05,
+      "max_limit": 10.4,
+      "communicate_out": true,
       "microcontroller": 0,
-      "format": "uint16_12"
+      "format": "int32"
     },
-    "Forward": {
+    "forward": {
       "type": "virtual",
-      "min_limit": 0.0,
-      "max_limit": 8.0,
-      "communicate_out": false,
+      "unit": "in",
+      "min_limit": 1.07,
+      "max_limit": 10.6,
+      "communicate_out": true,
       "microcontroller": 0,
-      "format": "uint16_12"
+      "format": "int32"
     }
   },
   "communication": {
@@ -119,7 +121,9 @@
             "rear_right_wheel": [24, 31],
             "J1": [32, 43],
             "J2": [48, 59],
-            "J3": [64, 75]
+            "J3": [64, 75],
+            "height": [80, 111],
+            "forward": [112, 143]
           }
         },
         "rx": {
@@ -147,22 +151,12 @@
         "rear_right_wheel",
         "J1",
         "J2",
-        "J3"
+        "J3",
+        "height",
+        "forward"
       ],
       "gamepad": "mobile",
-      "script": "climb.js",
-      "gauge": {
-        "height": {
-          "type": "position",
-          "min_limit": 2.05,
-          "max_limit": 10.4
-        },
-        "forward": {
-          "type": "position",
-          "min_limit": 1.07,
-          "max_limit": 10.6
-        }
-      }
+      "script": "climb.js"
     }
   }
 }

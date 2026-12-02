@@ -1,0 +1,13 @@
+{
+  "entities": {},
+  "communication": {
+    "connectivity": "ble",
+    "microcontrollers": {
+      "0": {
+        "tx": { "type": "outgoing", "cmdid": 0, "bit_layout": {} },
+        "rx": { "type": "incoming", "responseid": 0, "bit_layout": {} }
+      }
+    }
+  },
+  "skills": {}
+}
