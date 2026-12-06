@@ -361,14 +361,18 @@
   <contact>
     <!--
       L1 and L2 may pass through the rear wheel only. They collide with the
-      front wheel. L2 also collides with the chassis. L1 is a child of the
-      chassis body, so MuJoCo does not generate that parent-child pair.
+      front wheel. L1 is a child of the chassis body, so MuJoCo does not
+      generate that parent-child pair. L2 passes through the chassis capsule:
+      the capsule stands in for the frame along the centerline, and the folded
+      leg at home already overlaps its rear cap, so colliding them jams the
+      lift and lets it snap free.
       The foot passes through both wheels so the sole can sit under the body.
     -->
     <exclude body1="rear_left_wheel" body2="L1"/>
     <exclude body1="rear_right_wheel" body2="L1"/>
     <exclude body1="rear_left_wheel" body2="L2"/>
     <exclude body1="rear_right_wheel" body2="L2"/>
+    <exclude body1="robot" body2="L2"/>
     <exclude body1="front_left_wheel" body2="foot"/>
     <exclude body1="front_right_wheel" body2="foot"/>
     <exclude body1="rear_left_wheel" body2="foot"/>
