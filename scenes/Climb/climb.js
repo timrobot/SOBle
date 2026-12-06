@@ -276,6 +276,18 @@ let prevPad = { a: false, b: false, y: false, x: false };
 let cmdJ1 = null;
 let cmdJ2 = null;
 let cmdJ3 = null;
+/**
+ * At rest the leg holds its command. A measured J1/J2 further than this (°)
+ * from it was moved by something else (a Leader edit, a stall), so the
+ * command follows the measurement until it settles. Closer is load sag, which
+ * the command must not copy: copying it walks the leg down a little each tick.
+ */
+const ADOPT_MEASURED_DEG = 3;
+/** A joint that moved less than this (°) since the last tick has settled. */
+const SETTLED_DEG = 0.2;
+let adopting = false;
+let lastSensJ1 = null;
+let lastSensJ2 = null;
 
 function startCommand(nextMode, nextH, nextF, curH, curF) {
   const [clampedH, clampedF] = approach(nextH, nextF, curH, curF);
@@ -295,9 +307,21 @@ export function step(input_output, _input, _iface, gamepad) {
     cmdJ3 = sensJ3;
   }
 
-  const refJ1 = mode === 'neutral' ? sensJ1 : cmdJ1;
-  const refJ2 = mode === 'neutral' ? sensJ2 : cmdJ2;
-  const { height: curH, forward: curF } = stanceFromJointsDeg(refJ1, refJ2);
+  if (mode === 'neutral') {
+    const moving = lastSensJ1 != null
+      && (Math.abs(sensJ1 - lastSensJ1) > SETTLED_DEG || Math.abs(sensJ2 - lastSensJ2) > SETTLED_DEG);
+    const away = Math.abs(sensJ1 - cmdJ1) > ADOPT_MEASURED_DEG || Math.abs(sensJ2 - cmdJ2) > ADOPT_MEASURED_DEG;
+    if (away) adopting = true;
+    if (adopting) {
+      cmdJ1 = sensJ1;
+      cmdJ2 = sensJ2;
+      if (!moving && !away) adopting = false;
+    }
+  }
+  lastSensJ1 = sensJ1;
+  lastSensJ2 = sensJ2;
+
+  const { height: curH, forward: curF } = stanceFromJointsDeg(cmdJ1, cmdJ2);
 
   const a = padPressed(gamepad, 'a');
   const b = padPressed(gamepad, 'b');
@@ -326,10 +350,8 @@ export function step(input_output, _input, _iface, gamepad) {
       cmdJ3 = planarJ3Deg(cmdJ1, cmdJ2);
     }
   } else {
-    // Neutral: track measured J1/J2 and align J3 toward level foot.
-    cmdJ1 = sensJ1;
-    cmdJ2 = sensJ2;
-    cmdJ3 = planarJ3Deg(sensJ1, sensJ2);
+    // Neutral: hold J1/J2 (see ADOPT_MEASURED_DEG) and keep the foot level.
+    cmdJ3 = planarJ3Deg(cmdJ1, cmdJ2);
   }
 
   const stickActive = Math.abs(gamepad?.lx ?? 0) > 0.05
