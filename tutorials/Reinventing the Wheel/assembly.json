@@ -1,0 +1,10 @@
+{
+  "camera": {"target": [0, 0, 0.29], "distance": 3.25, "azimuth": 0.85, "elevation": 1.04},
+  "kinematic": true,
+  "instances": [
+    {"id": "hub", "name": "hub", "kind": "cylinder", "fixed": true, "color": 15045977, "position": [0, 0, 0.19], "params": {"h": 0.22, "topRx": 0.22, "topRy": 0.22, "botRx": 0.22, "botRy": 0.22}},
+    {"id": "spoke", "name": "spoke", "kind": "box", "fixed": true, "color": 3586724, "position": [0.52, 0, 0.3], "params": {"sx": 0.62, "sy": 0.10, "sz": 0.12}},
+    {"id": "rim_segment", "name": "rim_segment", "kind": "cylinder", "fixed": true, "color": 13391983, "position": [0.86, 0, 0.3], "quaternion": [0.7071067811865476, -0.7071067811865476, 0, 0], "params": {"h": 0.51, "topRx": 0.08, "topRy": 0.08, "botRx": 0.08, "botRy": 0.08}}
+  ],
+  "mates": []
+}

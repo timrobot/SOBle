@@ -1,0 +1,76 @@
+<mujoco model="is_the_cake_a_lie">
+  <!--
+    The real rover, as the app draws it: the scene opens in the real runtime
+    (no MuJoCo), so the robot does the physics. Lengths in meters.
+
+    The rover (body "robot") looks down +x. Its left and right front wheels
+    are driven by velocity actuators; the two back wheels spin free on their
+    axles. The IMU (site "imu", sensor "imu") sits at the chassis center with
+    its axes on the chassis: x forward, y left, z up. It is the rover's only
+    sensor and reads the chassis orientation as a quaternion (w x y z).
+
+    On the robot, the left and right motor speeds go out over Bluetooth and
+    the IMU's orientation comes back (see plugboard.json for the packets).
+  -->
+  <compiler angle="degree" autolimits="true"/>
+  <option gravity="0 0 -9.81" timestep="0.002" integrator="implicitfast"/>
+
+  <visual>
+    <global azimuth="210" elevation="-30"/>
+  </visual>
+
+  <default>
+    <geom contype="1" conaffinity="1" condim="3" friction="1 0.005 0.0001"/>
+    <joint damping="0.005" armature="0.001"/>
+  </default>
+
+  <asset>
+    <material name="chassis" rgba="0.75 0.12 0.1 1"/>
+    <material name="wheel" rgba="0.1 0.1 0.1 1"/>
+    <material name="hub" rgba="0.8 0.8 0.8 1"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0 0 3" dir="0 0 -1" directional="true"/>
+    <!-- MuJoCo takes the larger friction of a pair: a slick floor lets each wheel set its own grip. -->
+    <geom name="floor" type="plane" size="4 4 0.1" rgba="0.82 0.82 0.8 1" friction="0.1 0.005 0.0001"/>
+
+    <body name="robot" pos="0 0 0.04">
+      <freejoint name="root"/>
+      <geom name="chassis" type="box" material="chassis" mass="1" pos="0 0 0.03" size="0.12 0.07 0.025"/>
+      <site name="imu" type="box" pos="0 0 0.03" size="0.01 0.01 0.005" rgba="0.1 0.3 0.9 1"/>
+
+      <body name="left_wheel" pos="0.07 0.095 0">
+        <joint name="left_axle" type="hinge" axis="0 1 0"/>
+        <geom name="left_wheel" type="cylinder" material="wheel" mass="0.08" size="0.04 0.0125" quat="0.7071068 0.7071068 0 0" friction="1.2 0.01 0.001"/>
+      </body>
+      <body name="right_wheel" pos="0.07 -0.095 0">
+        <joint name="right_axle" type="hinge" axis="0 1 0"/>
+        <geom name="right_wheel" type="cylinder" material="wheel" mass="0.08" size="0.04 0.0125" quat="0.7071068 0.7071068 0 0" friction="1.2 0.01 0.001"/>
+      </body>
+      <!-- Back wheels: free on their axles, and slippery sideways enough that the rover can turn. -->
+      <body name="back_left_wheel" pos="-0.08 0.095 0">
+        <joint name="back_left_axle" type="hinge" axis="0 1 0"/>
+        <geom name="back_left_wheel" type="cylinder" material="hub" mass="0.05" size="0.04 0.0125" quat="0.7071068 0.7071068 0 0" friction="0.5 0.005 0.0001"/>
+      </body>
+      <body name="back_right_wheel" pos="-0.08 -0.095 0">
+        <joint name="back_right_axle" type="hinge" axis="0 1 0"/>
+        <geom name="back_right_wheel" type="cylinder" material="hub" mass="0.05" size="0.04 0.0125" quat="0.7071068 0.7071068 0 0" friction="0.5 0.005 0.0001"/>
+      </body>
+    </body>
+  </worldbody>
+
+  <!-- Wheel speed in rad/s (positive rolls the rover forward), up to 2 turns a second; torque up to 0.5 Nm. -->
+  <actuator>
+    <velocity name="left_wheel" joint="left_axle" kv="0.2" ctrlrange="-12.566 12.566" forcerange="-0.5 0.5"/>
+    <velocity name="right_wheel" joint="right_axle" kv="0.2" ctrlrange="-12.566 12.566" forcerange="-0.5 0.5"/>
+  </actuator>
+
+  <sensor>
+    <framequat name="imu" objtype="site" objname="imu"/>
+  </sensor>
+
+  <keyframe>
+    <key name="home" qpos="0 0 0.04 1 0 0 0 0 0 0 0" ctrl="0 0"/>
+  </keyframe>
+</mujoco>

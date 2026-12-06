@@ -1,0 +1,30 @@
+<mujoco model="Clock">
+  <asset>
+    <material name="walnut" rgba="0.28 0.13 0.075 1"/>
+    <material name="tawny" rgba="0.51 0.26 0.12 1"/>
+    <material name="brass" rgba="0.78 0.54 0.20 1"/>
+    <material name="ivory" rgba="0.95 0.87 0.67 1"/>
+    <material name="ink" rgba="0.13 0.08 0.055 1"/>
+  </asset>
+  <worldbody>
+    <geom name="plinth" type="box" pos="0 0.04 0.08" size="0.51 0.24 0.08" material="walnut"/>
+    <geom name="base_trim" type="box" pos="0 0.04 0.18" size="0.46 0.21 0.025" material="tawny"/>
+    <geom name="case_back" type="box" pos="0 0.17 0.79" size="0.43 0.035 0.61" material="walnut"/>
+    <geom name="left_post" type="box" pos="-0.42 0 0.76" size="0.045 0.16 0.56" material="tawny"/>
+    <geom name="right_post" type="box" pos="0.42 0 0.76" size="0.045 0.16 0.56" material="tawny"/>
+    <geom name="dial_case" type="box" pos="0 0.015 1.53" size="0.45 0.19 0.25" material="walnut"/>
+    <geom name="crown" type="box" pos="0 0.015 1.805" size="0.51 0.23 0.035" material="tawny"/>
+    <!-- Local +Z on each cylinder faces the front of the clock (-Y). -->
+    <geom name="brass_bezel" type="cylinder" pos="0 -0.19 1.54" quat="0.7071067811865476 0.7071067811865476 0 0" size="0.212 0.027" material="brass"/>
+    <geom name="dial" type="cylinder" pos="0 -0.218 1.54" quat="0.7071067811865476 0.7071067811865476 0 0" size="0.183 0.008" material="ivory"/>
+    <geom name="marker_twelve" type="box" pos="0 -0.228 1.692" size="0.008 0.003 0.016" material="ink"/>
+    <geom name="marker_three" type="box" pos="0.152 -0.228 1.54" size="0.016 0.003 0.008" material="ink"/>
+    <geom name="marker_six" type="box" pos="0 -0.228 1.388" size="0.008 0.003 0.016" material="ink"/>
+    <geom name="marker_nine" type="box" pos="-0.152 -0.228 1.54" size="0.016 0.003 0.008" material="ink"/>
+    <geom name="minute_hand" type="box" pos="0 -0.237 1.597" size="0.008 0.004 0.063" material="ink"/>
+    <geom name="hour_hand" type="box" pos="-0.04 -0.241 1.565" quat="0.8746197071393957 0 -0.4848096202463371 0" size="0.011 0.004 0.047" material="ink"/>
+    <geom name="hand_pin" type="cylinder" pos="0 -0.247 1.54" quat="0.7071067811865476 0.7071067811865476 0 0" size="0.02 0.008" material="brass"/>
+    <geom name="pivot_mount" type="box" pos="0 0.122 1.16" size="0.068 0.022 0.068" material="tawny"/>
+    <geom name="clock_pivot" type="cylinder" pos="0 0.05 1.16" quat="0.7071067811865476 0.7071067811865476 0 0" size="0.045 0.06" material="brass"/>
+  </worldbody>
+</mujoco>

@@ -1,5 +1,5 @@
 const target = { x: 0, y: 0, z: 0.3048, radius: 0.1 }
-// Cover the 0.6096 m center-to-center span of the two inner cylinders.
+// Cover the 0.6096 m opening between the inner faces of the two gate piers.
 const minimumWidth = 0.61
 const minimumHeight = 0.7
 const completedControls = new Set()
@@ -58,7 +58,7 @@ export function showPan() {
 
 export function showPracticeBox() {
   return {
-    message: 'A **solid** is an object you can add to the scene. Click :box: **Box** in the upper-left toolbar, then click in the viewport to place a practice block.',
+    message: 'A **solid** is an object you can add to the scene. Click :box: **Box** in the upper-left toolbar, then click between the two teal banners to place a practice block.',
     options: {
       next: 'showMove',
       highlight_pos: { tool: 'box' },
@@ -148,4 +148,3 @@ export function showSuccess() {
     options: null,
   }
 }
-

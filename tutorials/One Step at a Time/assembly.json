@@ -1,0 +1,8 @@
+{
+  "camera": {"target": [0.22, 0, 0.55], "distance": 3.7, "azimuth": -0.53, "elevation": 0.38},
+  "kinematic": true,
+  "instances": [
+    {"id": "starter_step", "name": "starter_step", "kind": "box", "fixed": true, "color": 15045977, "position": [-0.75, 0, 0.1], "params": {"sx": 0.32, "sy": 0.84, "sz": 0.2}}
+  ],
+  "mates": []
+}

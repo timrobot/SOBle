@@ -1,0 +1,113 @@
+<mujoco model="Coal wagon">
+  <compiler angle="degree"/>
+  <worldbody>
+    <body name="coal_load_1" pos="-2.06 0 0.46">
+      <freejoint name="coal_load_1__free"/>
+      <geom name="coal_load_1" type="box" size="0.37 0.1375 0.07" rgba="0.141176471 0.156862745 0.176470588 1"/>
+      <body name="coal_wagon" pos="0 0 -0.13">
+        <geom name="coal_wagon" type="box" size="0.49 0.19 0.0375" rgba="0.156862745 0.176470588 0.2 1"/>
+        <body name="coal_load_2" pos="0.29 0.033 0.2" quat="0.991561894 0.129634143 0 0">
+          <geom name="coal_load_2" type="box" size="0.105 0.095 0.07" rgba="0.156862745 0.176470588 0.2 1"/>
+          <site name="coal_wagon_to_coal_load_2__fastened_b" size="0.005" group="4"/>
+        </body>
+        <body name="coal_load_3" pos="0.07 -0.045 0.22" quat="0.988771078 -0.149438132 0 0">
+          <geom name="coal_load_3" type="box" size="0.145 0.09 0.085" rgba="0.141176471 0.156862745 0.176470588 1"/>
+          <site name="coal_wagon_to_coal_load_3__fastened_b" size="0.005" group="4"/>
+        </body>
+        <body name="coal_load_4" pos="-0.17 0.045 0.22" quat="0.980066578 0.198669331 0 0">
+          <geom name="coal_load_4" type="box" size="0.14 0.1 0.095" rgba="0.156862745 0.176470588 0.2 1"/>
+          <site name="coal_wagon_to_coal_load_4__fastened_b" size="0.005" group="4"/>
+        </body>
+        <body name="coal_load_5" pos="-0.33 -0.04 0.19" quat="0.975897449 -0.218229623 0 0">
+          <geom name="coal_load_5" type="box" size="0.075 0.08 0.075" rgba="0.141176471 0.156862745 0.176470588 1"/>
+          <site name="coal_wagon_to_coal_load_5__fastened_b" size="0.005" group="4"/>
+        </body>
+        <body name="coal_wagon_far_rim" pos="0 0.172 0.25">
+          <geom name="coal_wagon_far_rim" type="box" size="0.48 0.0225 0.014" rgba="0.501960784 0.376470588 0.282352941 1"/>
+          <site name="coal_wagon_to_coal_wagon_far_rim__fastened_b" size="0.005" group="4"/>
+        </body>
+        <body name="coal_wagon_far_wall" pos="0 0.172 0.15">
+          <geom name="coal_wagon_far_wall" type="box" size="0.47 0.0165 0.1" rgba="0.360784314 0.270588235 0.219607843 1"/>
+          <site name="coal_wagon_to_coal_wagon_far_wall__fastened_b" size="0.005" group="4"/>
+        </body>
+        <body name="coal_wagon_floor" pos="0 0 0.05">
+          <geom name="coal_wagon_floor" type="box" size="0.465 0.18 0.02" rgba="0.360784314 0.270588235 0.219607843 1"/>
+          <site name="coal_wagon_to_coal_wagon_floor__fastened_b" size="0.005" group="4"/>
+        </body>
+        <body name="coal_wagon_front_far_wheel" pos="0.29 0.21 -0.125" quat="0.707106781 0.707106781 0 0">
+          <geom name="coal_wagon_front_far_wheel" type="cylinder" size="0.105 0.0375" rgba="0.337254902 0.364705882 0.396078431 1"/>
+          <site name="coal_wagon_to_coal_wagon_front_far_wheel__fastened_b" size="0.005" group="4"/>
+        </body>
+        <body name="coal_wagon_front_near_wheel" pos="0.29 -0.21 -0.125" quat="0.707106781 0.707106781 0 0">
+          <geom name="coal_wagon_front_near_wheel" type="cylinder" size="0.105 0.0375" rgba="0.337254902 0.364705882 0.396078431 1"/>
+          <site name="coal_wagon_to_coal_wagon_front_near_wheel__fastened_b" size="0.005" group="4"/>
+        </body>
+        <body name="coal_wagon_front_wall" pos="0.45 0 0.15">
+          <geom name="coal_wagon_front_wall" type="box" size="0.0175 0.165 0.1" rgba="0.360784314 0.270588235 0.219607843 1"/>
+          <site name="coal_wagon_to_coal_wagon_front_wall__fastened_b" size="0.005" group="4"/>
+        </body>
+        <body name="coal_wagon_hitch" pos="0.582 0 0" quat="0.707106781 0 0.707106781 0">
+          <geom name="coal_wagon_hitch" type="cylinder" size="0.035 0.12" rgba="0.156862745 0.176470588 0.2 1"/>
+          <site name="coal_wagon_to_coal_wagon_hitch__fastened_b" size="0.005" group="4"/>
+        </body>
+        <body name="coal_wagon_near_rim" pos="0 -0.172 0.25">
+          <geom name="coal_wagon_near_rim" type="box" size="0.48 0.0225 0.014" rgba="0.501960784 0.376470588 0.282352941 1"/>
+          <site name="coal_wagon_to_coal_wagon_near_rim__fastened_b" size="0.005" group="4"/>
+        </body>
+        <body name="coal_wagon_near_wall" pos="0 -0.172 0.15">
+          <geom name="coal_wagon_near_wall" type="box" size="0.47 0.0165 0.1" rgba="0.360784314 0.270588235 0.219607843 1"/>
+          <site name="coal_wagon_to_coal_wagon_near_wall__fastened_b" size="0.005" group="4"/>
+        </body>
+        <body name="coal_wagon_rear_far_wheel" pos="-0.29 0.21 -0.125" quat="0.707106781 0.707106781 0 0">
+          <geom name="coal_wagon_rear_far_wheel" type="cylinder" size="0.105 0.0375" rgba="0.337254902 0.364705882 0.396078431 1"/>
+          <site name="coal_wagon_to_coal_wagon_rear_far_wheel__fastened_b" size="0.005" group="4"/>
+        </body>
+        <body name="coal_wagon_rear_near_wheel" pos="-0.29 -0.21 -0.125" quat="0.707106781 0.707106781 0 0">
+          <geom name="coal_wagon_rear_near_wheel" type="cylinder" size="0.105 0.0375" rgba="0.337254902 0.364705882 0.396078431 1"/>
+          <site name="coal_wagon_to_coal_wagon_rear_near_wheel__fastened_b" size="0.005" group="4"/>
+        </body>
+        <body name="coal_wagon_rear_wall" pos="-0.45 0 0.15">
+          <geom name="coal_wagon_rear_wall" type="box" size="0.0175 0.165 0.1" rgba="0.360784314 0.270588235 0.219607843 1"/>
+          <site name="coal_wagon_to_coal_wagon_rear_wall__fastened_b" size="0.005" group="4"/>
+        </body>
+        <site name="coal_wagon_to_coal_load_1__fastened_a" pos="0 0 0.13" size="0.005" group="4"/>
+        <site name="coal_wagon_to_coal_load_2__fastened_a" pos="0.29 0.033 0.2" quat="0.991561894 0.129634143 0 0" size="0.005" group="4"/>
+        <site name="coal_wagon_to_coal_load_3__fastened_a" pos="0.07 -0.045 0.22" quat="0.988771078 -0.149438132 0 0" size="0.005" group="4"/>
+        <site name="coal_wagon_to_coal_load_4__fastened_a" pos="-0.17 0.045 0.22" quat="0.980066578 0.198669331 0 0" size="0.005" group="4"/>
+        <site name="coal_wagon_to_coal_load_5__fastened_a" pos="-0.33 -0.04 0.19" quat="0.975897449 -0.218229623 0 0" size="0.005" group="4"/>
+        <site name="coal_wagon_to_coal_wagon_far_rim__fastened_a" pos="0 0.172 0.25" size="0.005" group="4"/>
+        <site name="coal_wagon_to_coal_wagon_far_wall__fastened_a" pos="0 0.172 0.15" size="0.005" group="4"/>
+        <site name="coal_wagon_to_coal_wagon_floor__fastened_a" pos="0 0 0.05" size="0.005" group="4"/>
+        <site name="coal_wagon_to_coal_wagon_front_far_wheel__fastened_a" pos="0.29 0.21 -0.125" quat="0.707106781 0.707106781 0 0" size="0.005" group="4"/>
+        <site name="coal_wagon_to_coal_wagon_front_near_wheel__fastened_a" pos="0.29 -0.21 -0.125" quat="0.707106781 0.707106781 0 0" size="0.005" group="4"/>
+        <site name="coal_wagon_to_coal_wagon_front_wall__fastened_a" pos="0.45 0 0.15" size="0.005" group="4"/>
+        <site name="coal_wagon_to_coal_wagon_hitch__fastened_a" pos="0.582 0 0" quat="0.707106781 0 0.707106781 0" size="0.005" group="4"/>
+        <site name="coal_wagon_to_coal_wagon_near_rim__fastened_a" pos="0 -0.172 0.25" size="0.005" group="4"/>
+        <site name="coal_wagon_to_coal_wagon_near_wall__fastened_a" pos="0 -0.172 0.15" size="0.005" group="4"/>
+        <site name="coal_wagon_to_coal_wagon_rear_far_wheel__fastened_a" pos="-0.29 0.21 -0.125" quat="0.707106781 0.707106781 0 0" size="0.005" group="4"/>
+        <site name="coal_wagon_to_coal_wagon_rear_near_wheel__fastened_a" pos="-0.29 -0.21 -0.125" quat="0.707106781 0.707106781 0 0" size="0.005" group="4"/>
+        <site name="coal_wagon_to_coal_wagon_rear_wall__fastened_a" pos="-0.45 0 0.15" size="0.005" group="4"/>
+      </body>
+      <site name="coal_wagon_to_coal_load_1__fastened_b" size="0.005" group="4"/>
+    </body>
+  </worldbody>
+  <custom>
+    <text name="coal_wagon_to_coal_load_1__name" data="coal wagon to coal load 1"/>
+    <text name="coal_wagon_to_coal_load_2__name" data="coal wagon to coal load 2"/>
+    <text name="coal_wagon_to_coal_load_3__name" data="coal wagon to coal load 3"/>
+    <text name="coal_wagon_to_coal_load_4__name" data="coal wagon to coal load 4"/>
+    <text name="coal_wagon_to_coal_load_5__name" data="coal wagon to coal load 5"/>
+    <text name="coal_wagon_to_coal_wagon_far_rim__name" data="coal wagon to coal wagon far rim"/>
+    <text name="coal_wagon_to_coal_wagon_far_wall__name" data="coal wagon to coal wagon far wall"/>
+    <text name="coal_wagon_to_coal_wagon_floor__name" data="coal wagon to coal wagon floor"/>
+    <text name="coal_wagon_to_coal_wagon_front_far_wheel__name" data="coal wagon to coal wagon front far wheel"/>
+    <text name="coal_wagon_to_coal_wagon_front_near_wheel__name" data="coal wagon to coal wagon front near wheel"/>
+    <text name="coal_wagon_to_coal_wagon_front_wall__name" data="coal wagon to coal wagon front wall"/>
+    <text name="coal_wagon_to_coal_wagon_hitch__name" data="coal wagon to coal wagon hitch"/>
+    <text name="coal_wagon_to_coal_wagon_near_rim__name" data="coal wagon to coal wagon near rim"/>
+    <text name="coal_wagon_to_coal_wagon_near_wall__name" data="coal wagon to coal wagon near wall"/>
+    <text name="coal_wagon_to_coal_wagon_rear_far_wheel__name" data="coal wagon to coal wagon rear far wheel"/>
+    <text name="coal_wagon_to_coal_wagon_rear_near_wheel__name" data="coal wagon to coal wagon rear near wheel"/>
+    <text name="coal_wagon_to_coal_wagon_rear_wall__name" data="coal wagon to coal wagon rear wall"/>
+  </custom>
+</mujoco>

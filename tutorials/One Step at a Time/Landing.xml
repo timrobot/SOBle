@@ -1,0 +1,13 @@
+<mujoco model="landing">
+  <asset>
+    <material name="landing_steel" rgba="0.22 0.34 0.40 1"/>
+    <material name="landing_deck" rgba="0.31 0.49 0.53 1"/>
+  </asset>
+  <worldbody>
+    <geom name="upper_landing" type="box" pos="1.01 0 1.10" size="0.41 0.50 0.10" material="landing_deck"/>
+    <geom name="near_pier" type="box" pos="1.27 -0.36 0.50" size="0.09 0.09 0.50" material="landing_steel"/>
+    <geom name="far_pier" type="box" pos="1.27 0.36 0.50" size="0.09 0.09 0.50" material="landing_steel"/>
+    <geom name="near_stringer" type="box" pos="0.06 -0.30 0.447" quat="0.957092 0 -0.289784 0" size="0.74 0.045 0.065" material="landing_steel"/>
+    <geom name="far_stringer" type="box" pos="0.06 0.30 0.447" quat="0.957092 0 -0.289784 0" size="0.74 0.045 0.065" material="landing_steel"/>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,16 @@
+<mujoco model="buggy_chassis">
+  <asset>
+    <material name="buggy_teal" rgba="0.22 0.55 0.55 1"/>
+    <material name="buggy_trim" rgba="0.21 0.31 0.37 1"/>
+    <material name="buggy_light" rgba="0.98 0.86 0.47 1"/>
+  </asset>
+  <worldbody>
+    <geom name="chassis" type="box" pos="0 0 0.31" size="0.32 0.52 0.12" material="buggy_teal"/>
+    <geom name="front_bumper" type="box" pos="0 -0.53 0.26" size="0.34 0.04 0.046" material="buggy_trim"/>
+    <geom name="rear_bumper" type="box" pos="0 0.53 0.26" size="0.34 0.04 0.046" material="buggy_trim"/>
+    <geom name="front_axle" type="cylinder" pos="0 -0.345 0.18" quat="0.70710678 0 0.70710678 0" size="0.064 0.32" material="buggy_trim"/>
+    <geom name="rear_axle" type="cylinder" pos="0 0.345 0.18" quat="0.70710678 0 0.70710678 0" size="0.064 0.32" material="buggy_trim"/>
+    <geom name="left_headlight" type="box" pos="-0.21 -0.524 0.386" size="0.057 0.012 0.026" material="buggy_light"/>
+    <geom name="right_headlight" type="box" pos="0.21 -0.524 0.386" size="0.057 0.012 0.026" material="buggy_light"/>
+  </worldbody>
+</mujoco>

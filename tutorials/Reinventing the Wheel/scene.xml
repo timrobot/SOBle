@@ -1,0 +1,8 @@
+<mujoco model="reinventing_the_wheel">
+  <compiler angle="degree"/>
+  <option gravity="0 0 -9.81" timestep="0.002" integrator="implicitfast"/>
+  <worldbody>
+    <geom name="floor" type="plane" size="4 4 0.1"/>
+    <geom name="work_stand" type="cylinder" pos="0 0 0.04" size="0.99 0.04" rgba="0.24 0.31 0.35 1"/>
+  </worldbody>
+</mujoco>

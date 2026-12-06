@@ -1,0 +1,63 @@
+<mujoco model="statue">
+  <asset>
+    <material name="enamel" rgba="0.16 0.38 0.42 1"/>
+    <material name="patina" rgba="0.24 0.52 0.53 1"/>
+    <material name="bronze" rgba="0.74 0.48 0.26 1"/>
+    <material name="polished_bronze" rgba="0.91 0.70 0.43 1"/>
+    <material name="shadow" rgba="0.11 0.20 0.23 1"/>
+  </asset>
+  <worldbody>
+    <!-- A cartoon statue facing -Y: big head, big body, short limbs. -->
+    <!-- Big head: helmet, oversized eyes and a round face. -->
+    <geom name="neck" type="cylinder" pos="0 -0.12 1.165" size="0.075 0.035" material="bronze"/>
+    <geom name="head" type="sphere" pos="0 -0.13 1.42" size="0.2" material="bronze"/>
+    <geom name="face" type="box" pos="0 -0.29 1.37" size="0.13 0.06 0.13" material="polished_bronze"/>
+    <geom name="nose" type="box" pos="0 -0.365 1.385" quat="0.996195 -0.087156 0 0" size="0.026 0.02 0.036" material="polished_bronze"/>
+    <geom name="left_eye" type="box" pos="0.062 -0.352 1.43" size="0.036 0.005 0.03" material="shadow"/>
+    <geom name="right_eye" type="box" pos="-0.062 -0.352 1.43" size="0.036 0.005 0.03" material="shadow"/>
+    <geom name="mouth" type="box" pos="0 -0.352 1.33" size="0.05 0.004 0.006" material="shadow"/>
+    <geom name="helmet" type="sphere" pos="0 -0.1 1.47" size="0.205" material="enamel"/>
+    <geom name="helmet_brow" type="box" pos="0 -0.3 1.52" size="0.17 0.05 0.03" material="bronze"/>
+    <geom name="helmet_crest" type="box" pos="0 -0.12 1.7" size="0.04 0.14 0.05" material="patina"/>
+
+    <!-- Big barrel body. -->
+    <geom name="breastplate" type="box" pos="0 -0.03 0.9" quat="0.996917 0.078459 0 0" size="0.3 0.18 0.22" material="enamel"/>
+    <geom name="breastplate_inset" type="box" pos="0 -0.21 0.92" quat="0.996917 0.078459 0 0" size="0.21 0.03 0.15" material="patina"/>
+    <geom name="collar" type="box" pos="0 -0.06 1.13" size="0.24 0.15 0.03" material="bronze"/>
+    <geom name="chest_badge" type="box" pos="0 -0.255 0.99" quat="0.92388 0 0.382683 0" size="0.06 0.02 0.06" material="polished_bronze"/>
+    <geom name="waist" type="box" pos="0 -0.01 0.63" size="0.26 0.16 0.08" material="shadow"/>
+    <geom name="hips" type="box" pos="0 0.01 0.47" size="0.29 0.18 0.07" material="enamel"/>
+    <geom name="belt" type="box" pos="0 0 0.55" size="0.3 0.19 0.035" material="bronze"/>
+    <geom name="buckle" type="box" pos="0 -0.195 0.55" size="0.06 0.02 0.045" material="polished_bronze"/>
+
+    <!-- Short, thin arms. The raised arm crosses the chest and leaves room
+         in front for the shield. -->
+    <geom name="left_pauldron" type="box" pos="0.31 -0.07 1.12" quat="0.980785 0 0.19509 0" size="0.09 0.09 0.05" material="patina"/>
+    <geom name="left_upper_arm" type="box" pos="0.38 -0.227 1.1295" quat="0.788141 0.557618 0.260569 0" size="0.045 0.042 0.121734" material="enamel"/>
+    <geom name="left_elbow" type="sphere" pos="0.43 -0.334 1.159" size="0.06" material="shadow"/>
+    <!-- Keep this part's center and local axes for the tutorial's mate connector. -->
+    <geom name="left_forearm" type="capsule" pos="0.275 -0.424479 1.159235" quat="0.6827863785 0.1838552729 -0.6827863785 0.1838552729" size="0.058 0.179234" material="polished_bronze"/>
+    <geom name="left_hand" type="box" pos="0.054 -0.509 1.158" size="0.05 0.038 0.042" material="enamel"/>
+    <geom name="left_thumb" type="box" pos="0.064 -0.499 1.196" quat="0.965926 0 0.258819 0" size="0.021 0.026 0.021" material="patina"/>
+    <geom name="right_pauldron" type="box" pos="-0.31 -0.06 1.12" quat="0.980785 0 -0.19509 0" size="0.09 0.09 0.05" material="patina"/>
+    <geom name="right_upper_arm" type="box" pos="-0.38 -0.055 1.01" quat="0.231265 0.120672 -0.965378 0" size="0.045 0.042 0.089582" material="enamel"/>
+    <geom name="right_elbow" type="sphere" pos="-0.42 -0.06 0.93" size="0.052" material="shadow"/>
+    <geom name="right_forearm" type="box" pos="-0.44 -0.09 0.87" quat="0.267261 0.801784 -0.534522 0" size="0.042 0.04 0.07" material="bronze"/>
+    <geom name="right_hand" type="box" pos="-0.47 -0.13 0.76" size="0.042 0.04 0.048" material="enamel"/>
+    <geom name="right_thumb" type="box" pos="-0.435 -0.155 0.77" size="0.018 0.022 0.03" material="patina"/>
+
+    <!-- Stubby legs on big boots. -->
+    <geom name="left_thigh" type="box" pos="0.16 -0.095 0.345" quat="0.200929 0.941914 0.269118 0" size="0.07 0.065 0.092466" material="enamel"/>
+    <geom name="left_knee" type="sphere" pos="0.17 -0.13 0.26" size="0.062" material="shadow"/>
+    <geom name="left_kneecap" type="box" pos="0.17 -0.192 0.26" size="0.042 0.012 0.04" material="bronze"/>
+    <geom name="left_shin" type="box" pos="0.18 -0.155 0.18" quat="0.16162 0.91627 0.366508 0" size="0.058 0.058 0.08441" material="patina"/>
+    <geom name="left_boot" type="box" pos="0.19 -0.21 0.058" size="0.078 0.115 0.044" material="enamel"/>
+    <geom name="left_sole" type="box" pos="0.19 -0.21 0.014" size="0.081 0.12 0.014" material="shadow"/>
+    <geom name="right_thigh" type="box" pos="-0.16 0.025 0.345" quat="0.065345 0.446258 -0.892516 0" size="0.07 0.065 0.085732" material="enamel"/>
+    <geom name="right_knee" type="sphere" pos="-0.17 0.02 0.26" size="0.062" material="shadow"/>
+    <geom name="right_kneecap" type="box" pos="-0.17 -0.042 0.26" size="0.042 0.012 0.04" material="bronze"/>
+    <geom name="right_shin" type="box" pos="-0.18 0.035 0.18" quat="0.110596 -0.826946 -0.551297 0" size="0.058 0.058 0.082006" material="patina"/>
+    <geom name="right_boot" type="box" pos="-0.19 0.07 0.058" size="0.078 0.115 0.044" material="enamel"/>
+    <geom name="right_sole" type="box" pos="-0.19 0.07 0.014" size="0.081 0.12 0.014" material="shadow"/>
+  </worldbody>
+</mujoco>

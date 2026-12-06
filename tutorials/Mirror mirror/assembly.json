@@ -1,0 +1,10 @@
+{
+  "camera": {"target": [0, 0, 0.37], "distance": 2.45, "azimuth": 0.98, "elevation": 0.5},
+  "kinematic": true,
+  "instances": [
+    {"id": "center_plate", "name": "center_plate", "kind": "box", "fixed": true, "color": 15045977, "position": [-0.025, 0.05, 0.57], "params": {"sx": 0.05, "sy": 0.58, "sz": 0.44}},
+    {"id": "front_wheel", "name": "front_wheel", "kind": "cylinder", "fixed": true, "color": 4739418, "position": [0.414, -0.345, 0.18], "quaternion": [0.7071067811865476, 0, 0.7071067811865476, 0], "params": {"h": 0.22, "topRx": 0.18, "topRy": 0.18, "botRx": 0.18, "botRy": 0.18}},
+    {"id": "rear_wheel", "name": "rear_wheel", "kind": "cylinder", "fixed": true, "color": 4739418, "position": [0.414, 0.345, 0.18], "quaternion": [0.7071067811865476, 0, 0.7071067811865476, 0], "params": {"h": 0.22, "topRx": 0.18, "topRy": 0.18, "botRx": 0.18, "botRy": 0.18}}
+  ],
+  "mates": []
+}

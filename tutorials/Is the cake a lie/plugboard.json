@@ -1,0 +1,62 @@
+{
+  "entities": {
+    "left_wheel": {
+      "type": "rotary_velocity_actuator",
+      "min_limit": -12.566,
+      "max_limit": 12.566,
+      "show_ui": false,
+      "communicate": true,
+      "microcontroller": 0,
+      "invert": false,
+      "int8_range": "100"
+    },
+    "right_wheel": {
+      "type": "rotary_velocity_actuator",
+      "min_limit": -12.566,
+      "max_limit": 12.566,
+      "show_ui": false,
+      "communicate": true,
+      "microcontroller": 0,
+      "invert": false,
+      "int8_range": "100"
+    },
+    "imu": {
+      "type": "imu",
+      "communicate": true,
+      "microcontroller": 0
+    }
+  },
+  "communication": {
+    "connectivity": "ble",
+    "microcontrollers": {
+      "0": {
+        "tx": {
+          "type": "outgoing",
+          "cmdid": 0,
+          "bit_layout": {
+            "left_wheel": [0, 7],
+            "right_wheel": [8, 15]
+          }
+        },
+        "rx": {
+          "type": "incoming",
+          "responseid": 0,
+          "bit_layout": {
+            "imu": [0, 63]
+          }
+        }
+      }
+    }
+  },
+  "skills": {
+    "drive": {
+      "enabled": true,
+      "input_output": ["left_wheel", "right_wheel"],
+      "gamepad": "mobile",
+      "script": "library:tank_drive.js",
+      "interface": {
+        "max_speed": { "min_limit": 0, "max_limit": 20 }
+      }
+    }
+  }
+}

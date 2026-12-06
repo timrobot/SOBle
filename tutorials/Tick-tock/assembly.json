@@ -1,0 +1,19 @@
+{
+  "camera": { "target": [0, 0, 0.87], "distance": 2.1, "azimuth": 0.44, "elevation": 0.30 },
+  "kinematic": true,
+  "mates": [
+    {
+      "id": "clock-pivot-connector",
+      "name": "Clock Pivot",
+      "type": "create-mate",
+      "origin": {
+        "instanceId": "clock_pivot",
+        "displayName": "Front of clock pivot",
+        "localPos": [0, 0, 0.06],
+        "localQuat": [1, 0, 0, 0]
+      },
+      "visible": true,
+      "draft": false
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+import{t as e}from"./occt-wasm-0VG3xc5n.js";var t=/* @__PURE__ */ e(((e,t)=>{t.exports={}}));export default t();

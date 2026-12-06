@@ -1,0 +1,72 @@
+<mujoco model="tracks">
+  <!-- The railway: bed, sleepers, rails, the gold guide block and the two stop markers.
+       Included by scene.xml; the editor loads it as its own assembly. -->
+  <asset>
+    <material name="ballast" rgba="0.32 0.34 0.34 1"/>
+    <material name="wood" rgba="0.37 0.20 0.12 1"/>
+    <material name="steel" rgba="0.56 0.61 0.66 1"/>
+    <material name="gold" rgba="0.84 0.57 0.18 1"/>
+    <material name="red" rgba="0.70 0.14 0.11 1"/>
+  </asset>
+  <worldbody>
+    <geom name="track_bed" type="box" pos="-0.40 0 0.015" size="7.968 0.40 0.015" material="ballast"/>
+    <geom name="tie_left_21" type="box" pos="-8.20 0 0.043" size="0.048 0.34 0.013" material="wood"/>
+    <geom name="tie_left_20" type="box" pos="-7.90 0 0.043" size="0.048 0.34 0.013" material="wood"/>
+    <geom name="tie_left_19" type="box" pos="-7.60 0 0.043" size="0.048 0.34 0.013" material="wood"/>
+    <geom name="tie_left_18" type="box" pos="-7.30 0 0.043" size="0.048 0.34 0.013" material="wood"/>
+    <geom name="tie_left_17" type="box" pos="-7.00 0 0.043" size="0.048 0.34 0.013" material="wood"/>
+    <geom name="tie_left_16" type="box" pos="-6.70 0 0.043" size="0.048 0.34 0.013" material="wood"/>
+    <geom name="tie_left_15" type="box" pos="-6.40 0 0.043" size="0.048 0.34 0.013" material="wood"/>
+    <geom name="tie_left_14" type="box" pos="-6.10 0 0.043" size="0.048 0.34 0.013" material="wood"/>
+    <geom name="tie_left_13" type="box" pos="-5.80 0 0.043" size="0.048 0.34 0.013" material="wood"/>
+    <geom name="tie_left_12" type="box" pos="-5.50 0 0.043" size="0.048 0.34 0.013" material="wood"/>
+    <geom name="tie_left_11" type="box" pos="-5.20 0 0.043" size="0.048 0.34 0.013" material="wood"/>
+    <geom name="tie_left_10" type="box" pos="-4.90 0 0.043" size="0.048 0.34 0.013" material="wood"/>
+    <geom name="tie_left_9" type="box" pos="-4.60 0 0.043" size="0.048 0.34 0.013" material="wood"/>
+    <geom name="tie_left_8" type="box" pos="-4.30 0 0.043" size="0.048 0.34 0.013" material="wood"/>
+    <geom name="tie_left_7" type="box" pos="-4.00 0 0.043" size="0.048 0.34 0.013" material="wood"/>
+    <geom name="tie_left_6" type="box" pos="-3.70 0 0.043" size="0.048 0.34 0.013" material="wood"/>
+    <geom name="tie_left_5" type="box" pos="-3.40 0 0.043" size="0.048 0.34 0.013" material="wood"/>
+    <geom name="tie_left_4" type="box" pos="-3.10 0 0.043" size="0.048 0.34 0.013" material="wood"/>
+    <geom name="tie_left_3" type="box" pos="-2.80 0 0.043" size="0.048 0.34 0.013" material="wood"/>
+    <geom name="tie_left_2" type="box" pos="-2.50 0 0.043" size="0.048 0.34 0.013" material="wood"/>
+    <geom name="tie_left_1" type="box" pos="-2.20 0 0.043" size="0.048 0.34 0.013" material="wood"/>
+    <geom name="tie_1" type="box" pos="-1.90 0 0.043" size="0.048 0.34 0.013" material="wood"/>
+    <geom name="tie_2" type="box" pos="-1.60 0 0.043" size="0.048 0.34 0.013" material="wood"/>
+    <geom name="tie_3" type="box" pos="-1.30 0 0.043" size="0.048 0.34 0.013" material="wood"/>
+    <geom name="tie_4" type="box" pos="-1.00 0 0.043" size="0.048 0.34 0.013" material="wood"/>
+    <geom name="tie_5" type="box" pos="-0.70 0 0.043" size="0.048 0.34 0.013" material="wood"/>
+    <geom name="tie_6" type="box" pos="-0.40 0 0.043" size="0.048 0.34 0.013" material="wood"/>
+    <geom name="tie_7" type="box" pos="-0.10 0 0.043" size="0.048 0.34 0.013" material="wood"/>
+    <geom name="tie_8" type="box" pos="0.20 0 0.043" size="0.048 0.34 0.013" material="wood"/>
+    <geom name="tie_9" type="box" pos="0.50 0 0.043" size="0.048 0.34 0.013" material="wood"/>
+    <geom name="tie_10" type="box" pos="0.80 0 0.043" size="0.048 0.34 0.013" material="wood"/>
+    <geom name="tie_11" type="box" pos="1.10 0 0.043" size="0.048 0.34 0.013" material="wood"/>
+    <geom name="tie_right_1" type="box" pos="1.40 0 0.043" size="0.048 0.34 0.013" material="wood"/>
+    <geom name="tie_right_2" type="box" pos="1.70 0 0.043" size="0.048 0.34 0.013" material="wood"/>
+    <geom name="tie_right_3" type="box" pos="2.00 0 0.043" size="0.048 0.34 0.013" material="wood"/>
+    <geom name="tie_right_4" type="box" pos="2.30 0 0.043" size="0.048 0.34 0.013" material="wood"/>
+    <geom name="tie_right_5" type="box" pos="2.60 0 0.043" size="0.048 0.34 0.013" material="wood"/>
+    <geom name="tie_right_6" type="box" pos="2.90 0 0.043" size="0.048 0.34 0.013" material="wood"/>
+    <geom name="tie_right_7" type="box" pos="3.20 0 0.043" size="0.048 0.34 0.013" material="wood"/>
+    <geom name="tie_right_8" type="box" pos="3.50 0 0.043" size="0.048 0.34 0.013" material="wood"/>
+    <geom name="tie_right_9" type="box" pos="3.80 0 0.043" size="0.048 0.34 0.013" material="wood"/>
+    <geom name="tie_right_10" type="box" pos="4.10 0 0.043" size="0.048 0.34 0.013" material="wood"/>
+    <geom name="tie_right_11" type="box" pos="4.40 0 0.043" size="0.048 0.34 0.013" material="wood"/>
+    <geom name="tie_right_12" type="box" pos="4.70 0 0.043" size="0.048 0.34 0.013" material="wood"/>
+    <geom name="tie_right_13" type="box" pos="5.00 0 0.043" size="0.048 0.34 0.013" material="wood"/>
+    <geom name="tie_right_14" type="box" pos="5.30 0 0.043" size="0.048 0.34 0.013" material="wood"/>
+    <geom name="tie_right_15" type="box" pos="5.60 0 0.043" size="0.048 0.34 0.013" material="wood"/>
+    <geom name="tie_right_16" type="box" pos="5.90 0 0.043" size="0.048 0.34 0.013" material="wood"/>
+    <geom name="tie_right_17" type="box" pos="6.20 0 0.043" size="0.048 0.34 0.013" material="wood"/>
+    <geom name="tie_right_18" type="box" pos="6.50 0 0.043" size="0.048 0.34 0.013" material="wood"/>
+    <geom name="tie_right_19" type="box" pos="6.80 0 0.043" size="0.048 0.34 0.013" material="wood"/>
+    <geom name="tie_right_20" type="box" pos="7.10 0 0.043" size="0.048 0.34 0.013" material="wood"/>
+    <geom name="tie_right_21" type="box" pos="7.40 0 0.043" size="0.048 0.34 0.013" material="wood"/>
+    <geom name="near_rail" type="box" pos="-0.40 -0.21 0.078" size="7.824 0.022 0.022" material="steel"/>
+    <geom name="far_rail" type="box" pos="-0.40 0.21 0.078" size="7.824 0.022 0.022" material="steel"/>
+    <geom name="track_guide" type="box" pos="0 0 0.077" size="0.09 0.11 0.023" material="gold"/>
+    <geom name="left_stop_marker" type="box" pos="-3 -0.345 0.055" size="0.025 0.038 0.025" material="red"/>
+    <geom name="right_stop_marker" type="box" pos="3 -0.345 0.055" size="0.025 0.038 0.025" material="red"/>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,14 @@
+<mujoco model="all_aboard">
+  <compiler angle="degree"/>
+  <option gravity="0 0 -9.81" timestep="0.002" integrator="implicitfast"/>
+  <include file="Tracks.xml"/>
+  <include file="Coal wagon.xml"/>
+  <include file="Passenger car 1.xml"/>
+  <include file="Passenger car 2.xml"/>
+  <worldbody>
+    <geom name="floor" type="plane" size="4 4 0.1"/>
+  </worldbody>
+  <custom>
+    <text name="roble__format" data="roble scene 1"/>
+  </custom>
+</mujoco>
