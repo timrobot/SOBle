@@ -340,15 +340,15 @@
         so +z is up when the foot is parallel to the body.
       -->
       <body name="L1" pos="-0.070358 0 0.04765">
-        <joint name="J1" type="hinge" axis="0 -1 0" range="-90 90" damping="1"/>
+        <joint name="J1" type="hinge" axis="0 -1 0" range="-90 33.528" damping="1"/>
         <geom name="motor_j1" group="1" type="cylinder" material="leg" mass="0.8" size="0.0275 0.04026075" quat="0.707106781 0.707106781 0 0" contype="0" conaffinity="0"/>
         <geom name="L1" group="1" type="box" material="leg" mass="0.15" pos="-0.09525 0 0" size="0.09525 0.02875 0.0275"/>
         <body name="L2" pos="-0.1905 0 0">
-          <joint name="J2" type="hinge" axis="0 -1 0" range="0 165" damping="1"/>
+          <joint name="J2" type="hinge" axis="0 -1 0" range="25 165.174" damping="1"/>
           <geom name="motor_j2" group="1" type="cylinder" material="leg" mass="0.8" size="0.0275 0.04026075" quat="0.707106781 0.707106781 0 0" contype="0" conaffinity="0"/>
           <geom name="L2" group="1" type="box" material="leg" mass="0.15" pos="-0.10795 0 0" size="0.10795 0.05375 0.01975"/>
           <body name="foot" pos="-0.2159 0 0">
-            <joint name="J3" type="hinge" axis="0 -1 0" range="0 155" damping="1"/>
+            <joint name="J3" type="hinge" axis="0 -1 0" range="38 132.43" damping="1"/>
             <geom name="motor_j3" group="1" type="cylinder" material="leg" mass="0.8" size="0.0275 0.04026075" quat="0.707106781 0.707106781 0 0" contype="0" conaffinity="0"/>
             <geom name="foot" group="1" type="box" material="foot" mass="0.15" pos="-0.0889 0 0" size="0.0889 0.02875 0.0275" quat="0 1 0 0" friction="2 0.1 0.05" condim="6"/>
             <site name="foot_bottom" type="box" group="3" pos="-0.0889 0 0.0275" size="0.0889 0.02875 0.001"/>
@@ -395,9 +395,9 @@
     <velocity name="front_right_wheel" joint="front_right_axle" kv="1" ctrlrange="-7.85398163 7.85398163" forcerange="-5 5"/>
     <velocity name="rear_left_wheel" joint="rear_left_axle" kv="1" ctrlrange="-7.85398163 7.85398163" forcerange="-5 5"/>
     <velocity name="rear_right_wheel" joint="rear_right_axle" kv="1" ctrlrange="-7.85398163 7.85398163" forcerange="-5 5"/>
-    <position name="J1" joint="J1" kp="2000" dampratio="1" ctrlrange="-1.5707963 1.5707963" forcerange="-40 40"/>
-    <position name="J2" joint="J2" kp="2000" dampratio="1" ctrlrange="0 2.8797933" forcerange="-40 40"/>
-    <position name="J3" joint="J3" kp="2000" dampratio="1" ctrlrange="0 2.7052603" forcerange="-40 40"/>
+    <position name="J1" joint="J1" kp="2000" dampratio="1" ctrlrange="-1.5707963 0.58517399" forcerange="-40 40"/>
+    <position name="J2" joint="J2" kp="2000" dampratio="1" ctrlrange="0.43633231 2.88283014" forcerange="-40 40"/>
+    <position name="J3" joint="J3" kp="2000" dampratio="1" ctrlrange="0.66322512 2.31133953" forcerange="-40 40"/>
   </actuator>
 
   <!-- Home: J1≈-45.4°, J2≈165°, J3≈60.5° (2.05 in drop, 1.07 in behind the hip). -->

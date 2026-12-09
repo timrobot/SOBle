@@ -49,8 +49,10 @@
       "format": "uint16_12",
       "invert": false,
       "zero_offset": 0,
-      "min_limit": 981,
-      "max_limit": 3029,
+      "min_limit": 985,
+      "max_limit": 2390,
+      "wire_min_limit": 985,
+      "wire_max_limit": 2390,
       "secondary": {
         "enabled": true,
         "format": "int32"
@@ -65,8 +67,10 @@
       "format": "uint16_12",
       "invert": true,
       "zero_offset": 0,
-      "min_limit": 1207,
-      "max_limit": 3084,
+      "min_limit": 736,
+      "max_limit": 2331,
+      "wire_min_limit": 736,
+      "wire_max_limit": 2331,
       "secondary": {
         "enabled": true,
         "format": "int32"
@@ -81,8 +85,10 @@
       "format": "uint16_12",
       "invert": false,
       "zero_offset": 0,
-      "min_limit": 1070,
-      "max_limit": 2834,
+      "min_limit": 1066,
+      "max_limit": 2140,
+      "wire_min_limit": 1066,
+      "wire_max_limit": 2140,
       "secondary": {
         "enabled": true,
         "format": "int32"
