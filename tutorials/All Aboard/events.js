@@ -103,7 +103,7 @@ export function driveTrain() {
   const stops = new Set()
   let sliderId
   return {
-    message: 'Zoom out until you can see both red markers. Select the train to show its triad. Drag the **arrow that points along the rails** until the train stops. Release, then drag the same arrow the other way to the second stop.',
+    message: 'Zoom out until you can see both red markers. Drag the **train** along the rails until it stops. Release, then drag it the other way to the second stop.',
     options: {
       next: 'finished',
       on: {

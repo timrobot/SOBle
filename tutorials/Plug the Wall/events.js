@@ -131,9 +131,10 @@ export function showPlacement() {
 
 export function showResize() {
   return {
-    message: `A new block is too narrow and too short to fill this gap. Select the block to show the **triad**, the three arrows at its center. Click and hold each **square handle**, then drag outward until the block is at least **${minimumWidth} m wide** and **${minimumHeight} m tall**. The chip beside the handle shows the current size in meters.`,
+    message: `A new block is too narrow and too short to fill this gap. Turn on **Scale** in the toolbar, then drag the block outward until it fills the gap: at least **${minimumWidth} m wide** and **${minimumHeight} m tall**. Turn **Scale** off again to go back to moving parts.`,
     options: {
       next: 'showSuccess',
+      highlight_pos: { tool: 'scale' },
       on: {
         type: 'entityChanged',
         where: ({ entity }) => isCenteredBox(entity) && meetsGapMinimums(entity.params),

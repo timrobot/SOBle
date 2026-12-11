@@ -1,6 +1,7 @@
 const clockPivot = 'clock-pivot-connector'
 const swingLimit = 20
-const pendulumSize = { sx: 0.14, sy: 0.12, sz: 0.64 }
+/** Sizes a pendulum scaled by eye may take, in meters: every one clears the cabinet as it swings. */
+export const pendulumRange = { sx: [0.08, 0.2], sy: [0.06, 0.2], sz: [0.5, 0.8] }
 
 const closeTo = (value, target, tolerance = 0.001) =>
   Number.isFinite(value) && Math.abs(value - target) < tolerance
@@ -10,19 +11,19 @@ function boxes(document) {
     kind === 'box' && !draft && !fixed && !grounded)
 }
 
-function sizedBoxes(document, dimensions) {
-  return boxes(document).filter(({ params }) =>
-    dimensions.every((key) => closeTo(params?.[key], pendulumSize[key])))
+function pendulums(document) {
+  return boxes(document).filter(({ params }) => Object.entries(pendulumRange)
+    .every(([key, [min, max]]) => params?.[key] >= min && params[key] <= max))
 }
 
 function topConnectors(document) {
-  const pendulumIds = new Set(sizedBoxes(document, Object.keys(pendulumSize)).map(({ id }) => id))
+  const heights = new Map(pendulums(document).map(({ id, params }) => [id, params.sz]))
   return (document?.mates ?? []).filter((mate) => {
     const origin = mate.origin
     return mate.type === 'create-mate' && mate.valid !== false
-      && pendulumIds.has(origin?.instanceId)
+      && heights.has(origin?.instanceId)
       && origin.localPos?.length === 3
-      && Math.hypot(origin.localPos[0], origin.localPos[1], origin.localPos[2] - pendulumSize.sz / 2) < 0.001
+      && Math.hypot(origin.localPos[0], origin.localPos[1], origin.localPos[2] - heights.get(origin.instanceId) / 2) < 0.001
       && Math.abs(origin.localQuat?.[0]) > 0.9999
   })
 }
@@ -62,30 +63,11 @@ export function init() {
 
 export function sizePendulum() {
   return {
-    message: 'Click the box to show its three arrows. This control is called the **triad**. Click the small square that controls the box’s **width**. Type **0.14 m** and press Enter.',
-    options: {
-      next: 'sizeDepth',
-      on: { type: 'documentChanged', where: ({ document }) => sizedBoxes(document, ['sx']).length > 0 },
-    },
-  }
-}
-
-export function sizeDepth() {
-  return {
-    message: 'Click the small square that controls the box’s **depth**, from front to back. Type **0.12 m** and press Enter.',
-    options: {
-      next: 'sizeHeight',
-      on: { type: 'documentChanged', where: ({ document }) => sizedBoxes(document, ['sx', 'sy']).length > 0 },
-    },
-  }
-}
-
-export function sizeHeight() {
-  return {
-    message: 'Click the small square that controls the box’s **height**. Type **0.64 m** and press Enter. This long piece will be our **pendulum**.',
+    message: 'Turn on **Scale** in the toolbar and drag the box into a long, thin **pendulum**: about **twice as tall** as the cube you placed, and about **half as wide** as the clock face. Orbit to the side and make it thin from front to back too.',
     options: {
       next: 'makePendulumConnector',
-      on: { type: 'documentChanged', where: ({ document }) => sizedBoxes(document, Object.keys(pendulumSize)).length > 0 },
+      highlight_pos: { tool: 'scale' },
+      on: { type: 'documentChanged', where: ({ document }) => pendulums(document).length > 0 },
     },
   }
 }
@@ -155,8 +137,7 @@ export function setLimits() {
 
 function observedStop({ document, transform }) {
   const hinge = findHinge(document, true)
-  if (!hinge || transform?.type !== 'rotate' || transform.axis !== 'y'
-    || transform.entityId !== hinge.pendulumId) return 0
+  if (!hinge || transform?.type !== 'rotate' || transform.entityId !== hinge.pendulumId) return 0
   const pose = document.poses?.find(({ id }) => id === hinge.pendulumId)
   if (!pose?.quat) return 0
   const [w, x, y, z] = pose.quat
@@ -167,9 +148,10 @@ function observedStop({ document, transform }) {
 export function swingPendulum() {
   let firstStop = 0
   return {
-    message: 'Select the pendulum to show its triad. Hold the **round handle above its center**. Drag sideways until the pendulum stops, then release.',
+    message: 'Turn on **Rotate** in the toolbar. Then drag the pendulum sideways until it stops, and release.',
     options: {
       next: () => swingBack(firstStop),
+      highlight_pos: { tool: 'rotate' },
       on: {
         type: 'documentChanged',
         where: (event) => {
@@ -183,7 +165,7 @@ export function swingPendulum() {
 
 function swingBack(firstStop) {
   return {
-    message: 'You reached the first stop. Drag the same round handle the other way until the pendulum stops again, then release.',
+    message: 'You reached the first stop. Drag the pendulum the other way until it stops again, then release.',
     options: {
       next: 'finished',
       on: { type: 'documentChanged', where: (event) => observedStop(event) === -firstStop },
@@ -193,7 +175,7 @@ function swingBack(firstStop) {
 
 export function finished() {
   return {
-    message: '## Congratulations!\nYou built a pendulum, attached it with a Revolute mate, and used the triad to swing it to both angular stops.\n\nClick the **Plugboard icon** in the upper-left corner to exit, then choose **Tutorials** to try another lesson.',
+    message: '## Congratulations!\nYou built a pendulum, attached it with a Revolute mate, and used **Rotate** to swing it to both angular stops.\n\nClick the **Plugboard icon** in the upper-left corner to exit, then choose **Tutorials** to try another lesson.',
     options: null,
   }
 }
