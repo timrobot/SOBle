@@ -205,7 +205,7 @@ function pathRatesRad(q1, q2, q3, targetH, targetF) {
 
 /**
  * Advance commanded joints by one LIFT_DT using closed-form path rates.
- * Returns degrees (interface space).
+ * Returns degrees (model units).
  */
 function pathStepDeg(j1Deg, j2Deg, j3Deg, targetH, targetF) {
   const q1 = j1Deg * RAD;
@@ -271,6 +271,7 @@ function tankWheels(cmd) {
 let mode = 'neutral';
 let targetHeight = null;
 let targetForward = null;
+let previousUi = null;
 let prevPad = { a: false, b: false, y: false, x: false };
 /** Last commanded joints (seeded from sensors; planned open-loop so contact noise doesn't shake the foot). */
 let cmdJ1 = null;
@@ -296,10 +297,12 @@ function startCommand(nextMode, nextH, nextF, curH, curF) {
   targetForward = clampedF;
 }
 
-export function step(input_output, _input, _iface, gamepad) {
-  const sensJ1 = readNum(input_output, 'J1', -45.4);
-  const sensJ2 = readNum(input_output, 'J2', 165);
-  const sensJ3 = readNum(input_output, 'J3', 60.5);
+export function step(outputs, input, ui, gamepad) {
+  const readings = Object.hasOwn(input ?? {}, 'J1') ? input : outputs;
+  if (![readings?.J1, readings?.J2, readings?.J3].every(Number.isFinite)) return omniWheels(gamepad);
+  const sensJ1 = readNum(readings, 'J1', -45.4);
+  const sensJ2 = readNum(readings, 'J2', 165);
+  const sensJ3 = readNum(readings, 'J3', 60.5);
 
   if (cmdJ1 == null) {
     cmdJ1 = sensJ1;
@@ -322,6 +325,15 @@ export function step(input_output, _input, _iface, gamepad) {
   lastSensJ2 = sensJ2;
 
   const { height: curH, forward: curF } = stanceFromJointsDeg(cmdJ1, cmdJ2);
+  if (Number.isFinite(ui?.height) && Number.isFinite(ui?.forward)) {
+    const heightChanged = previousUi && ui.height !== previousUi.height;
+    const forwardChanged = previousUi && ui.forward !== previousUi.forward;
+    if (heightChanged || forwardChanged) {
+      startCommand('ui', heightChanged ? ui.height : (targetHeight ?? curH),
+        forwardChanged ? ui.forward : (targetForward ?? curF), curH, curF);
+    }
+    previousUi = { height: ui.height, forward: ui.forward };
+  }
 
   const a = padPressed(gamepad, 'a');
   const b = padPressed(gamepad, 'b');
@@ -380,9 +392,11 @@ export function step(input_output, _input, _iface, gamepad) {
   };
 }
 
-export function update(input_output, _input, _iface, _gamepad) {
-  const curJ1 = readNum(input_output, 'J1', -45.4);
-  const curJ2 = readNum(input_output, 'J2', 165);
+export function update(outputs, input) {
+  const readings = Object.hasOwn(input ?? {}, 'J1') ? input : outputs;
+  if (!Number.isFinite(readings?.J1) || !Number.isFinite(readings?.J2)) return {};
+  const curJ1 = readings.J1;
+  const curJ2 = readings.J2;
   const { height, forward } = stanceFromJointsDeg(curJ1, curJ2);
   return { height, forward };
 }

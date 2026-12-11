@@ -23,6 +23,6 @@ function wheelsFromPad(gamepad) {
   return { wheel_left: left, wheel_right: right }
 }
 
-export function step(_input_output, _input, _iface, gamepad) {
+export function step(_outputs, _input, _variables, gamepad) {
   return wheelsFromPad(gamepad)
 }

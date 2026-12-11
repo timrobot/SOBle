@@ -1,5 +1,4 @@
 {
-  "entities": {},
-  "communication": { "connectivity": "ble", "microcontrollers": { "0": {} } },
+  "communication": { "connectivity": "ble", "microcontrollers": {} },
   "skills": {}
 }

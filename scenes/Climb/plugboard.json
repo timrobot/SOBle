@@ -1,166 +1,59 @@
 {
-  "entities": {
-    "front_left_wheel": {
-      "type": "rotary_velocity_actuator",
-      "min_limit": -7.854,
-      "max_limit": 7.854,
-      "show_ui": false,
-      "communicate": true,
-      "microcontroller": 0,
-      "invert": false,
-      "int8_range": "100"
-    },
-    "front_right_wheel": {
-      "type": "rotary_velocity_actuator",
-      "min_limit": -7.854,
-      "max_limit": 7.854,
-      "show_ui": false,
-      "communicate": true,
-      "microcontroller": 0,
-      "invert": false,
-      "int8_range": "100"
-    },
-    "rear_left_wheel": {
-      "type": "rotary_velocity_actuator",
-      "min_limit": -7.854,
-      "max_limit": 7.854,
-      "show_ui": false,
-      "communicate": true,
-      "microcontroller": 0,
-      "invert": false,
-      "int8_range": "100"
-    },
-    "rear_right_wheel": {
-      "type": "rotary_velocity_actuator",
-      "min_limit": -7.854,
-      "max_limit": 7.854,
-      "show_ui": false,
-      "communicate": true,
-      "microcontroller": 0,
-      "invert": false,
-      "int8_range": "100"
-    },
-    "J1": {
-      "type": "rotary_position_actuator",
-      "direct_control": false,
-      "communicate_in": true,
-      "communicate_out": true,
-      "microcontroller": 0,
-      "format": "uint16_12",
-      "invert": false,
-      "zero_offset": 0,
-      "min_limit": 985,
-      "max_limit": 2390,
-      "wire_min_limit": 985,
-      "wire_max_limit": 2390,
-      "secondary": {
-        "enabled": true,
-        "format": "int32"
-      }
-    },
-    "J2": {
-      "type": "rotary_position_actuator",
-      "direct_control": false,
-      "communicate_in": true,
-      "communicate_out": true,
-      "microcontroller": 0,
-      "format": "uint16_12",
-      "invert": true,
-      "zero_offset": 0,
-      "min_limit": 736,
-      "max_limit": 2331,
-      "wire_min_limit": 736,
-      "wire_max_limit": 2331,
-      "secondary": {
-        "enabled": true,
-        "format": "int32"
-      }
-    },
-    "J3": {
-      "type": "rotary_position_actuator",
-      "direct_control": false,
-      "communicate_in": true,
-      "communicate_out": true,
-      "microcontroller": 0,
-      "format": "uint16_12",
-      "invert": false,
-      "zero_offset": 0,
-      "min_limit": 1066,
-      "max_limit": 2140,
-      "wire_min_limit": 1066,
-      "wire_max_limit": 2140,
-      "secondary": {
-        "enabled": true,
-        "format": "int32"
-      }
-    },
-    "height": {
-      "type": "virtual",
-      "unit": "in",
-      "min_limit": 2.05,
-      "max_limit": 10.4,
-      "communicate_out": true,
-      "microcontroller": 0,
-      "format": "int32"
-    },
-    "forward": {
-      "type": "virtual",
-      "unit": "in",
-      "min_limit": 1.07,
-      "max_limit": 10.6,
-      "communicate_out": true,
-      "microcontroller": 0,
-      "format": "int32"
-    }
-  },
   "communication": {
     "connectivity": "ble",
     "microcontrollers": {
       "0": {
-        "tx": {
-          "type": "outgoing",
-          "cmdid": 0,
-          "bit_layout": {
-            "front_left_wheel": [0, 7],
-            "front_right_wheel": [8, 15],
-            "rear_left_wheel": [16, 23],
-            "rear_right_wheel": [24, 31],
-            "J1": [32, 43],
-            "J2": [48, 59],
-            "J3": [64, 75],
-            "height": [80, 111],
-            "forward": [112, 143]
+        "device_id": 0,
+        "formats": [
+          {
+            "name": "motor_control",
+            "type": "tx",
+            "bytes": 21,
+            "msgid": 0
+          },
+          {
+            "name": "joint_feedback",
+            "type": "rx",
+            "bytes": 24,
+            "msgid": 0
           }
-        },
-        "rx": {
-          "type": "incoming",
-          "responseid": 0,
-          "bit_layout": {
-            "J1": [0, 11],
-            "J2": [16, 27],
-            "J3": [32, 43],
-            "J1_secondary": [48, 79],
-            "J2_secondary": [80, 111],
-            "J3_secondary": [112, 143]
-          }
-        }
+        ]
       }
     }
   },
   "skills": {
     "climb": {
       "enabled": true,
-      "input_output": [
-        "front_left_wheel",
-        "front_right_wheel",
-        "rear_left_wheel",
-        "rear_right_wheel",
-        "J1",
-        "J2",
-        "J3",
-        "height",
-        "forward"
+      "input": [
+        "J1:sensor",
+        "J2:sensor",
+        "J3:sensor"
       ],
+      "output": [
+        "front_left_wheel:control",
+        "front_right_wheel:control",
+        "rear_left_wheel:control",
+        "rear_right_wheel:control",
+        "J1:control",
+        "J2:control",
+        "J3:control"
+      ],
+      "ui": {
+        "height": {
+          "min_limit": 2.05,
+          "max_limit": 10.4,
+          "zero_offset": 2.05,
+          "unit": "in",
+          "control": "slider"
+        },
+        "forward": {
+          "min_limit": 1.07,
+          "max_limit": 10.6,
+          "zero_offset": 1.07,
+          "unit": "in",
+          "control": "slider"
+        }
+      },
       "gamepad": "mobile",
       "script": "climb.js"
     }
