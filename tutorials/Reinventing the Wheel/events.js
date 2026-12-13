@@ -35,11 +35,18 @@ export function init() {
 
 export function buildWheel() {
   return {
-    message: `A **Circular Pattern** makes evenly spaced copies around an axis. Click **Circular Pattern** in the upper-left toolbar. Click the **center of the gold hub’s top face** to set the axis. A small gray sphere marks the center.
+    message: {
+      desktop: `A **Circular Pattern** makes evenly spaced copies around an axis. Click **Circular Pattern** in the upper-left toolbar, then click the **center of the gold hub’s top face**. A small gray sphere marks the center.
 
-Under **Instances** on the left, select **Spoke** and **Rim segment**. Set **Instance count** to **${count}** for twelve of each, including the two originals. Press Enter and click the checkmark in the pattern dialog.
+Under **Instances** on the left, select **Spoke** and **Rim segment**. Set **Instance count** to **${count}**, press Enter, and click the checkmark.
 
-If either set of copies is missing, reopen **Circular Pattern** from **Instances** and add the missing part. If the ring is off-center, use the X on the center chip to pick the hub again, then reselect both parts.`,
+Something missing or off-center? Reopen **Circular Pattern** from **Instances** to fix it.`,
+      mobile: `A **Circular Pattern** makes evenly spaced copies around an axis. Tap **Circular Pattern** (in **Patterns**), then tap the **center of the gold hub’s top face**. A small gray sphere marks the center.
+
+Under **Instances**, select **Spoke** and **Rim segment**. Set **Instance count** to **${count}** and tap the checkmark.
+
+Something missing or off-center? Reopen **Circular Pattern** from **Instances** to fix it.`,
+    },
     options: {
       next: 'finished',
       highlight_pos: { tool: 'circular-pattern' },
@@ -51,7 +58,10 @@ If either set of copies is missing, reopen **Circular Pattern** from **Instances
 
 export function finished() {
   return {
-    message: '## Congratulations!\nTwelve spokes connect the hub to a ring of twelve short cylinders. The wheel is complete!\n\nClick the **Plugboard icon** in the upper-left corner to exit, then choose **Tutorials**.',
+    message: {
+      desktop: '## Congratulations!\nTwelve spokes connect the hub to a ring of twelve short cylinders. The wheel is complete!\n\nClick the **Plugboard icon** in the upper-left corner to exit, then choose **Tutorials**.',
+      mobile: '## Congratulations!\nTwelve spokes connect the hub to a ring of twelve short cylinders. The wheel is complete!\n\nTap the **Plugboard icon** in the upper-left corner to exit, then choose **Tutorials**.',
+    },
     options: null,
   }
 }

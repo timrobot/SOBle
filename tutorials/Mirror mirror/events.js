@@ -25,11 +25,18 @@ export function init() {
 
 export function mirrorWheels() {
   return {
-    message: `**Mirror** makes a flipped copy across a flat surface, like a reflection. Click **Mirror** in the upper-left toolbar. Click the **broad gold face of the Center plate facing the two wheels**. Look for **+X center** on the plane chip.
+    message: {
+      desktop: `**Mirror** makes a flipped copy across a flat surface. Click **Mirror** in the upper-left toolbar, then click the **broad gold face of the Center plate facing the wheels**. The plane chip should read **+X center**.
 
-Under **Instances** on the left, select **Front wheel** and **Rear wheel**. Look for two copies across the plate, then click the checkmark in the pattern dialog.
+Under **Instances** on the left, select **Front wheel** and **Rear wheel**, then click the checkmark.
 
-If the copies don’t line up with the axles, reopen **Mirror** from **Instances**. Use the X on the plane chip to pick the gold face again.`,
+Copies off the axles? Reopen **Mirror** from **Instances** and pick the gold face again.`,
+      mobile: `**Mirror** makes a flipped copy across a flat surface. Tap **Mirror** (in **Patterns**), then tap the **broad gold face of the Center plate facing the wheels**. The plane chip should read **+X center**.
+
+Under **Instances**, select **Front wheel** and **Rear wheel**, then tap the checkmark.
+
+Copies off the axles? Reopen **Mirror** from **Instances** and pick the gold face again.`,
+    },
     options: {
       next: 'finished',
       highlight_pos: { tool: 'mirror' },
@@ -41,7 +48,10 @@ If the copies don’t line up with the axles, reopen **Mirror** from **Instances
 
 export function finished() {
   return {
-    message: '## Congratulations!\nYou’ve given the buggy two matching sides. All four wheels line up on their axles.\n\nClick the **Plugboard icon** in the upper-left corner to exit, then choose **Tutorials**.',
+    message: {
+      desktop: '## Congratulations!\nYou’ve given the buggy two matching sides. All four wheels line up on their axles.\n\nClick the **Plugboard icon** in the upper-left corner to exit, then choose **Tutorials**.',
+      mobile: '## Congratulations!\nYou’ve given the buggy two matching sides. All four wheels line up on their axles.\n\nTap the **Plugboard icon** in the upper-left corner to exit, then choose **Tutorials**.',
+    },
     options: null,
   }
 }

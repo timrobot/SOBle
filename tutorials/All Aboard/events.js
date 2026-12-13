@@ -1,5 +1,8 @@
+// Lengths are meters (the stop markers in Tracks.xml sit at ±3 m); the text
+// shows them in inches, the UI's unit, rounded so typing them passes the 1 mm checks.
 const travel = 3
 const guideOffset = 0.29
+const inches = (meters) => +(meters / 0.0254).toFixed(2)
 const trainCouplerId = 'train_coupler'
 const closeTo = (value, target, tolerance = 0.001) =>
   Number.isFinite(value) && Math.abs(value - target) < tolerance
@@ -39,9 +42,14 @@ export function init() {
   }
 }
 
+const trackSettings = `Check **Move**, enter **${inches(guideOffset)} in** in **Offset Z** to lift it to the train’s height, choose **Rotate about Y**, and enter **90°** so it points down the track.`
+
 export function makeTrackConnector() {
   return {
-    message: `Click **Create Mate**, then click the center of the gold plate’s **top face** between the rails. Look for **+Z center**. Check **Move**, enter **${guideOffset} m** in **Offset Z** to raise the connector to the train’s height, choose **Rotate about Y**, and enter **90°** so it points down the track. Click the checkmark to save.`,
+    message: {
+      desktop: `Click **Create Mate**, then click the center of the gold plate’s **top face** between the rails (**+Z center**). ${trackSettings} Click the checkmark.`,
+      mobile: `Tap **Create Mate** (in **Mates**), then tap the center of the gold plate’s **top face** between the rails (**+Z center**). ${trackSettings} Tap the checkmark.`,
+    },
     options: {
       next: 'makeTrainConnector',
       highlight_pos: { tool: 'create-mate' },
@@ -53,7 +61,10 @@ export function makeTrackConnector() {
 
 export function makeTrainConnector() {
   return {
-    message: 'Click **Create Mate** again. This time pick the center of the **flat gold plate on the front of the train**, called **Train coupler**. Pick its **top face** so the origin reads **+Z center**. Check **Move**, choose **Rotate about Y**, and enter **90°**. Leave all offsets at zero and click the checkmark.',
+    message: {
+      desktop: 'Click **Create Mate** again and click the **top face** of the **Train coupler**, the flat gold plate on the front of the train (**+Z center**). Check **Move**, choose **Rotate about Y**, enter **90°**, and click the checkmark.',
+      mobile: 'Tap **Create Mate** again and tap the **top face** of the **Train coupler**, the flat gold plate on the front of the train (**+Z center**). Check **Move**, choose **Rotate about Y**, enter **90°**, and tap the checkmark.',
+    },
     options: {
       next: 'attachTrain',
       highlight_pos: { tool: 'create-mate' },
@@ -64,7 +75,10 @@ export function makeTrainConnector() {
 
 export function attachTrain() {
   return {
-    message: 'A **Slider mate** lets parts move along one straight axis. Click **Slider** in the toolbar. In **Mate features** on the left, select your **track guide connector first** and your **train coupler connector second**. Use the small X on a connector chip to remove a wrong pick.',
+    message: {
+      desktop: 'A **Slider mate** lets parts move along one straight axis. Click **Slider** in the toolbar. In **Mate features** on the left, select the **track connector first**, then the **train connector**. The X on a chip removes a wrong pick.',
+      mobile: 'A **Slider mate** lets parts move along one straight axis. Tap **Slider** (in **Mates**). In **Mate features**, select the **track connector first**, then the **train connector**. The X on a chip removes a wrong pick.',
+    },
     options: {
       next: 'setLimits',
       highlight_pos: { tool: 'slider' },
@@ -75,7 +89,10 @@ export function attachTrain() {
 
 export function setLimits() {
   return {
-    message: `Check **Limits** in the Slider dialog. Enter **-${travel} m** in **Min** and **${travel} m** in **Max**, then click the checkmark to solve. If you already solved the mate, reopen it from **Mate features**. If you canceled it, create a new Slider with the track connector first and the train connector second.`,
+    message: {
+      desktop: `Check **Limits** in the Slider dialog, enter **-${inches(travel)} in** in **Min** and **${inches(travel)} in** in **Max**, then click the checkmark. Already saved it? Reopen it from **Mate features**.`,
+      mobile: `Check **Limits** in the Slider dialog, enter **-${inches(travel)} in** in **Min** and **${inches(travel)} in** in **Max**, then tap the checkmark. Already saved it? Reopen it from **Mate features**.`,
+    },
     options: {
       next: 'driveTrain',
       on: { type: 'documentChanged', where: ({ document }) => Boolean(findSlider(document, true)) },
@@ -103,7 +120,7 @@ export function driveTrain() {
   const stops = new Set()
   let sliderId
   return {
-    message: 'Zoom out until you can see both red markers. Drag the **train** along the rails until it stops. Release, then drag it the other way to the second stop.',
+    message: 'Zoom out until you see both red markers. Drag the **train** along the rails until it stops, then drag it the other way to the second stop.',
     options: {
       next: 'finished',
       on: {
@@ -126,7 +143,10 @@ export function driveTrain() {
 
 export function finished() {
   return {
-    message: '## Congratulations!\nYou put the train on its rails with a Slider mate and drove it to both travel stops.\n\nClick the **Plugboard icon** in the upper-left corner to exit, then choose **Tutorials** to try another lesson.',
+    message: {
+      desktop: '## Congratulations!\nYou put the train on its rails with a Slider mate and drove it to both travel stops.\n\nClick the **Plugboard icon** in the upper-left corner to exit, then choose **Tutorials** to try another lesson.',
+      mobile: '## Congratulations!\nYou put the train on its rails with a Slider mate and drove it to both travel stops.\n\nTap the **Plugboard icon** in the upper-left corner to exit, then choose **Tutorials** to try another lesson.',
+    },
     options: null,
   }
 }

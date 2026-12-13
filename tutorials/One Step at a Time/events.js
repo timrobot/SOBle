@@ -1,6 +1,9 @@
 const count = 5
+// Step spacing in meters (it meets Landing.xml); the text shows inches, the
+// UI's unit, rounded so typing them stays inside the 3 mm check.
 const run = 0.3
 const rise = 0.2
+const inches = (meters) => +(meters / 0.0254).toFixed(2)
 const starterId = 'starter_step'
 
 function hasStaircase({ document }) {
@@ -24,13 +27,22 @@ export function init() {
   }
 }
 
+const spacing = `Set **Instance count** to **${count}**, including the starter, the red **X** spacing to **${inches(run)} in** and the blue **Z** spacing to **${inches(rise)} in**. Leave the rest at zero.`
+
 export function buildStairs() {
   return {
-    message: `A **Linear Pattern** makes copies a fixed distance apart. Click **Linear Pattern** in the upper-left toolbar, then select **Starter step** under **Instances** on the left.
+    message: {
+      desktop: `A **Linear Pattern** makes copies a fixed distance apart. Click **Linear Pattern** in the upper-left toolbar, then select **Starter step** under **Instances** on the left.
 
-Set **Instance count** to **${count}**, including the starter. Set the red **X** spacing to **${run} m** toward the landing and the blue **Z** spacing to **${rise} m** up. Leave the other fields at zero. Press Enter after each value, then click the checkmark in the pattern dialog.
+${spacing} Press Enter after each value, then click the checkmark.
 
-If the stairs don’t reach the landing, click the **Linear Pattern** row under **Instances** to correct it.`,
+Stairs miss the landing? Click the **Linear Pattern** row under **Instances** to fix it.`,
+      mobile: `A **Linear Pattern** makes copies a fixed distance apart. Tap **Linear Pattern** (in **Patterns**), then select **Starter step** under **Instances**.
+
+${spacing} Then tap the checkmark.
+
+Stairs miss the landing? Tap the **Linear Pattern** row under **Instances** to fix it.`,
+    },
     options: {
       next: 'finished',
       highlight_pos: { tool: 'linear-pattern' },
@@ -41,7 +53,10 @@ If the stairs don’t reach the landing, click the **Linear Pattern** row under 
 
 export function finished() {
   return {
-    message: '## Congratulations!\nYour five steps climb all the way to the landing. One starting step set the shape of the whole flight.\n\nClick the **Plugboard icon** in the upper-left corner to exit, then choose **Tutorials**.',
+    message: {
+      desktop: '## Congratulations!\nYour five steps climb all the way to the landing. One starting step set the shape of the whole flight.\n\nClick the **Plugboard icon** in the upper-left corner to exit, then choose **Tutorials**.',
+      mobile: '## Congratulations!\nYour five steps climb all the way to the landing. One starting step set the shape of the whole flight.\n\nTap the **Plugboard icon** in the upper-left corner to exit, then choose **Tutorials**.',
+    },
     options: null,
   }
 }

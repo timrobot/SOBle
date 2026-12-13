@@ -52,7 +52,10 @@ function findHinge(document, requireLimits = false) {
 
 export function init() {
   return {
-    message: '## Tick-tock\nWe have a clock which is missing its pendulum.\n\nClick :box: **Box** in the top toolbar, then click an open spot beside the clock to place it.',
+    message: {
+      desktop: '## Tick-tock\nThis clock is missing its pendulum.\n\nClick :box: **Box** in the toolbar, then click an open spot beside the clock to place it.',
+      mobile: '## Tick-tock\nThis clock is missing its pendulum.\n\nTap :box: **Box** (in **Shapes**), then tap an open spot beside the clock to place it.',
+    },
     options: {
       next: 'sizePendulum',
       highlight_pos: { tool: 'box' },
@@ -63,7 +66,10 @@ export function init() {
 
 export function sizePendulum() {
   return {
-    message: 'Turn on **Scale** in the toolbar and drag the box into a long, thin **pendulum**: about **twice as tall** as the cube you placed, and about **half as wide** as the clock face. Orbit to the side and make it thin from front to back too.',
+    message: {
+      desktop: 'Turn on **Scale** in the toolbar and drag the box into a long, thin **pendulum**: about **twice as tall** as the cube and **half as wide** as the clock face. Orbit to the side and make it thin front to back too.',
+      mobile: 'Pick **Scale** (in **Transform**) and drag the box into a long, thin **pendulum**: about **twice as tall** as the cube and **half as wide** as the clock face. Orbit to the side and make it thin front to back too.',
+    },
     options: {
       next: 'makePendulumConnector',
       highlight_pos: { tool: 'scale' },
@@ -74,7 +80,10 @@ export function sizePendulum() {
 
 export function makePendulumConnector() {
   return {
-    message: 'The pendulum will hang from its top. Click **Create Mate**, then click the center of its flat **top face**. The dialog should show **+Z center**. This point is called a **mate connector**. If you picked the wrong spot, click the small X beside it and try again.',
+    message: {
+      desktop: 'The pendulum hangs from its top. Click **Create Mate**, then click the center of its **top face** (**+Z center**). This point is a **mate connector**. Wrong spot? Click the X beside it and try again.',
+      mobile: 'The pendulum hangs from its top. Tap **Create Mate** (in **Mates**), then tap the center of its **top face** (**+Z center**). This point is a **mate connector**. Wrong spot? Tap the X beside it and try again.',
+    },
     options: {
       next: 'aimPendulumConnector',
       highlight_pos: { tool: 'create-mate' },
@@ -85,7 +94,10 @@ export function makePendulumConnector() {
 
 export function aimPendulumConnector() {
   return {
-    message: 'Keep the mate dialog open. If you closed the dialog, reopen your connector in **Mate features**.\n\nIn the mate dialog, turn on **Move**, choose **Rotate about X**, and type **90°** in the angle field. Click the checkmark to save.',
+    message: {
+      desktop: 'In the mate dialog, turn on **Move**, choose **Rotate about X**, enter **90°**, and click the checkmark. Closed it? Reopen your connector in **Mate features**.',
+      mobile: 'In the mate dialog, turn on **Move**, choose **Rotate about X**, enter **90°**, and tap the checkmark. Closed it? Reopen your connector in **Mate features**.',
+    },
     options: {
       next: 'startHinge',
       on: { type: 'documentChanged', where: ({ document }) => pendulumConnectors(document).length > 0 },
@@ -95,7 +107,10 @@ export function aimPendulumConnector() {
 
 export function startHinge() {
   return {
-    message: 'Let’s hang the pendulum on a hinge so it can swing. Click **Revolute** in the top toolbar to start the hinge.',
+    message: {
+      desktop: 'Let’s hang the pendulum on a hinge so it can swing. Click **Revolute** in the toolbar.',
+      mobile: 'Let’s hang the pendulum on a hinge so it can swing. Tap **Revolute** (in **Mates**).',
+    },
     options: {
       next: 'attachPendulum',
       highlight_pos: { tool: 'revolute' },
@@ -106,7 +121,10 @@ export function startHinge() {
 
 export function attachPendulum() {
   return {
-    message: 'In the revolute dialog, we have to select two joints. Click on **Clock Pivot** first, then click the connector you made for the pendulum. The pendulum should hang below the clock face.',
+    message: {
+      desktop: 'Click **Clock Pivot** first, then the connector you made on the pendulum. The pendulum should hang below the clock face.',
+      mobile: 'Tap **Clock Pivot** first, then the connector you made on the pendulum. The pendulum should hang below the clock face.',
+    },
     options: {
       next: 'enableLimits',
       highlight_pos: { tool: 'revolute' },
@@ -117,7 +135,10 @@ export function attachPendulum() {
 
 export function enableLimits() {
   return {
-    message: 'The clock needs stops to keep the pendulum from swinging too far. Turn on **Limits** in the Revolute dialog. If you already saved the hinge, click it in **Mate features** to reopen it.',
+    message: {
+      desktop: 'Stops keep the pendulum from swinging too far. Turn on **Limits** in the Revolute dialog. Already saved it? Click it in **Mate features** to reopen it.',
+      mobile: 'Stops keep the pendulum from swinging too far. Turn on **Limits** in the Revolute dialog. Already saved it? Tap it in **Mate features** to reopen it.',
+    },
     options: {
       next: 'setLimits',
       on: { type: 'documentChanged', where: ({ document }) => Boolean(findHinge(document)?.mate.limitsEnabled) },
@@ -127,7 +148,10 @@ export function enableLimits() {
 
 export function setLimits() {
   return {
-    message: `Set **Min** to **-${swingLimit}°** and **Max** to **${swingLimit}°**. The two numbers set a stop on each side. Click the checkmark to save the hinge.`,
+    message: {
+      desktop: `Set **Min** to **-${swingLimit}°** and **Max** to **${swingLimit}°**, one stop on each side. Click the checkmark to save the hinge.`,
+      mobile: `Set **Min** to **-${swingLimit}°** and **Max** to **${swingLimit}°**, one stop on each side. Tap the checkmark to save the hinge.`,
+    },
     options: {
       next: 'swingPendulum',
       on: { type: 'documentChanged', where: ({ document }) => Boolean(findHinge(document, true)) },
@@ -148,7 +172,10 @@ function observedStop({ document, transform }) {
 export function swingPendulum() {
   let firstStop = 0
   return {
-    message: 'Turn on **Rotate** in the toolbar. Then drag the pendulum sideways until it stops, and release.',
+    message: {
+      desktop: 'Turn on **Rotate** in the toolbar, then drag the pendulum sideways until it stops.',
+      mobile: 'Pick **Rotate** (in **Transform**), then drag the pendulum sideways until it stops.',
+    },
     options: {
       next: () => swingBack(firstStop),
       highlight_pos: { tool: 'rotate' },
@@ -165,7 +192,7 @@ export function swingPendulum() {
 
 function swingBack(firstStop) {
   return {
-    message: 'You reached the first stop. Drag the pendulum the other way until it stops again, then release.',
+    message: 'First stop! Now drag the pendulum the other way until it stops again.',
     options: {
       next: 'finished',
       on: { type: 'documentChanged', where: (event) => observedStop(event) === -firstStop },
@@ -175,7 +202,10 @@ function swingBack(firstStop) {
 
 export function finished() {
   return {
-    message: '## Congratulations!\nYou built a pendulum, attached it with a Revolute mate, and used **Rotate** to swing it to both angular stops.\n\nClick the **Plugboard icon** in the upper-left corner to exit, then choose **Tutorials** to try another lesson.',
+    message: {
+      desktop: '## Congratulations!\nYou built a pendulum, hung it with a Revolute mate, and used **Rotate** to swing it to both stops.\n\nClick the **Plugboard icon** in the upper-left corner to exit, then choose **Tutorials** to try another lesson.',
+      mobile: '## Congratulations!\nYou built a pendulum, hung it with a Revolute mate, and used **Rotate** to swing it to both stops.\n\nTap the **Plugboard icon** in the upper-left corner to exit, then choose **Tutorials** to try another lesson.',
+    },
     options: null,
   }
 }

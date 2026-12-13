@@ -7,33 +7,47 @@ export function init() {
 
 export function connect() {
   return {
-    message: 'Click the **Bluetooth** button in the top bar and pick your robot from the list. When it connects, the button lights up and the robot starts sending its **IMU** readings.',
+    message: {
+      desktop: 'Click **Bluetooth** in the top bar and pick your robot. When it connects, the button lights up and the robot starts sending its **IMU** readings.',
+      mobile: 'Tap **Bluetooth** in the top bar and pick your robot. When it connects, the button lights up and the robot starts sending its **IMU** readings.',
+    },
     options: { next: 'tilt' },
   }
 }
 
 export function tilt() {
   return {
-    message: 'Pick the robot up and tilt it. The rover on screen tilts and turns with it: the IMU is the only thing the robot tells the app, and it says which way the chassis is facing.\n\nPut the robot back on the floor when you’re done.',
+    message: 'Pick the robot up and tilt it. The rover on screen follows: the IMU tells the app which way the chassis is facing.\n\nPut the robot back on the floor when you’re done.',
     options: { next: 'drive' },
   }
 }
 
 export function drive() {
   return {
-    message: `Click **Enable** in the top bar to switch on the motors, then drive with the **joystick** in the lower left, or with **W A S D**:
+    message: {
+      desktop: `Click **Enable** in the top bar, then drive with the **joystick** in the lower left, or with **W A S D**:
 
-* push up to drive forward, down to back up
+* up and down drive forward and back
+* left and right turn on the spot
+
+Click **Disable** to stop the motors at any time.`,
+      mobile: `Tap **Enable** in the top bar, then drive with the **joystick** in the lower left:
+
+* push up or down to drive forward or back
 * push left or right to turn on the spot
 
-Each push sends a speed to the left and right motors. Click **Disable** to stop them at any time.`,
+Tap **Disable** to stop the motors at any time.`,
+    },
     options: { next: 'finished' },
   }
 }
 
 export function finished() {
   return {
-    message: '## The cake is real\nYou drove a real robot with the same tank drive skill as the simulation, and watched it report back through its IMU.\n\nClick the **Plugboard icon** in the upper-left corner to disconnect and exit.',
+    message: {
+      desktop: '## The cake is real\nYou drove a real robot with the same tank drive skill as the simulation, and watched it report back through its IMU.\n\nClick the **Plugboard icon** in the upper-left corner to disconnect and exit.',
+      mobile: '## The cake is real\nYou drove a real robot with the same tank drive skill as the simulation, and watched it report back through its IMU.\n\nTap the **Plugboard icon** in the upper-left corner to disconnect and exit.',
+    },
     options: null,
   }
 }

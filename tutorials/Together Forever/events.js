@@ -1,5 +1,9 @@
 const forearmAngle = 60
-const shieldOffset = -0.20
+// The shield is sized in inches, the UI's unit; the checks compare meters.
+const INCH = 0.0254
+const shieldInches = { x: 27, y: 17, z: 2 }
+const shieldOffsetInches = -8
+const shieldOffset = shieldOffsetInches * INCH
 const centerTolerance = 0.001
 const angleTolerance = 0.1
 
@@ -17,11 +21,20 @@ function cylinders(document) {
   )
 }
 
-function shapedShields(document) {
+// Desktop types the sizes; touch has no size field, so a shield shaped by
+// dragging with Scale only has to be close: a flat oval, wider than deep.
+const shieldTolerance = {
+  desktop: { h: 0.005, rx: 0.005, ry: 0.005 },
+  mobile: { h: 0.03, rx: 0.06, ry: 0.05 },
+}
+
+function shapedShields(document, device = 'desktop') {
+  const tolerance = shieldTolerance[device] ?? shieldTolerance.desktop
   return cylinders(document).filter(({ params }) =>
-    isNear(params?.h, 0.05, 0.005)
-      && isNear(params.topRx, 0.34, 0.005) && isNear(params.botRx, 0.34, 0.005)
-      && isNear(params.topRy, 0.22, 0.005) && isNear(params.botRy, 0.22, 0.005),
+    isNear(params?.h, shieldInches.z * INCH, tolerance.h)
+      && isNear(params.topRx, shieldInches.x * INCH / 2, tolerance.rx) && isNear(params.botRx, shieldInches.x * INCH / 2, tolerance.rx)
+      && isNear(params.topRy, shieldInches.y * INCH / 2, tolerance.ry) && isNear(params.botRy, shieldInches.y * INCH / 2, tolerance.ry)
+      && params.topRx > params.topRy,
   )
 }
 
@@ -57,14 +70,17 @@ function shieldConnectors(document, shield) {
 
 export function init() {
   return {
-    message: '## Together Forever\nThis statue needs a shield to protect them from arrows. Let’s make an oval shield and attach it to their raised arm.',
+    message: '## Together Forever\nThis statue needs a shield against arrows. Let’s make an oval shield and attach it to their raised arm.',
     options: { next: 'placeCylinder' },
   }
 }
 
 export function placeCylinder() {
   return {
-    message: 'Start with a cylinder. Click **Cylinder** in the toolbar, then click the grid beside the statue to place it.',
+    message: {
+      desktop: 'Start with a cylinder. Click **Cylinder** in the toolbar, then click the grid beside the statue to place it.',
+      mobile: 'Start with a cylinder. Tap **Cylinder** (in **Shapes**), then tap beside the statue to place it.',
+    },
     options: {
       next: 'shapeShield',
       highlight_pos: { tool: 'cylinder' },
@@ -75,17 +91,23 @@ export function placeCylinder() {
 
 export function shapeShield() {
   return {
-    message: 'Let’s flatten the cylinder into an oval.\n\nDrag a **square handle** to open its size field. Set the **width (X)** to **0.68 m**, the **depth (Y)** to **0.44 m**, and the **height (Z)** to **0.05 m**. Press Enter after each value.',
+    message: {
+      desktop: `Flatten the cylinder into an oval. Drag a **square handle** to open its size field, then set **X** to **${shieldInches.x} in**, **Y** to **${shieldInches.y} in**, and **Z** to **${shieldInches.z} in**, pressing Enter after each.`,
+      mobile: `Flatten the cylinder into an oval shield. Pick **Scale** (in **Transform**) and drag it to about **${shieldInches.x} in** wide (X), **${shieldInches.y} in** deep (Y) and **${shieldInches.z} in** thick. Close is good enough.`,
+    },
     options: {
       next: 'makeForearmConnector',
-      on: { type: 'documentChanged', where: ({ document }) => shapedShields(document).length > 0 },
+      on: { type: 'documentChanged', where: ({ document, device }) => shapedShields(document, device).length > 0 },
     },
   }
 }
 
 export function makeForearmConnector() {
   return {
-    message: 'A **mate connector** marks where two parts will join. Click **Create Mate**, then click the **curved middle of the raised gold forearm**. Look for **center · +Z** in the dialog.\n\nTurn on **Move**, choose **Rotate about X**, and enter **60°**. Click the checkmark to save.',
+    message: {
+      desktop: 'A **mate connector** marks where two parts join. Click **Create Mate**, then click the **curved middle of the raised gold forearm** (**center · +Z**).\n\nTurn on **Move**, choose **Rotate about X**, enter **60°**, and click the checkmark.',
+      mobile: 'A **mate connector** marks where two parts join. Tap **Create Mate** (in **Mates**), then tap the **curved middle of the raised gold forearm** (**center · +Z**).\n\nTurn on **Move**, choose **Rotate about X**, enter **60°**, and tap the checkmark.',
+    },
     options: {
       next: 'makeShieldConnector',
       highlight_pos: { tool: 'create-mate' },
@@ -96,22 +118,25 @@ export function makeForearmConnector() {
 
 export function makeShieldConnector() {
   return {
-    message: 'Click **Create Mate** again. This time click the center of the shield’s **flat top face**. Look for **+Z center** in the dialog.\n\nTurn on **Move** and enter **-0.20 m** in **Offset Z** to leave room for the arm. Click the checkmark to save.',
+    message: {
+      desktop: `Click **Create Mate** again, then the center of the shield’s **flat top face** (**+Z center**).\n\nTurn on **Move**, enter **${shieldOffsetInches} in** in **Offset Z** to leave room for the arm, and click the checkmark.`,
+      mobile: `Tap **Create Mate** again, then the center of the shield’s **flat top face** (**+Z center**).\n\nTurn on **Move**, enter **${shieldOffsetInches} in** in **Offset Z** to leave room for the arm, and tap the checkmark.`,
+    },
     options: {
       next: 'fastenShield',
       highlight_pos: { tool: 'create-mate' },
-      on: { type: 'documentChanged', where: ({ document }) =>
-        shapedShields(document).some((shield) => shieldConnectors(document, shield).length > 0) },
+      on: { type: 'documentChanged', where: ({ document, device }) =>
+        shapedShields(document, device).some((shield) => shieldConnectors(document, shield).length > 0) },
     },
   }
 }
 
-export function shieldIsFastened(document) {
+export function shieldIsFastened(document, device = 'desktop') {
   const forearm = part(document, 'left_forearm')
   const armPose = document?.poses.find((pose) => pose.id === forearm?.id)
   if (!armPose) return false
   const forearmIds = new Set(forearmConnectors(document).map((mate) => mate.id))
-  return shapedShields(document).some((shield) => {
+  return shapedShields(document, device).some((shield) => {
     const shieldIds = new Set(shieldConnectors(document, shield).map((mate) => mate.id))
     const fastened = document.mates.some((mate) => {
       if (mate.type !== 'fastened' || mate.draft || mate.valid !== true) return false
@@ -130,18 +155,24 @@ export function shieldIsFastened(document) {
 
 export function fastenShield() {
   return {
-    message: 'A **Fastened mate** holds two parts together. Click **Fastened** in the toolbar. In **Mate features** on the left, click the **forearm connector** first, then the **shield connector**.\n\nThe shield should stand upright **in front of** the forearm. Use **Flip** if it sits behind the arm, or **Reorient** if it’s sideways. Click the checkmark to save. To make a correction, reopen the Fastened mate from **Mate features**.',
+    message: {
+      desktop: 'A **Fastened mate** holds two parts together. Click **Fastened** in the toolbar. In **Mate features** on the left, click the **forearm connector**, then the **shield connector**.\n\nThe shield should stand upright **in front of** the forearm. Use **Flip** if it’s behind, **Reorient** if it’s sideways, then click the checkmark.',
+      mobile: 'A **Fastened mate** holds two parts together. Tap **Fastened** (in **Mates**). In **Mate features**, tap the **forearm connector**, then the **shield connector**.\n\nThe shield should stand upright **in front of** the forearm. Use **Flip** if it’s behind, **Reorient** if it’s sideways, then tap the checkmark.',
+    },
     options: {
       next: 'finished',
       highlight_pos: { tool: 'fastened' },
-      on: { type: 'documentChanged', where: ({ document }) => shieldIsFastened(document) },
+      on: { type: 'documentChanged', where: ({ document, device }) => shieldIsFastened(document, device) },
     },
   }
 }
 
 export function finished() {
   return {
-    message: '## Congratulations!\nYou made an oval shield and fastened it to the statue’s arm.\n\nClick the **Plugboard icon** in the upper-left corner to exit, then choose **Tutorials** to try another lesson.',
+    message: {
+      desktop: '## Congratulations!\nYou made an oval shield and fastened it to the statue’s arm.\n\nClick the **Plugboard icon** in the upper-left corner to exit, then choose **Tutorials** to try another lesson.',
+      mobile: '## Congratulations!\nYou made an oval shield and fastened it to the statue’s arm.\n\nTap the **Plugboard icon** in the upper-left corner to exit, then choose **Tutorials** to try another lesson.',
+    },
     options: null,
   }
 }

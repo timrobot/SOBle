@@ -18,12 +18,20 @@ export function init() {
 
 export function drive() {
   return {
-    message: `Drive with the **joystick** in the lower left, or with **W A S D** on a keyboard:
+    message: {
+      desktop: `Drive with the **joystick** in the lower left, or with **W A S D**:
 
-* push up to drive forward, down to back up
+* up and down drive forward and back
+* left and right turn on the spot
+
+Park with the middle of the rover over the green pad.`,
+      mobile: `Drive with the **joystick** in the lower left:
+
+* push up or down to drive forward or back
 * push left or right to turn on the spot
 
-The arrow buttons do nothing in this lesson. Drive until the middle of the rover is over the green pad.`,
+Park with the middle of the rover over the green pad.`,
+    },
     options: {
       next: 'parked',
       highlight_sphere: { x: PAD.x, y: PAD.y, z: 0, radius: PAD.half },
@@ -32,14 +40,21 @@ The arrow buttons do nothing in this lesson. Drive until the middle of the rover
   }
 }
 
+const parkedSummary = `## Parked!
+The tank drive skill turned the joystick into a speed for each wheel: the same on both to go straight, opposite to turn.
+
+The rover’s only sensor is an **IMU**, which reports which way the chassis is facing. Next, in **Is the cake a lie?**, you’ll drive a real robot the same way.`
+
 export function parked() {
   return {
-    message: `## Parked!
-The rover found the pad. The tank drive skill turned the joystick into a speed for each wheel: the same speed on both to go straight, opposite speeds to turn.
-
-The rover has no wheel encoders. Its only sensor is an **IMU**, which reports which way the chassis is facing. Next, in **Is the cake a lie?**, you’ll drive a real robot the same way.
+    message: {
+      desktop: `${parkedSummary}
 
 Click the **Plugboard icon** in the upper-left corner to exit, then choose **Tutorials**.`,
+      mobile: `${parkedSummary}
+
+Tap the **Plugboard icon** in the upper-left corner to exit, then choose **Tutorials**.`,
+    },
     options: null,
   }
 }

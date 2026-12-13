@@ -1,7 +1,12 @@
 const target = { x: 0, y: 0, z: 0.3048, radius: 0.1 }
-// Cover the 0.6096 m opening between the inner faces of the two gate piers.
-const minimumWidth = 0.61
-const minimumHeight = 0.7
+// Cover the 24 in (0.6096 m) opening between the inner faces of the two gate
+// piers. Sizes are set in inches, the UI's unit, and checked in meters.
+const INCH = 0.0254
+const minimumWidthInches = 24
+const minimumHeightInches = 28
+const minimumWidth = minimumWidthInches * INCH
+const minimumHeight = minimumHeightInches * INCH
+const sizeMargin = 0.0005 // meters: rounding room for sizes typed or dragged in inches
 const completedControls = new Set()
 
 function completeControl(control) {
@@ -19,7 +24,7 @@ function isCenteredBox(entity) {
 }
 
 function meetsGapMinimums({ sx, sz } = {}) {
-  return sx >= minimumWidth - Number.EPSILON && sz >= minimumHeight - Number.EPSILON
+  return sx >= minimumWidth - sizeMargin && sz >= minimumHeight - sizeMargin
 }
 
 export function init() {
@@ -32,7 +37,10 @@ export function init() {
 
 export function showOrbit() {
   return {
-    message: 'The **viewport** is the area where you see the 3D scene. Hold the **right mouse button** and drag to rotate the camera around the scene. This is called **orbiting**. On a touchscreen, drag with one finger.',
+    message: {
+      desktop: 'The **viewport** shows the 3D scene. Hold the **right mouse button** and drag to **orbit** the camera around it.',
+      mobile: 'The **viewport** shows the 3D scene. Drag the background with **one finger** to **orbit** the camera around it.',
+    },
     options: {
       next: 'showPan',
       on: {
@@ -45,7 +53,10 @@ export function showOrbit() {
 
 export function showPan() {
   return {
-    message: 'Hold the **middle mouse button** (press the scroll wheel) and drag to **pan** the view sideways or up and down. On a touchscreen, drag with two fingers together.',
+    message: {
+      desktop: 'Hold the **middle mouse button** (the scroll wheel) and drag to **pan** the view.',
+      mobile: 'Drag with **two fingers** together to **pan** the view.',
+    },
     options: {
       next: 'showPracticeBox',
       on: {
@@ -58,7 +69,10 @@ export function showPan() {
 
 export function showPracticeBox() {
   return {
-    message: 'A **solid** is an object you can add to the scene. Click :box: **Box** in the upper-left toolbar, then click between the two teal banners to place a practice block.',
+    message: {
+      desktop: 'A **solid** is an object in the scene. Click :box: **Box** in the upper-left toolbar, then click between the two teal banners to place a practice block.',
+      mobile: 'A **solid** is an object in the scene. Tap :box: **Box** (in **Shapes**), then tap between the two teal banners to place a practice block.',
+    },
     options: {
       next: 'showMove',
       highlight_pos: { tool: 'box' },
@@ -72,7 +86,10 @@ export function showPracticeBox() {
 
 export function showMove() {
   return {
-    message: 'Hold the **left mouse button** on the block and drag it. Release the button to finish moving it.',
+    message: {
+      desktop: 'Drag the block with the **left mouse button** to move it.',
+      mobile: 'Drag the block with **one finger** to move it.',
+    },
     options: {
       next: 'showZoom',
       on: {
@@ -87,7 +104,10 @@ export function showMove() {
 export function showZoom() {
   const directions = new Set()
   return {
-    message: 'Scroll **up** to zoom in and **down** to zoom out. On a touchscreen, spread two fingers to zoom in and pinch to zoom out. Try both directions.',
+    message: {
+      desktop: 'Scroll **up** to zoom in and **down** to zoom out. Try both directions.',
+      mobile: 'Spread **two fingers** to zoom in and pinch to zoom out. Try both directions.',
+    },
     options: {
       next: 'showGap',
       on: {
@@ -110,10 +130,13 @@ export function showGap() {
 }
 
 export function showPlacement() {
-  const instruction = 'Drag the block until its center is over the center of the gap. If the lesson stays on this step, orbit the camera and drag again to adjust the block’s depth.'
+  const instruction = 'Drag the block until its center is over the center of the gap. If the lesson stays here, orbit and drag again to fix its depth.'
   let alreadySized = false
   return {
-    message: `${instruction} If you need another block, click :box: **Box** and place one.`,
+    message: {
+      desktop: `${instruction} Need another block? Click :box: **Box** and place one.`,
+      mobile: `${instruction} Need another block? Tap :box: **Box**, then tap where it goes.`,
+    },
     options: {
       next: () => alreadySized ? showSuccess() : showResize(),
       highlight_sphere: target,
@@ -131,7 +154,10 @@ export function showPlacement() {
 
 export function showResize() {
   return {
-    message: `A new block is too narrow and too short to fill this gap. Turn on **Scale** in the toolbar, then drag the block outward until it fills the gap: at least **${minimumWidth} m wide** and **${minimumHeight} m tall**. Turn **Scale** off again to go back to moving parts.`,
+    message: {
+      desktop: `The block is too small for the gap. Turn on **Scale** in the toolbar and drag the block until it is at least **${minimumWidthInches} in wide** and **${minimumHeightInches} in tall**. Turn **Scale** off to move parts again.`,
+      mobile: `The block is too small for the gap. Pick **Scale** (in **Transform**) and drag the block until it is at least **${minimumWidthInches} in wide** and **${minimumHeightInches} in tall**. Pick **Translate** to move parts again.`,
+    },
     options: {
       next: 'showSuccess',
       highlight_pos: { tool: 'scale' },
@@ -145,7 +171,10 @@ export function showResize() {
 
 export function showSuccess() {
   return {
-    message: '## Congratulations!\nYou plugged the gap and completed **Plug the Wall**.\n\nClick the **Plugboard icon** in the upper-left corner to exit the scene. Then choose **Tutorials** from the main menu to try another lesson.',
+    message: {
+      desktop: '## Congratulations!\nYou plugged the gap and completed **Plug the Wall**.\n\nClick the **Plugboard icon** in the upper-left corner to exit, then choose **Tutorials** to try another lesson.',
+      mobile: '## Congratulations!\nYou plugged the gap and completed **Plug the Wall**.\n\nTap the **Plugboard icon** in the upper-left corner to exit, then choose **Tutorials** to try another lesson.',
+    },
     options: null,
   }
 }
