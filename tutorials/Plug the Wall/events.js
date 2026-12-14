@@ -130,13 +130,10 @@ export function showGap() {
 }
 
 export function showPlacement() {
-  const instruction = 'Drag the block until its center is over the center of the gap. If the lesson stays here, orbit and drag again to fix its depth.'
+  const instruction = 'Drag the block until its center is over the center of the gap. If it looks like the block is centered but the tutorial doesn’t move on, try rotating the scene. You might find that the block is not actually in the correct position.'
   let alreadySized = false
   return {
-    message: {
-      desktop: `${instruction} Need another block? Click :box: **Box** and place one.`,
-      mobile: `${instruction} Need another block? Tap :box: **Box**, then tap where it goes.`,
-    },
+    message: instruction,
     options: {
       next: () => alreadySized ? showSuccess() : showResize(),
       highlight_sphere: target,
