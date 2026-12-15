@@ -141,8 +141,8 @@ export function shapeShield() {
 export function poseShield() {
   return {
     message: {
-      desktop: 'Now stand the shield in the ghost. Turn on **Rotate** in the toolbar and drag a face of the shield to turn it upright, facing out like the ghost. Then turn on **Translate** and drag the shield into the ghost.',
-      mobile: 'Now stand the shield in the ghost. Pick **Rotate** (in **Transform**) and drag a face of the shield to turn it upright, facing out like the ghost; a second finger twists it. Then pick **Translate** and drag the shield into the ghost.',
+      desktop: 'Now stand the shield in the ghost. Turn on **Rotate** in the toolbar and drag the shield to spin it like a ball until it stands upright, facing out like the ghost. Then turn on **Translate** and drag the shield into the ghost.',
+      mobile: 'Now stand the shield in the ghost. Pick **Rotate** (in **Transform**) and drag the shield to spin it like a ball until it stands upright, facing out like the ghost. Then pick **Translate** and drag the shield into the ghost.',
     },
     options: {
       next: 'fastenShield',
