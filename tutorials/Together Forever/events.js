@@ -1,11 +1,6 @@
-const forearmAngle = 60
 // The shield is sized in inches, the UI's unit; the checks compare meters.
 const INCH = 0.0254
 const shieldInches = { x: 27, y: 17, z: 2 }
-const shieldOffsetInches = -8
-const shieldOffset = shieldOffsetInches * INCH
-const centerTolerance = 0.001
-const angleTolerance = 0.1
 // A length in inches as the UI shows it: 12 in or more in feet and inches (`2 ft 4 in`).
 function feetInches(inches) {
   const n = +Math.abs(inches).toFixed(2)
@@ -29,8 +24,9 @@ function cylinders(document) {
   )
 }
 
-// Desktop types the sizes; touch has no size field, so a shield shaped by
-// dragging with Scale only has to be close: a flat oval, wider than deep.
+// A drag with Scale lands on whole inches, so desktop asks for the sizes; a
+// finger is less exact, so on touch the shield only has to be close: a flat
+// oval, wider than deep.
 const shieldTolerance = {
   desktop: { h: 0.005, rx: 0.005, ry: 0.005 },
   mobile: { h: 0.03, rx: 0.06, ry: 0.05 },
@@ -46,34 +42,64 @@ function shapedShields(document, device = 'desktop') {
   )
 }
 
-function connectors(document, instance) {
-  if (!instance) return []
-  return (document?.mates || []).filter((mate) =>
-    mate.type === 'create-mate' && !mate.draft && mate.valid !== false
-      && mate.origin?.instanceId === instance.id && mate.move,
-  )
+// The shield's target pose: upright in front of the raised forearm, 7 in of
+// air between the arm's center and the shield's back. Whole inches and right
+// angles, so snapped drags (whole inches, 5° steps) land on it exactly.
+const ghostInches = { x: 11, y: -24, z: 46 }
+// [w, x, y, z]: the 27 in side (local X) stands along world Z, the flat face
+// (local Z) looks along world -Y, the statue's front.
+const ghostQuat = [0.5, 0.5, -0.5, 0.5]
+const shieldGhost = {
+  shape: 'cylinder',
+  x: ghostInches.x * INCH, y: ghostInches.y * INCH, z: ghostInches.z * INCH,
+  sx: shieldInches.x * INCH, sy: shieldInches.y * INCH, sz: shieldInches.z * INCH,
+  quat: ghostQuat,
+}
+const poseDistance = 1 * INCH
+const poseDegrees = 5
+
+// [w, x, y, z] quaternion product a·b.
+function quatMultiply([aw, ax, ay, az], [bw, bx, by, bz]) {
+  return [
+    aw * bw - ax * bx - ay * by - az * bz,
+    aw * bx + ax * bw + ay * bz - az * by,
+    aw * by - ax * bz + ay * bw + az * bx,
+    aw * bz + ax * by - ay * bx + az * bw,
+  ]
 }
 
-function isCenteredOrigin(origin, z) {
-  const position = origin.localPos
-  return position?.length === 3
-    && Math.hypot(position[0], position[1], position[2] - z) < centerTolerance
-    && Math.abs(origin.localQuat?.[0]) > 0.9999
+// An oval shield looks the same spun a half turn about its face normal (its
+// local Z) and the same facing backwards (a half turn about its local X or
+// Y), so four orientations fill the ghost: the ghost's q times 1, X, Y or Z
+// half turns. q and -q are one orientation, hence |dot|.
+const ghostQuats = [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]].map((half) => quatMultiply(ghostQuat, half))
+
+/** Degrees between `quat` [w, x, y, z] and the nearest orientation that fills the ghost. */
+export function degreesFromGhost(quat) {
+  const length = Math.hypot(...(quat || []))
+  if (quat?.length !== 4 || !(length > 0)) return Infinity
+  const dot = Math.max(...ghostQuats.map((target) =>
+    Math.abs(target.reduce((sum, value, i) => sum + value * quat[i], 0)) / length))
+  return 2 * Math.acos(Math.min(1, dot)) * 180 / Math.PI
 }
 
-function forearmConnectors(document) {
-  return connectors(document, part(document, 'left_forearm')).filter((mate) =>
-    isCenteredOrigin(mate.origin, 0)
-      && mate.rotation?.axis === 'x'
-      && isNear(mate.rotation.degrees, forearmAngle, angleTolerance),
-  )
+/** A shaped shield standing in the ghost: near its center, turned like it. */
+function inGhost(document, shield) {
+  const pose = document?.poses?.find((candidate) => candidate.id === shield.id)
+  if (!pose) return false
+  const [x, y, z] = pose.pos
+  return Math.hypot(x - shieldGhost.x, y - shieldGhost.y, z - shieldGhost.z) <= poseDistance
+    && degreesFromGhost(pose.quat) <= poseDegrees
 }
 
-function shieldConnectors(document, shield) {
-  return connectors(document, shield).filter((mate) =>
-    isCenteredOrigin(mate.origin, shield.params.h / 2)
-      && isNear(mate.offset?.z, shieldOffset, centerTolerance),
-  )
+function posedShields(document, device) {
+  return shapedShields(document, device).filter((shield) => inGhost(document, shield))
+}
+
+// A connector's part: an implicit pick names it, a mate connector's Origin does.
+function connectorPart(document, connector) {
+  if (connector?.source !== 'feature') return connector?.instanceId
+  return document.mates.find((mate) => mate.id === connector.mateId)?.origin?.instanceId
 }
 
 export function init() {
@@ -100,78 +126,54 @@ export function placeCylinder() {
 export function shapeShield() {
   return {
     message: {
-      desktop: `Flatten the cylinder into an oval. Drag a **square handle** to open its size field, then set **X** to **${feetInches(shieldInches.x)}**, **Y** to **${feetInches(shieldInches.y)}**, and **Z** to **${feetInches(shieldInches.z)}**, pressing Enter after each.`,
-      mobile: `Flatten the cylinder into an oval shield. Pick **Scale** (in **Transform**) and drag it to about **${feetInches(shieldInches.x)}** wide (X), **${feetInches(shieldInches.y)}** deep (Y) and **${feetInches(shieldInches.z)}** thick. Close is good enough.`,
+      desktop: `Flatten the cylinder into an oval shield the size of the **green ghost** by the statue’s raised arm. Turn on **Scale** in the toolbar and drag the cylinder to **${feetInches(shieldInches.x)}** wide (X), **${feetInches(shieldInches.y)}** deep (Y) and **${feetInches(shieldInches.z)}** thick.`,
+      mobile: `Flatten the cylinder into an oval shield the size of the **green ghost** by the statue’s raised arm. Pick **Scale** (in **Transform**) and drag it to about **${feetInches(shieldInches.x)}** wide (X), **${feetInches(shieldInches.y)}** deep (Y) and **${feetInches(shieldInches.z)}** thick. Close is good enough.`,
     },
     options: {
-      next: 'makeForearmConnector',
-      // Touch picks Scale from the Transform menu; desktop drags the triad's square handles.
-      highlight_pos: { mobile: { tool: 'scale' } },
+      next: 'poseShield',
+      highlight_pos: { tool: 'scale' },
+      highlight_ghost: shieldGhost,
       on: { type: 'documentChanged', where: ({ document, device }) => shapedShields(document, device).length > 0 },
     },
   }
 }
 
-export function makeForearmConnector() {
+export function poseShield() {
   return {
     message: {
-      desktop: 'A **mate connector** marks where two parts join. Click **Create Mate**, then click the **curved middle of the raised gold forearm** (**center · +Z**).\n\nTurn on **Move**, choose **Rotate about X**, enter **60°**, and click the checkmark.',
-      mobile: 'A **mate connector** marks where two parts join. Tap **Create Mate** (in **Mates**), then tap the **curved middle of the raised gold forearm** (**center · +Z**).\n\nTurn on **Move**, choose **Rotate about X**, enter **60°**, and tap the checkmark.',
-    },
-    options: {
-      next: 'makeShieldConnector',
-      highlight_pos: { tool: 'create-mate' },
-      on: { type: 'documentChanged', where: ({ document }) => forearmConnectors(document).length > 0 },
-    },
-  }
-}
-
-export function makeShieldConnector() {
-  return {
-    message: {
-      desktop: `Click **Create Mate** again, then the center of the shield’s **flat top face** (**+Z center**).\n\nTurn on **Move**, enter **${feetInches(shieldOffsetInches)}** in **Offset Z** to leave room for the arm, and click the checkmark.`,
-      mobile: `Tap **Create Mate** again, then the center of the shield’s **flat top face** (**+Z center**).\n\nTurn on **Move**, enter **${feetInches(shieldOffsetInches)}** in **Offset Z** to leave room for the arm, and tap the checkmark.`,
+      desktop: 'Now stand the shield in the ghost. Turn on **Rotate** in the toolbar and drag a face of the shield to turn it upright, facing out like the ghost. Then turn on **Translate** and drag the shield into the ghost.',
+      mobile: 'Now stand the shield in the ghost. Pick **Rotate** (in **Transform**) and drag a face of the shield to turn it upright, facing out like the ghost; a second finger twists it. Then pick **Translate** and drag the shield into the ghost.',
     },
     options: {
       next: 'fastenShield',
-      highlight_pos: { tool: 'create-mate' },
-      on: { type: 'documentChanged', where: ({ document, device }) =>
-        shapedShields(document, device).some((shield) => shieldConnectors(document, shield).length > 0) },
+      highlight_pos: { tool: 'rotate' },
+      highlight_ghost: shieldGhost,
+      on: { type: 'documentChanged', where: ({ document, device }) => posedShields(document, device).length > 0 },
     },
   }
 }
 
+/** A shield in the ghost, held to the forearm by an accepted Fastened mate. */
 export function shieldIsFastened(document, device = 'desktop') {
   const forearm = part(document, 'left_forearm')
-  const armPose = document?.poses.find((pose) => pose.id === forearm?.id)
-  if (!armPose) return false
-  const forearmIds = new Set(forearmConnectors(document).map((mate) => mate.id))
-  return shapedShields(document, device).some((shield) => {
-    const shieldIds = new Set(shieldConnectors(document, shield).map((mate) => mate.id))
-    const fastened = document.mates.some((mate) => {
-      if (mate.type !== 'fastened' || mate.draft || mate.valid !== true) return false
-      const ids = (mate.connectors || []).filter((connector) => connector.source === 'feature').map((connector) => connector.mateId)
-      return ids.some((id) => forearmIds.has(id)) && ids.some((id) => shieldIds.has(id))
-    })
-    const shieldPose = document.poses.find((pose) => pose.id === shield.id)
-    if (!fastened || !shieldPose) return false
-    const [w, x, y, z] = shieldPose.quat
-    const forward = 2 * (w * x - y * z)
-    const upright = Math.abs(2 * (x * z - w * y))
-    const clearance = armPose.pos[1] - shieldPose.pos[1]
-    return forward > 0.99 && upright > 0.99 && isNear(clearance, -shieldOffset - shield.params.h / 2, 0.01)
-  })
+  if (!forearm) return false
+  return posedShields(document, device).some((shield) => document.mates.some((mate) => {
+    if (mate.type !== 'fastened' || mate.draft || mate.valid !== true) return false
+    const parts = (mate.connectors || []).map((connector) => connectorPart(document, connector))
+    return parts.includes(forearm.id) && parts.includes(shield.id)
+  }))
 }
 
 export function fastenShield() {
   return {
     message: {
-      desktop: 'A **Fastened mate** holds two parts together. Click **Fastened** in the toolbar. In **Mate features** on the left, click the **forearm connector**, then the **shield connector**.\n\nThe shield should stand upright **in front of** the forearm. Use **Flip** if it’s behind, **Reorient** if it’s sideways, then click the checkmark.',
-      mobile: 'A **Fastened mate** holds two parts together. Tap **Fastened** (in **Mates**). In **Mate features**, tap the **forearm connector**, then the **shield connector**.\n\nThe shield should stand upright **in front of** the forearm. Use **Flip** if it’s behind, **Reorient** if it’s sideways, then tap the checkmark.',
+      desktop: 'A **Fastened mate** holds two parts together. Click **Fastened** in the toolbar, click the **raised gold forearm**, then the **shield**. Fastened keeps them where they stand, so click the checkmark.',
+      mobile: 'A **Fastened mate** holds two parts together. Tap **Fastened** (in **Mates**), tap the **raised gold forearm**, then the **shield**. Fastened keeps them where they stand, so tap the checkmark.',
     },
     options: {
       next: 'finished',
       highlight_pos: { tool: 'fastened' },
+      highlight_ghost: shieldGhost,
       on: { type: 'documentChanged', where: ({ document, device }) => shieldIsFastened(document, device) },
     },
   }
