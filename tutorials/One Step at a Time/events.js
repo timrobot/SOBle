@@ -5,6 +5,14 @@ const run = 0.3
 const rise = 0.2
 const inches = (meters) => +(meters / 0.0254).toFixed(2)
 const starterId = 'starter_step'
+// A length in inches as the UI shows it: 12 in or more in feet and inches (`2 ft 4 in`).
+function feetInches(inches) {
+  const n = +Math.abs(inches).toFixed(2)
+  const ft = Math.floor(n / 12)
+  const rest = +(n - ft * 12).toFixed(2)
+  const text = ft ? `${ft} ft${rest ? ` ${rest} in` : ''}` : `${rest} in`
+  return inches < 0 ? `-${text}` : text
+}
 
 function hasStaircase({ document }) {
   const poses = new Map(document.poses.map((pose) => [pose.id, pose]))
@@ -27,7 +35,7 @@ export function init() {
   }
 }
 
-const spacing = `Set **Instance count** to **${count}**, including the starter, the red **X** spacing to **${inches(run)} in** and the blue **Z** spacing to **${inches(rise)} in**. Leave the rest at zero.`
+const spacing = `Set **Instance count** to **${count}**, including the starter, the red **X** spacing to **${feetInches(inches(run))}** and the blue **Z** spacing to **${feetInches(inches(rise))}**. Leave the rest at zero.`
 
 export function buildStairs() {
   return {

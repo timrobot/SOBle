@@ -6,6 +6,14 @@ const shieldOffsetInches = -8
 const shieldOffset = shieldOffsetInches * INCH
 const centerTolerance = 0.001
 const angleTolerance = 0.1
+// A length in inches as the UI shows it: 12 in or more in feet and inches (`2 ft 4 in`).
+function feetInches(inches) {
+  const n = +Math.abs(inches).toFixed(2)
+  const ft = Math.floor(n / 12)
+  const rest = +(n - ft * 12).toFixed(2)
+  const text = ft ? `${ft} ft${rest ? ` ${rest} in` : ''}` : `${rest} in`
+  return inches < 0 ? `-${text}` : text
+}
 
 const isNear = (a, b, tolerance) => Number.isFinite(a) && Math.abs(a - b) < tolerance
 
@@ -92,8 +100,8 @@ export function placeCylinder() {
 export function shapeShield() {
   return {
     message: {
-      desktop: `Flatten the cylinder into an oval. Drag a **square handle** to open its size field, then set **X** to **${shieldInches.x} in**, **Y** to **${shieldInches.y} in**, and **Z** to **${shieldInches.z} in**, pressing Enter after each.`,
-      mobile: `Flatten the cylinder into an oval shield. Pick **Scale** (in **Transform**) and drag it to about **${shieldInches.x} in** wide (X), **${shieldInches.y} in** deep (Y) and **${shieldInches.z} in** thick. Close is good enough.`,
+      desktop: `Flatten the cylinder into an oval. Drag a **square handle** to open its size field, then set **X** to **${feetInches(shieldInches.x)}**, **Y** to **${feetInches(shieldInches.y)}**, and **Z** to **${feetInches(shieldInches.z)}**, pressing Enter after each.`,
+      mobile: `Flatten the cylinder into an oval shield. Pick **Scale** (in **Transform**) and drag it to about **${feetInches(shieldInches.x)}** wide (X), **${feetInches(shieldInches.y)}** deep (Y) and **${feetInches(shieldInches.z)}** thick. Close is good enough.`,
     },
     options: {
       next: 'makeForearmConnector',
@@ -119,8 +127,8 @@ export function makeForearmConnector() {
 export function makeShieldConnector() {
   return {
     message: {
-      desktop: `Click **Create Mate** again, then the center of the shield’s **flat top face** (**+Z center**).\n\nTurn on **Move**, enter **${shieldOffsetInches} in** in **Offset Z** to leave room for the arm, and click the checkmark.`,
-      mobile: `Tap **Create Mate** again, then the center of the shield’s **flat top face** (**+Z center**).\n\nTurn on **Move**, enter **${shieldOffsetInches} in** in **Offset Z** to leave room for the arm, and tap the checkmark.`,
+      desktop: `Click **Create Mate** again, then the center of the shield’s **flat top face** (**+Z center**).\n\nTurn on **Move**, enter **${feetInches(shieldOffsetInches)}** in **Offset Z** to leave room for the arm, and click the checkmark.`,
+      mobile: `Tap **Create Mate** again, then the center of the shield’s **flat top face** (**+Z center**).\n\nTurn on **Move**, enter **${feetInches(shieldOffsetInches)}** in **Offset Z** to leave room for the arm, and tap the checkmark.`,
     },
     options: {
       next: 'fastenShield',

@@ -4,6 +4,14 @@ const travel = 3
 const guideOffset = 0.29
 const inches = (meters) => +(meters / 0.0254).toFixed(2)
 const trainCouplerId = 'train_coupler'
+// A length in inches as the UI shows it: 12 in or more in feet and inches (`2 ft 4 in`).
+function feetInches(inches) {
+  const n = +Math.abs(inches).toFixed(2)
+  const ft = Math.floor(n / 12)
+  const rest = +(n - ft * 12).toFixed(2)
+  const text = ft ? `${ft} ft${rest ? ` ${rest} in` : ''}` : `${rest} in`
+  return inches < 0 ? `-${text}` : text
+}
 const closeTo = (value, target, tolerance = 0.001) =>
   Number.isFinite(value) && Math.abs(value - target) < tolerance
 
@@ -42,7 +50,7 @@ export function init() {
   }
 }
 
-const trackSettings = `Check **Move**, enter **${inches(guideOffset)} in** in **Offset Z** to lift it to the train’s height, choose **Rotate about Y**, and enter **90°** so it points down the track.`
+const trackSettings = `Check **Move**, enter **${feetInches(inches(guideOffset))}** in **Offset Z** to lift it to the train’s height, choose **Rotate about Y**, and enter **90°** so it points down the track.`
 
 export function makeTrackConnector() {
   return {
@@ -90,8 +98,8 @@ export function attachTrain() {
 export function setLimits() {
   return {
     message: {
-      desktop: `Check **Limits** in the Slider dialog, enter **-${inches(travel)} in** in **Min** and **${inches(travel)} in** in **Max**, then click the checkmark. Already saved it? Reopen it from **Mate features**.`,
-      mobile: `Check **Limits** in the Slider dialog, enter **-${inches(travel)} in** in **Min** and **${inches(travel)} in** in **Max**, then tap the checkmark. Already saved it? Reopen it from **Mate features**.`,
+      desktop: `Check **Limits** in the Slider dialog, enter **${feetInches(-inches(travel))}** in **Min** and **${feetInches(inches(travel))}** in **Max**, then click the checkmark. Already saved it? Reopen it from **Mate features**.`,
+      mobile: `Check **Limits** in the Slider dialog, enter **${feetInches(-inches(travel))}** in **Min** and **${feetInches(inches(travel))}** in **Max**, then tap the checkmark. Already saved it? Reopen it from **Mate features**.`,
     },
     options: {
       next: 'driveTrain',
