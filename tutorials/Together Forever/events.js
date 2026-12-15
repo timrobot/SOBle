@@ -105,6 +105,8 @@ export function shapeShield() {
     },
     options: {
       next: 'makeForearmConnector',
+      // Touch picks Scale from the Transform menu; desktop drags the triad's square handles.
+      highlight_pos: { mobile: { tool: 'scale' } },
       on: { type: 'documentChanged', where: ({ document, device }) => shapedShields(document, device).length > 0 },
     },
   }
