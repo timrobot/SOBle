@@ -1,4 +1,1 @@
-{
-  "camera": {"target": [0, 0, 0.78], "distance": 1.95, "azimuth": 0.24, "elevation": 0.22},
-  "mates": []
-}
+{"camera": {"target": [0, 0, 0.95], "distance": 2.35, "azimuth": 0.24, "elevation": 0.22}, "mates": []}

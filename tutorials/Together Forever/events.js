@@ -1,6 +1,6 @@
 // The shield is sized in inches, the UI's unit; the checks compare meters.
 const INCH = 0.0254
-const shieldInches = { x: 27, y: 17, z: 2 }
+const shieldInches = { x: 36, y: 22, z: 2 }
 // A length in inches as the UI shows it: 12 in or more in feet and inches (`2 ft 4 in`).
 function feetInches(inches) {
   const n = +Math.abs(inches).toFixed(2)
@@ -42,18 +42,19 @@ function shapedShields(document, device = 'desktop') {
   )
 }
 
-// The shield's target pose: upright in front of the raised forearm, 7 in of
-// air between the arm's center and the shield's back. Whole inches and right
-// angles, so snapped drags (whole inches, 5° steps) land on it exactly.
-const ghostInches = { x: 11, y: -24, z: 46 }
-// [w, x, y, z]: the 27 in side (local X) stands along world Z, the flat face
-// (local Z) looks along world -Y, the statue's front.
-const ghostQuat = [0.5, 0.5, -0.5, 0.5]
-const shieldGhost = {
+// The shield's target pose: upright in front of the braced forearm, about
+// 5 in of air between the arm's center and the shield's back, clear of the
+// knight's fist. Whole inches and right angles, so snapped drags (whole
+// inches, 5° steps) land on it exactly.
+const outlineInches = { x: 7, y: -20, z: 43 }
+// [w, x, y, z]: the 36 in side (local X) stands along world Z, the flat face
+// (local Z) looks along world -Y, the knight's front.
+const outlineQuat = [0.5, 0.5, -0.5, 0.5]
+const shieldOutline = {
   shape: 'cylinder',
-  x: ghostInches.x * INCH, y: ghostInches.y * INCH, z: ghostInches.z * INCH,
+  x: outlineInches.x * INCH, y: outlineInches.y * INCH, z: outlineInches.z * INCH,
   sx: shieldInches.x * INCH, sy: shieldInches.y * INCH, sz: shieldInches.z * INCH,
-  quat: ghostQuat,
+  quat: outlineQuat,
 }
 const poseDistance = 1 * INCH
 const poseDegrees = 5
@@ -70,30 +71,30 @@ function quatMultiply([aw, ax, ay, az], [bw, bx, by, bz]) {
 
 // An oval shield looks the same spun a half turn about its face normal (its
 // local Z) and the same facing backwards (a half turn about its local X or
-// Y), so four orientations fill the ghost: the ghost's q times 1, X, Y or Z
+// Y), so four orientations fill the outline: the outline's q times 1, X, Y or Z
 // half turns. q and -q are one orientation, hence |dot|.
-const ghostQuats = [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]].map((half) => quatMultiply(ghostQuat, half))
+const outlineQuats = [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]].map((half) => quatMultiply(outlineQuat, half))
 
-/** Degrees between `quat` [w, x, y, z] and the nearest orientation that fills the ghost. */
-export function degreesFromGhost(quat) {
+/** Degrees between `quat` [w, x, y, z] and the nearest orientation that fills the outline. */
+export function degreesFromOutline(quat) {
   const length = Math.hypot(...(quat || []))
   if (quat?.length !== 4 || !(length > 0)) return Infinity
-  const dot = Math.max(...ghostQuats.map((target) =>
+  const dot = Math.max(...outlineQuats.map((target) =>
     Math.abs(target.reduce((sum, value, i) => sum + value * quat[i], 0)) / length))
   return 2 * Math.acos(Math.min(1, dot)) * 180 / Math.PI
 }
 
-/** A shaped shield standing in the ghost: near its center, turned like it. */
-function inGhost(document, shield) {
+/** A shaped shield standing in the outline: near its center, turned like it. */
+function inOutline(document, shield) {
   const pose = document?.poses?.find((candidate) => candidate.id === shield.id)
   if (!pose) return false
   const [x, y, z] = pose.pos
-  return Math.hypot(x - shieldGhost.x, y - shieldGhost.y, z - shieldGhost.z) <= poseDistance
-    && degreesFromGhost(pose.quat) <= poseDegrees
+  return Math.hypot(x - shieldOutline.x, y - shieldOutline.y, z - shieldOutline.z) <= poseDistance
+    && degreesFromOutline(pose.quat) <= poseDegrees
 }
 
 function posedShields(document, device) {
-  return shapedShields(document, device).filter((shield) => inGhost(document, shield))
+  return shapedShields(document, device).filter((shield) => inOutline(document, shield))
 }
 
 // A connector's part: an implicit pick names it, a mate connector's Origin does.
@@ -104,7 +105,7 @@ function connectorPart(document, connector) {
 
 export function init() {
   return {
-    message: '## Together Forever\nThis statue needs a shield against arrows. Let’s make an oval shield and attach it to their raised arm.',
+    message: '## Together Forever\nThis knight needs a shield against arrows. Let’s make an oval shield and attach it to their raised arm.',
     options: { next: 'placeCylinder' },
   }
 }
@@ -112,8 +113,8 @@ export function init() {
 export function placeCylinder() {
   return {
     message: {
-      desktop: 'Start with a cylinder. Click **Cylinder** in the toolbar, then click the grid beside the statue to place it.',
-      mobile: 'Start with a cylinder. Tap **Cylinder** (in **Shapes**), then tap beside the statue to place it.',
+      desktop: 'Start with a cylinder. Click **Cylinder** in the toolbar, then click the grid beside the knight to place it.',
+      mobile: 'Start with a cylinder. Tap **Cylinder** (in **Shapes**), then tap beside the knight to place it.',
     },
     options: {
       next: 'shapeShield',
@@ -126,13 +127,13 @@ export function placeCylinder() {
 export function shapeShield() {
   return {
     message: {
-      desktop: `Flatten the cylinder into an oval shield the size of the **green ghost** by the statue’s raised arm. Turn on **Scale** in the toolbar and drag the cylinder to **${feetInches(shieldInches.x)}** wide (X), **${feetInches(shieldInches.y)}** deep (Y) and **${feetInches(shieldInches.z)}** thick.`,
-      mobile: `Flatten the cylinder into an oval shield the size of the **green ghost** by the statue’s raised arm. Pick **Scale** (in **Transform**) and drag it to about **${feetInches(shieldInches.x)}** wide (X), **${feetInches(shieldInches.y)}** deep (Y) and **${feetInches(shieldInches.z)}** thick. Close is good enough.`,
+      desktop: `Flatten the cylinder into an oval shield the size of the **green outline** by the knight’s raised arm. Turn on **Scale** in the toolbar and drag the cylinder to **${feetInches(shieldInches.x)}** wide (X), **${feetInches(shieldInches.y)}** deep (Y) and **${feetInches(shieldInches.z)}** thick.`,
+      mobile: `Flatten the cylinder into an oval shield the size of the **green outline** by the knight’s raised arm. Pick **Scale** (in **Transform**) and drag it to about **${feetInches(shieldInches.x)}** wide (X), **${feetInches(shieldInches.y)}** deep (Y) and **${feetInches(shieldInches.z)}** thick. Close is good enough.`,
     },
     options: {
       next: 'poseShield',
       highlight_pos: { tool: 'scale' },
-      highlight_ghost: shieldGhost,
+      highlight_outline: shieldOutline,
       on: { type: 'documentChanged', where: ({ document, device }) => shapedShields(document, device).length > 0 },
     },
   }
@@ -141,19 +142,19 @@ export function shapeShield() {
 export function poseShield() {
   return {
     message: {
-      desktop: 'Now stand the shield in the ghost. Turn on **Rotate** in the toolbar and drag the shield to spin it like a ball until it stands upright, facing out like the ghost. Then turn on **Translate** and drag the shield into the ghost.',
-      mobile: 'Now stand the shield in the ghost. Pick **Rotate** (in **Transform**) and drag the shield to spin it like a ball until it stands upright, facing out like the ghost. Then pick **Translate** and drag the shield into the ghost.',
+      desktop: 'Now stand the shield in the outline. Turn on **Rotate** in the toolbar and drag the shield to spin it like a ball until it stands upright, facing out like the outline. Then turn on **Translate** and drag the shield into the outline.',
+      mobile: 'Now stand the shield in the outline. Pick **Rotate** (in **Transform**) and drag the shield to spin it like a ball until it stands upright, facing out like the outline. Then pick **Translate** and drag the shield into the outline.',
     },
     options: {
       next: 'fastenShield',
       highlight_pos: { tool: 'rotate' },
-      highlight_ghost: shieldGhost,
+      highlight_outline: shieldOutline,
       on: { type: 'documentChanged', where: ({ document, device }) => posedShields(document, device).length > 0 },
     },
   }
 }
 
-/** A shield in the ghost, held to the forearm by an accepted Fastened mate. */
+/** A shield in the outline, held to the forearm by an accepted Fastened mate. */
 export function shieldIsFastened(document, device = 'desktop') {
   const forearm = part(document, 'left_forearm')
   if (!forearm) return false
@@ -173,7 +174,7 @@ export function fastenShield() {
     options: {
       next: 'finished',
       highlight_pos: { tool: 'fastened' },
-      highlight_ghost: shieldGhost,
+      highlight_outline: shieldOutline,
       on: { type: 'documentChanged', where: ({ document, device }) => shieldIsFastened(document, device) },
     },
   }
@@ -182,8 +183,8 @@ export function fastenShield() {
 export function finished() {
   return {
     message: {
-      desktop: '## Congratulations!\nYou made an oval shield and fastened it to the statue’s arm.\n\nClick the **Plugboard icon** in the upper-left corner to exit, then choose **Tutorials** to try another lesson.',
-      mobile: '## Congratulations!\nYou made an oval shield and fastened it to the statue’s arm.\n\nTap the **Plugboard icon** in the upper-left corner to exit, then choose **Tutorials** to try another lesson.',
+      desktop: '## Congratulations!\nYou made an oval shield and fastened it to the knight’s arm.\n\nClick the **Plugboard icon** in the upper-left corner to exit, then choose **Tutorials** to try another lesson.',
+      mobile: '## Congratulations!\nYou made an oval shield and fastened it to the knight’s arm.\n\nTap the **Plugboard icon** in the upper-left corner to exit, then choose **Tutorials** to try another lesson.',
     },
     options: null,
   }

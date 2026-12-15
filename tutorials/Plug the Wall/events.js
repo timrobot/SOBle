@@ -8,12 +8,12 @@ const minimumWidth = minimumWidthInches * INCH
 const minimumHeight = minimumHeightInches * INCH
 const sizeMargin = 0.0005 // meters: rounding room for sizes typed or dragged in inches
 const completedControls = new Set()
-// The ghost box: a fresh 12 in block (the Box tool's default) at the gap center
+// The outline: a fresh 12 in block (the Box tool's default) at the gap center
 // while the player places theirs, then the size that plugs the gap, standing on
 // the ground. Its center stays within `target`, so a block matching it passes.
 const blockInches = 12
-const placementGhost = { x: target.x, y: target.y, z: target.z, sx: blockInches * INCH, sy: blockInches * INCH, sz: blockInches * INCH }
-const pluggedGhost = { ...placementGhost, z: minimumHeight / 2, sx: minimumWidth, sz: minimumHeight }
+const placementOutline = { x: target.x, y: target.y, z: target.z, sx: blockInches * INCH, sy: blockInches * INCH, sz: blockInches * INCH }
+const pluggedOutline = { ...placementOutline, z: minimumHeight / 2, sx: minimumWidth, sz: minimumHeight }
 // A length in inches as the UI shows it: 12 in or more in feet and inches (`2 ft 4 in`).
 function feetInches(inches) {
   const n = +Math.abs(inches).toFixed(2)
@@ -150,7 +150,7 @@ export function showPlacement() {
     message: instruction,
     options: {
       next: () => alreadySized ? showSuccess() : showResize(),
-      highlight_ghost: placementGhost,
+      highlight_outline: placementOutline,
       on: {
         type: 'entityChanged',
         where: ({ entity }) => {
@@ -172,7 +172,7 @@ export function showResize() {
     options: {
       next: 'showSuccess',
       highlight_pos: { tool: 'scale' },
-      highlight_ghost: pluggedGhost,
+      highlight_outline: pluggedOutline,
       on: {
         type: 'entityChanged',
         where: ({ entity }) => isCenteredBox(entity) && meetsGapMinimums(entity.params),
