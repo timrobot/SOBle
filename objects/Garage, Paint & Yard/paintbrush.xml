@@ -1,0 +1,10 @@
+<mujoco model="paintbrush">
+  <custom>
+    <text name="paintbrush_visual" data="paintbrush.glb"/>
+  </custom>
+  <worldbody>
+    <body name="paintbrush">
+      <geom name="paintbrush_col" type="box" pos="0.12 0 0.012" size="0.12 0.032 0.012"/>
+    </body>
+  </worldbody>
+</mujoco>

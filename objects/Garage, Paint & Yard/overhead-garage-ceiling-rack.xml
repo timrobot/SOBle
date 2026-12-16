@@ -1,0 +1,10 @@
+<mujoco model="overhead-garage-ceiling-rack">
+  <custom>
+    <text name="overhead-garage-ceiling-rack_visual" data="overhead-garage-ceiling-rack.glb"/>
+  </custom>
+  <worldbody>
+    <body name="overhead-garage-ceiling-rack">
+      <geom name="overhead-garage-ceiling-rack_col" type="box" pos="0 0 0.4" size="1.2 0.6 0.4"/>
+    </body>
+  </worldbody>
+</mujoco>

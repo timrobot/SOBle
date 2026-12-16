@@ -1,0 +1,10 @@
+<mujoco model="computer-monitor">
+  <custom>
+    <text name="computer-monitor_visual" data="computer-monitor.glb"/>
+  </custom>
+  <worldbody>
+    <body name="computer-monitor">
+      <geom name="computer-monitor_col" type="box" pos="0 0 0.2375" size="0.305 0.105 0.2375"/>
+    </body>
+  </worldbody>
+</mujoco>

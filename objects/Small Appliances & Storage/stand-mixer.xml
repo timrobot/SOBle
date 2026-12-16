@@ -1,0 +1,10 @@
+<mujoco model="stand-mixer">
+  <custom>
+    <text name="stand-mixer_visual" data="stand-mixer.glb"/>
+  </custom>
+  <worldbody>
+    <body name="stand-mixer">
+      <geom name="stand-mixer_col" type="box" pos="0.01075 0 0.1675" size="0.17075 0.1115 0.1675"/>
+    </body>
+  </worldbody>
+</mujoco>

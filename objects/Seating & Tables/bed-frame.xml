@@ -1,0 +1,10 @@
+<mujoco model="bed-frame">
+  <custom>
+    <text name="bed-frame_visual" data="bed-frame.glb"/>
+  </custom>
+  <worldbody>
+    <body name="bed-frame">
+      <geom name="bed-frame_col" type="box" pos="0 0 0.52" size="0.87 1.12 0.52"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,10 @@
+<mujoco model="electrical-tape-roll">
+  <custom>
+    <text name="electrical-tape-roll_visual" data="electrical-tape-roll.glb"/>
+  </custom>
+  <worldbody>
+    <body name="electrical-tape-roll">
+      <geom name="electrical-tape-roll_col" type="cylinder" pos="0.000251 0.000117 0.0095" size="0.032777 0.0095"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,10 @@
+<mujoco model="mitten">
+  <custom>
+    <text name="mitten_visual" data="mitten.glb"/>
+  </custom>
+  <worldbody>
+    <body name="mitten">
+      <geom name="mitten_col" type="box" pos="-0.018401 0.103936 0.0135" size="0.063263 0.103936 0.0135"/>
+    </body>
+  </worldbody>
+</mujoco>

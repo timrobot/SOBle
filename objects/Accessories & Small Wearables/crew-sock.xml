@@ -1,0 +1,10 @@
+<mujoco model="crew-sock">
+  <custom>
+    <text name="crew-sock_visual" data="crew-sock.glb"/>
+  </custom>
+  <worldbody>
+    <body name="crew-sock">
+      <geom name="crew-sock_col" type="box" pos="0.1345 0 0.1315" size="0.1345 0.043 0.1315"/>
+    </body>
+  </worldbody>
+</mujoco>

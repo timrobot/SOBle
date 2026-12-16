@@ -1,0 +1,10 @@
+<mujoco model="wok">
+  <custom>
+    <text name="wok_visual" data="wok.glb"/>
+  </custom>
+  <worldbody>
+    <body name="wok">
+      <geom name="wok_col" type="box" pos="0.1091 0 0.0683" size="0.2691 0.16 0.0683"/>
+    </body>
+  </worldbody>
+</mujoco>

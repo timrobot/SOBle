@@ -1,0 +1,10 @@
+<mujoco model="coil-of-rope">
+  <custom>
+    <text name="coil-of-rope_visual" data="coil-of-rope.glb"/>
+  </custom>
+  <worldbody>
+    <body name="coil-of-rope">
+      <geom name="coil-of-rope_col" type="cylinder" pos="0 0 0.04" size="0.160253 0.04"/>
+    </body>
+  </worldbody>
+</mujoco>

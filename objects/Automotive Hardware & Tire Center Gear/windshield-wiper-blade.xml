@@ -1,0 +1,10 @@
+<mujoco model="windshield-wiper-blade">
+  <custom>
+    <text name="windshield-wiper-blade_visual" data="windshield-wiper-blade.glb"/>
+  </custom>
+  <worldbody>
+    <body name="windshield-wiper-blade">
+      <geom name="windshield-wiper-blade_col" type="box" pos="0 0 0.033" size="0.3 0.016 0.033"/>
+    </body>
+  </worldbody>
+</mujoco>

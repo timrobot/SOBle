@@ -1,0 +1,10 @@
+<mujoco model="laundry-detergent-scoop">
+  <custom>
+    <text name="laundry-detergent-scoop_visual" data="laundry-detergent-scoop.glb"/>
+  </custom>
+  <worldbody>
+    <body name="laundry-detergent-scoop">
+      <geom name="laundry-detergent-scoop_col" type="box" pos="0.0345 0 0.034" size="0.0795 0.045 0.034"/>
+    </body>
+  </worldbody>
+</mujoco>

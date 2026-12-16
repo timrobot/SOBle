@@ -1,0 +1,10 @@
+<mujoco model="spork">
+  <custom>
+    <text name="spork_visual" data="spork.glb"/>
+  </custom>
+  <worldbody>
+    <body name="spork">
+      <geom name="spork_col" type="box" pos="0.091463 0 0.005678" size="0.091463 0.01849 0.005672"/>
+    </body>
+  </worldbody>
+</mujoco>

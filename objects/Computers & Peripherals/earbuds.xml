@@ -1,0 +1,10 @@
+<mujoco model="earbuds">
+  <custom>
+    <text name="earbuds_visual" data="earbuds.glb"/>
+  </custom>
+  <worldbody>
+    <body name="earbuds">
+      <geom name="earbuds_col" type="box" pos="0 0.004 0.018497" size="0.023993 0.013 0.018497"/>
+    </body>
+  </worldbody>
+</mujoco>

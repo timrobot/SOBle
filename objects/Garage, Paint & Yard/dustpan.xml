@@ -1,0 +1,10 @@
+<mujoco model="dustpan">
+  <custom>
+    <text name="dustpan_visual" data="dustpan.glb"/>
+  </custom>
+  <worldbody>
+    <body name="dustpan">
+      <geom name="dustpan_col" type="box" pos="0 0.1925 0.046" size="0.165 0.1925 0.046"/>
+    </body>
+  </worldbody>
+</mujoco>

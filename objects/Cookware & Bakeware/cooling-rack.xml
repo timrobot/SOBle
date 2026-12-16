@@ -1,0 +1,10 @@
+<mujoco model="cooling-rack">
+  <custom>
+    <text name="cooling-rack_visual" data="cooling-rack.glb"/>
+  </custom>
+  <worldbody>
+    <body name="cooling-rack">
+      <geom name="cooling-rack_col" type="box" pos="0 0 0.0105" size="0.2 0.13 0.0105"/>
+    </body>
+  </worldbody>
+</mujoco>

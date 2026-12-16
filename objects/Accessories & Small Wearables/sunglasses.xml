@@ -1,0 +1,10 @@
+<mujoco model="sunglasses">
+  <custom>
+    <text name="sunglasses_visual" data="sunglasses.glb"/>
+  </custom>
+  <worldbody>
+    <body name="sunglasses">
+      <geom name="sunglasses_col" type="box" pos="0 0.06715 0.02235" size="0.0733 0.07015 0.02235"/>
+    </body>
+  </worldbody>
+</mujoco>

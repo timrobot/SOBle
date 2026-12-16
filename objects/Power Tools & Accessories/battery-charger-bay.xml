@@ -1,0 +1,10 @@
+<mujoco model="battery-charger-bay">
+  <custom>
+    <text name="battery-charger-bay_visual" data="battery-charger-bay.glb"/>
+  </custom>
+  <worldbody>
+    <body name="battery-charger-bay">
+      <geom name="battery-charger-bay_col" type="box" pos="0 0 0.023" size="0.0825 0.06 0.023"/>
+    </body>
+  </worldbody>
+</mujoco>

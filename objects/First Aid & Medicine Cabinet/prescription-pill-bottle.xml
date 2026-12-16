@@ -1,0 +1,10 @@
+<mujoco model="prescription-pill-bottle">
+  <custom>
+    <text name="prescription-pill-bottle_visual" data="prescription-pill-bottle.glb"/>
+  </custom>
+  <worldbody>
+    <body name="prescription-pill-bottle">
+      <geom name="prescription-pill-bottle_col" type="cylinder" pos="0 0 0.038575" size="0.021 0.038575"/>
+    </body>
+  </worldbody>
+</mujoco>

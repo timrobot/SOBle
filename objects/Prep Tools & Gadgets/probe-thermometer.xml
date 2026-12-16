@@ -1,0 +1,10 @@
+<mujoco model="probe-thermometer">
+  <custom>
+    <text name="probe-thermometer_visual" data="probe-thermometer.glb"/>
+  </custom>
+  <worldbody>
+    <body name="probe-thermometer">
+      <geom name="probe-thermometer_col" type="box" pos="0.1325 0 0.0105" size="0.1325 0.019 0.0105"/>
+    </body>
+  </worldbody>
+</mujoco>

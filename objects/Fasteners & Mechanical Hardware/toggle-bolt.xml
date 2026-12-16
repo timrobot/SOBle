@@ -1,0 +1,10 @@
+<mujoco model="toggle-bolt">
+  <custom>
+    <text name="toggle-bolt_visual" data="toggle-bolt.glb"/>
+  </custom>
+  <worldbody>
+    <body name="toggle-bolt">
+      <geom name="toggle-bolt_col" type="box" pos="0 0 0.0395" size="0.031 0.0065 0.0395"/>
+    </body>
+  </worldbody>
+</mujoco>

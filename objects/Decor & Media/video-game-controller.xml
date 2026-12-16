@@ -1,0 +1,10 @@
+<mujoco model="video-game-controller">
+  <custom>
+    <text name="video-game-controller_visual" data="video-game-controller.glb"/>
+  </custom>
+  <worldbody>
+    <body name="video-game-controller">
+      <geom name="video-game-controller_col" type="box" pos="0 0 0.03" size="0.08 0.055 0.03"/>
+    </body>
+  </worldbody>
+</mujoco>

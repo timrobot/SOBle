@@ -1,0 +1,10 @@
+<mujoco model="saucepan">
+  <custom>
+    <text name="saucepan_visual" data="saucepan.glb"/>
+  </custom>
+  <worldbody>
+    <body name="saucepan">
+      <geom name="saucepan_col" type="box" pos="0.088 0 0.0575" size="0.182 0.094 0.0575"/>
+    </body>
+  </worldbody>
+</mujoco>

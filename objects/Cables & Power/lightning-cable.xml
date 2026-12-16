@@ -1,0 +1,10 @@
+<mujoco model="lightning-cable">
+  <custom>
+    <text name="lightning-cable_visual" data="lightning-cable.glb"/>
+  </custom>
+  <worldbody>
+    <body name="lightning-cable">
+      <geom name="lightning-cable_col" type="box" pos="0.1225 -0.0015 0.004" size="0.1663 0.091 0.004"/>
+    </body>
+  </worldbody>
+</mujoco>

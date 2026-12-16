@@ -1,0 +1,10 @@
+<mujoco model="tote-bag">
+  <custom>
+    <text name="tote-bag_visual" data="tote-bag.glb"/>
+  </custom>
+  <worldbody>
+    <body name="tote-bag">
+      <geom name="tote-bag_col" type="box" pos="0 0 0.266" size="0.2005 0.07075 0.266"/>
+    </body>
+  </worldbody>
+</mujoco>

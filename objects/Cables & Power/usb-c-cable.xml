@@ -1,0 +1,10 @@
+<mujoco model="usb-c-cable">
+  <custom>
+    <text name="usb-c-cable_visual" data="usb-c-cable.glb"/>
+  </custom>
+  <worldbody>
+    <body name="usb-c-cable">
+      <geom name="usb-c-cable_col" type="box" pos="0.1225 0 0.0035" size="0.1665 0.0895 0.0035"/>
+    </body>
+  </worldbody>
+</mujoco>

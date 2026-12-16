@@ -1,0 +1,10 @@
+<mujoco model="dining-chair">
+  <custom>
+    <text name="dining-chair_visual" data="dining-chair.glb"/>
+  </custom>
+  <worldbody>
+    <body name="dining-chair">
+      <geom name="dining-chair_col" type="box" pos="0 0 0.45" size="0.235 0.27 0.45"/>
+    </body>
+  </worldbody>
+</mujoco>

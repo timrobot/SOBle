@@ -1,0 +1,10 @@
+<mujoco model="origami-paper-sheet">
+  <custom>
+    <text name="origami-paper-sheet_visual" data="origami-paper-sheet.glb"/>
+  </custom>
+  <worldbody>
+    <body name="origami-paper-sheet">
+      <geom name="origami-paper-sheet_col" type="box" pos="0 0 0.00005" size="0.075 0.075 0.00005"/>
+    </body>
+  </worldbody>
+</mujoco>

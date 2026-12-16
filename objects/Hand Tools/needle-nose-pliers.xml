@@ -1,0 +1,10 @@
+<mujoco model="needle-nose-pliers">
+  <custom>
+    <text name="needle-nose-pliers_visual" data="needle-nose-pliers.glb"/>
+  </custom>
+  <worldbody>
+    <body name="needle-nose-pliers">
+      <geom name="needle-nose-pliers_col" type="box" pos="0.0925 0 0.008" size="0.0925 0.029 0.008"/>
+    </body>
+  </worldbody>
+</mujoco>

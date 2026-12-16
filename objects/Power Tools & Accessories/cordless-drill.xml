@@ -1,0 +1,10 @@
+<mujoco model="cordless-drill">
+  <custom>
+    <text name="cordless-drill_visual" data="cordless-drill.glb"/>
+  </custom>
+  <worldbody>
+    <body name="cordless-drill">
+      <geom name="cordless-drill_col" type="box" pos="0.061 0 0.095" size="0.116 0.039 0.095"/>
+    </body>
+  </worldbody>
+</mujoco>

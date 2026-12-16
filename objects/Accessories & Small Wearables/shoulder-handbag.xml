@@ -1,0 +1,10 @@
+<mujoco model="shoulder-handbag">
+  <custom>
+    <text name="shoulder-handbag_visual" data="shoulder-handbag.glb"/>
+  </custom>
+  <worldbody>
+    <body name="shoulder-handbag">
+      <geom name="shoulder-handbag_col" type="box" pos="0 0 0.23105" size="0.1605 0.064 0.23105"/>
+    </body>
+  </worldbody>
+</mujoco>

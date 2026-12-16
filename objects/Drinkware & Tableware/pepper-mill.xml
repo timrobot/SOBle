@@ -1,0 +1,10 @@
+<mujoco model="pepper-mill">
+  <custom>
+    <text name="pepper-mill_visual" data="pepper-mill.glb"/>
+  </custom>
+  <worldbody>
+    <body name="pepper-mill">
+      <geom name="pepper-mill_col" type="cylinder" pos="0 0 0.1015" size="0.0322 0.1015"/>
+    </body>
+  </worldbody>
+</mujoco>

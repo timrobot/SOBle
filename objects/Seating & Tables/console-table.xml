@@ -1,0 +1,10 @@
+<mujoco model="console-table">
+  <custom>
+    <text name="console-table_visual" data="console-table.glb"/>
+  </custom>
+  <worldbody>
+    <body name="console-table">
+      <geom name="console-table_col" type="box" pos="0 0 0.405" size="0.65 0.17 0.405"/>
+    </body>
+  </worldbody>
+</mujoco>

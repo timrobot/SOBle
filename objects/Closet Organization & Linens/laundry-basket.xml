@@ -1,0 +1,10 @@
+<mujoco model="laundry-basket">
+  <custom>
+    <text name="laundry-basket_visual" data="laundry-basket.glb"/>
+  </custom>
+  <worldbody>
+    <body name="laundry-basket">
+      <geom name="laundry-basket_col" type="box" pos="0 0 0.1335" size="0.287 0.202 0.1335"/>
+    </body>
+  </worldbody>
+</mujoco>

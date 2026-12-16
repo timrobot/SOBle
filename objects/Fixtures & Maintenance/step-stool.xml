@@ -1,0 +1,10 @@
+<mujoco model="step-stool">
+  <custom>
+    <text name="step-stool_visual" data="step-stool.glb"/>
+  </custom>
+  <worldbody>
+    <body name="step-stool">
+      <geom name="step-stool_col" type="box" pos="0 0 0.115" size="0.19 0.15 0.115"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,10 @@
+<mujoco model="cotton-ball">
+  <custom>
+    <text name="cotton-ball_visual" data="cotton-ball.glb"/>
+  </custom>
+  <worldbody>
+    <body name="cotton-ball">
+      <geom name="cotton-ball_col" type="sphere" pos="0.000043 0.000036 0.012609" size="0.014094"/>
+    </body>
+  </worldbody>
+</mujoco>

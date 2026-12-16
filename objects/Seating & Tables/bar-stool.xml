@@ -1,0 +1,10 @@
+<mujoco model="bar-stool">
+  <custom>
+    <text name="bar-stool_visual" data="bar-stool.glb"/>
+  </custom>
+  <worldbody>
+    <body name="bar-stool">
+      <geom name="bar-stool_col" type="box" pos="0 0 0.38" size="0.212 0.212 0.38"/>
+    </body>
+  </worldbody>
+</mujoco>

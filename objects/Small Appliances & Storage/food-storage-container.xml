@@ -1,0 +1,10 @@
+<mujoco model="food-storage-container">
+  <custom>
+    <text name="food-storage-container_visual" data="food-storage-container.glb"/>
+  </custom>
+  <worldbody>
+    <body name="food-storage-container">
+      <geom name="food-storage-container_col" type="box" pos="0 0 0.044" size="0.111 0.0825 0.044"/>
+    </body>
+  </worldbody>
+</mujoco>

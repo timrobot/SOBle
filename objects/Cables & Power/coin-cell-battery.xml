@@ -1,0 +1,10 @@
+<mujoco model="coin-cell-battery">
+  <custom>
+    <text name="coin-cell-battery_visual" data="coin-cell-battery.glb"/>
+  </custom>
+  <worldbody>
+    <body name="coin-cell-battery">
+      <geom name="coin-cell-battery_col" type="cylinder" pos="0 0 0.0016" size="0.01 0.0016"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,10 @@
+<mujoco model="tape-dispenser">
+  <custom>
+    <text name="tape-dispenser_visual" data="tape-dispenser.glb"/>
+  </custom>
+  <worldbody>
+    <body name="tape-dispenser">
+      <geom name="tape-dispenser_col" type="box" pos="0.0785 0 0.039" size="0.0785 0.0285 0.039"/>
+    </body>
+  </worldbody>
+</mujoco>

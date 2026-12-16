@@ -1,0 +1,10 @@
+<mujoco model="collapsible-tent-pole">
+  <custom>
+    <text name="collapsible-tent-pole_visual" data="collapsible-tent-pole.glb"/>
+  </custom>
+  <worldbody>
+    <body name="collapsible-tent-pole">
+      <geom name="collapsible-tent-pole_col" type="cylinder" pos="1.2 0 0.0065" quat="0.707107 0 0.707107 0" size="0.0065 1.2"/>
+    </body>
+  </worldbody>
+</mujoco>

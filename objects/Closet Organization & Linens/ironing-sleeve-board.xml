@@ -1,0 +1,10 @@
+<mujoco model="ironing-sleeve-board">
+  <custom>
+    <text name="ironing-sleeve-board_visual" data="ironing-sleeve-board.glb"/>
+  </custom>
+  <worldbody>
+    <body name="ironing-sleeve-board">
+      <geom name="ironing-sleeve-board_col" type="box" pos="0 0 0.0775" size="0.265 0.0625 0.0775"/>
+    </body>
+  </worldbody>
+</mujoco>

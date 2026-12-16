@@ -1,0 +1,10 @@
+<mujoco model="wire-carabiner">
+  <custom>
+    <text name="wire-carabiner_visual" data="wire-carabiner.glb"/>
+  </custom>
+  <worldbody>
+    <body name="wire-carabiner">
+      <geom name="wire-carabiner_col" type="box" pos="-0.00002 -0.000012 0.004" size="0.023471 0.040988 0.004"/>
+    </body>
+  </worldbody>
+</mujoco>

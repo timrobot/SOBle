@@ -1,0 +1,10 @@
+<mujoco model="slip-joint-pliers">
+  <custom>
+    <text name="slip-joint-pliers_visual" data="slip-joint-pliers.glb"/>
+  </custom>
+  <worldbody>
+    <body name="slip-joint-pliers">
+      <geom name="slip-joint-pliers_col" type="box" pos="0.1025 0 0.008" size="0.1025 0.029 0.008"/>
+    </body>
+  </worldbody>
+</mujoco>

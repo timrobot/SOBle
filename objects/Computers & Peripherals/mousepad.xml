@@ -1,0 +1,10 @@
+<mujoco model="mousepad">
+  <custom>
+    <text name="mousepad_visual" data="mousepad.glb"/>
+  </custom>
+  <worldbody>
+    <body name="mousepad">
+      <geom name="mousepad_col" type="box" pos="0 0 0.002" size="0.16 0.1325 0.002"/>
+    </body>
+  </worldbody>
+</mujoco>

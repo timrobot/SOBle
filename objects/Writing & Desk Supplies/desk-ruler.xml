@@ -1,0 +1,10 @@
+<mujoco model="desk-ruler">
+  <custom>
+    <text name="desk-ruler_visual" data="desk-ruler.glb"/>
+  </custom>
+  <worldbody>
+    <body name="desk-ruler">
+      <geom name="desk-ruler_col" type="box" pos="0.15 0 0.001571" size="0.155 0.016 0.001571"/>
+    </body>
+  </worldbody>
+</mujoco>

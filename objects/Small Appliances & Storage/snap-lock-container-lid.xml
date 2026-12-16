@@ -1,0 +1,10 @@
+<mujoco model="snap-lock-container-lid">
+  <custom>
+    <text name="snap-lock-container-lid_visual" data="snap-lock-container-lid.glb"/>
+  </custom>
+  <worldbody>
+    <body name="snap-lock-container-lid">
+      <geom name="snap-lock-container-lid_col" type="box" pos="0 0 0.0045" size="0.132 0.102 0.0045"/>
+    </body>
+  </worldbody>
+</mujoco>

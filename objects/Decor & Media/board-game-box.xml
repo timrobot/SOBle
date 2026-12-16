@@ -1,0 +1,10 @@
+<mujoco model="board-game-box">
+  <custom>
+    <text name="board-game-box_visual" data="board-game-box.glb"/>
+  </custom>
+  <worldbody>
+    <body name="board-game-box">
+      <geom name="board-game-box_col" type="box" pos="0 0 0.038" size="0.15 0.15 0.038"/>
+    </body>
+  </worldbody>
+</mujoco>

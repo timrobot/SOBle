@@ -1,0 +1,10 @@
+<mujoco model="barbecue-grill">
+  <custom>
+    <text name="barbecue-grill_visual" data="barbecue-grill.glb"/>
+  </custom>
+  <worldbody>
+    <body name="barbecue-grill">
+      <geom name="barbecue-grill_col" type="box" pos="0 -0.026 0.62" size="0.725 0.325 0.62"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,10 @@
+<mujoco model="measuring-spoon">
+  <custom>
+    <text name="measuring-spoon_visual" data="measuring-spoon.glb"/>
+  </custom>
+  <worldbody>
+    <body name="measuring-spoon">
+      <geom name="measuring-spoon_col" type="box" pos="0.080994 0 0.009005" size="0.080994 0.022988 0.008995"/>
+    </body>
+  </worldbody>
+</mujoco>

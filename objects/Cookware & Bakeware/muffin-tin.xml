@@ -1,0 +1,10 @@
+<mujoco model="muffin-tin">
+  <custom>
+    <text name="muffin-tin_visual" data="muffin-tin.glb"/>
+  </custom>
+  <worldbody>
+    <body name="muffin-tin">
+      <geom name="muffin-tin_col" type="box" pos="0 0 0.0175" size="0.17 0.135 0.0175"/>
+    </body>
+  </worldbody>
+</mujoco>

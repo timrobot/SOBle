@@ -1,0 +1,10 @@
+<mujoco model="socket-wrench">
+  <custom>
+    <text name="socket-wrench_visual" data="socket-wrench.glb"/>
+  </custom>
+  <worldbody>
+    <body name="socket-wrench">
+      <geom name="socket-wrench_col" type="box" pos="0.1025 0 0.016" size="0.1025 0.018 0.016"/>
+    </body>
+  </worldbody>
+</mujoco>

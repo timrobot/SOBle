@@ -1,0 +1,10 @@
+<mujoco model="wedge-pencil-sharpener">
+  <custom>
+    <text name="wedge-pencil-sharpener_visual" data="wedge-pencil-sharpener.glb"/>
+  </custom>
+  <worldbody>
+    <body name="wedge-pencil-sharpener">
+      <geom name="wedge-pencil-sharpener_col" type="box" pos="0.015 0 0.007" size="0.015 0.009 0.007"/>
+    </body>
+  </worldbody>
+</mujoco>

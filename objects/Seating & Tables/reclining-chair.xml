@@ -1,0 +1,10 @@
+<mujoco model="reclining-chair">
+  <custom>
+    <text name="reclining-chair_visual" data="reclining-chair.glb"/>
+  </custom>
+  <worldbody>
+    <body name="reclining-chair">
+      <geom name="reclining-chair_col" type="box" pos="0 -0.21 0.51" size="0.45 0.67 0.51"/>
+    </body>
+  </worldbody>
+</mujoco>

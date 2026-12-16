@@ -1,0 +1,10 @@
+<mujoco model="corner-brace">
+  <custom>
+    <text name="corner-brace_visual" data="corner-brace.glb"/>
+  </custom>
+  <worldbody>
+    <body name="corner-brace">
+      <geom name="corner-brace_col" type="box" pos="0.025 0 0.025" size="0.025 0.0125 0.025"/>
+    </body>
+  </worldbody>
+</mujoco>

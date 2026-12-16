@@ -1,0 +1,10 @@
+<mujoco model="mortar-and-pestle">
+  <custom>
+    <text name="mortar-and-pestle_visual" data="mortar-and-pestle.glb"/>
+  </custom>
+  <worldbody>
+    <body name="mortar-and-pestle">
+      <geom name="mortar-and-pestle_col" type="box" pos="0.1027 0 0.04435" size="0.2063 0.1036 0.04435"/>
+    </body>
+  </worldbody>
+</mujoco>

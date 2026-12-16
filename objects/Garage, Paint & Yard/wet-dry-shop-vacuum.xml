@@ -1,0 +1,10 @@
+<mujoco model="wet-dry-shop-vacuum">
+  <custom>
+    <text name="wet-dry-shop-vacuum_visual" data="wet-dry-shop-vacuum.glb"/>
+  </custom>
+  <worldbody>
+    <body name="wet-dry-shop-vacuum">
+      <geom name="wet-dry-shop-vacuum_col" type="cylinder" pos="0 -0.001121 0.34" size="0.267201 0.34"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,10 @@
+<mujoco model="staple-strip">
+  <custom>
+    <text name="staple-strip_visual" data="staple-strip.glb"/>
+  </custom>
+  <worldbody>
+    <body name="staple-strip">
+      <geom name="staple-strip_col" type="box" pos="0.025 0 0.00325" size="0.025 0.0064 0.00325"/>
+    </body>
+  </worldbody>
+</mujoco>

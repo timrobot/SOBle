@@ -1,0 +1,10 @@
+<mujoco model="five-pocket-jeans">
+  <custom>
+    <text name="five-pocket-jeans_visual" data="five-pocket-jeans.glb"/>
+  </custom>
+  <worldbody>
+    <body name="five-pocket-jeans">
+      <geom name="five-pocket-jeans_col" type="box" pos="0 0.000593 0.53" size="0.235 0.125344 0.53"/>
+    </body>
+  </worldbody>
+</mujoco>

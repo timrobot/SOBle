@@ -1,0 +1,10 @@
+<mujoco model="socket">
+  <custom>
+    <text name="socket_visual" data="socket.glb"/>
+  </custom>
+  <worldbody>
+    <body name="socket">
+      <geom name="socket_col" type="cylinder" pos="0 0 0.016" size="0.012 0.016"/>
+    </body>
+  </worldbody>
+</mujoco>

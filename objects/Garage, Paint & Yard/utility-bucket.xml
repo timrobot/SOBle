@@ -1,0 +1,10 @@
+<mujoco model="utility-bucket">
+  <custom>
+    <text name="utility-bucket_visual" data="utility-bucket.glb"/>
+  </custom>
+  <worldbody>
+    <body name="utility-bucket">
+      <geom name="utility-bucket_col" type="cylinder" pos="0 0 0.2475" size="0.166433 0.2475"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,10 @@
+<mujoco model="towel-ring">
+  <custom>
+    <text name="towel-ring_visual" data="towel-ring.glb"/>
+  </custom>
+  <worldbody>
+    <body name="towel-ring">
+      <geom name="towel-ring_col" type="cylinder" pos="0 0.0235 0.101" quat="0.707107 -0.707107 0 0" size="0.101 0.0315"/>
+    </body>
+  </worldbody>
+</mujoco>

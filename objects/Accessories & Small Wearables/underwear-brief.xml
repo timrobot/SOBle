@@ -1,0 +1,10 @@
+<mujoco model="underwear-brief">
+  <custom>
+    <text name="underwear-brief_visual" data="underwear-brief.glb"/>
+  </custom>
+  <worldbody>
+    <body name="underwear-brief">
+      <geom name="underwear-brief_col" type="box" pos="0 0 0.104" size="0.174 0.067 0.104"/>
+    </body>
+  </worldbody>
+</mujoco>

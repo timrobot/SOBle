@@ -1,0 +1,10 @@
+<mujoco model="hearing-aid-and-charging-case">
+  <custom>
+    <text name="hearing-aid-and-charging-case_visual" data="hearing-aid-and-charging-case.glb"/>
+  </custom>
+  <worldbody>
+    <body name="hearing-aid-and-charging-case">
+      <geom name="hearing-aid-and-charging-case_col" type="box" pos="0.01375 0 0.02" size="0.05325 0.029 0.02"/>
+    </body>
+  </worldbody>
+</mujoco>

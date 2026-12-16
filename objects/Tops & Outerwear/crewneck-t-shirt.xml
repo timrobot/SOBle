@@ -1,0 +1,10 @@
+<mujoco model="crewneck-t-shirt">
+  <custom>
+    <text name="crewneck-t-shirt_visual" data="crewneck-t-shirt.glb"/>
+  </custom>
+  <worldbody>
+    <body name="crewneck-t-shirt">
+      <geom name="crewneck-t-shirt_col" type="box" pos="0 0 0.3295" size="0.38258 0.099385 0.3295"/>
+    </body>
+  </worldbody>
+</mujoco>

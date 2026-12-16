@@ -1,0 +1,10 @@
+<mujoco model="puffer-vest">
+  <custom>
+    <text name="puffer-vest_visual" data="puffer-vest.glb"/>
+  </custom>
+  <worldbody>
+    <body name="puffer-vest">
+      <geom name="puffer-vest_col" type="box" pos="0 -0.0045 0.3495" size="0.2834 0.1303 0.3495"/>
+    </body>
+  </worldbody>
+</mujoco>

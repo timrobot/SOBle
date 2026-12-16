@@ -1,0 +1,10 @@
+<mujoco model="putty-knife">
+  <custom>
+    <text name="putty-knife_visual" data="putty-knife.glb"/>
+  </custom>
+  <worldbody>
+    <body name="putty-knife">
+      <geom name="putty-knife_col" type="box" pos="0.105 0 0.011" size="0.105 0.038 0.011"/>
+    </body>
+  </worldbody>
+</mujoco>

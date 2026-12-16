@@ -1,0 +1,10 @@
+<mujoco model="pajama-set">
+  <custom>
+    <text name="pajama-set_visual" data="pajama-set.glb"/>
+  </custom>
+  <worldbody>
+    <body name="pajama-set">
+      <geom name="pajama-set_col" type="box" pos="-0.01416 -0.003998 0.51" size="0.79584 0.127147 0.51"/>
+    </body>
+  </worldbody>
+</mujoco>

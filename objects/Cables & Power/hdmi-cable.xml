@@ -1,0 +1,10 @@
+<mujoco model="hdmi-cable">
+  <custom>
+    <text name="hdmi-cable_visual" data="hdmi-cable.glb"/>
+  </custom>
+  <worldbody>
+    <body name="hdmi-cable">
+      <geom name="hdmi-cable_col" type="box" pos="0.21 0 0.006" size="0.2685 0.1215 0.006"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,10 @@
+<mujoco model="leash">
+  <custom>
+    <text name="leash_visual" data="leash.glb"/>
+  </custom>
+  <worldbody>
+    <body name="leash">
+      <geom name="leash_col" type="box" pos="0.750003 0 0.012" size="0.749997 0.048 0.012"/>
+    </body>
+  </worldbody>
+</mujoco>

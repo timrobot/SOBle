@@ -1,0 +1,10 @@
+<mujoco model="automatic-pet-water-fountain">
+  <custom>
+    <text name="automatic-pet-water-fountain_visual" data="automatic-pet-water-fountain.glb"/>
+  </custom>
+  <worldbody>
+    <body name="automatic-pet-water-fountain">
+      <geom name="automatic-pet-water-fountain_col" type="cylinder" pos="0 0 0.0945" size="0.109 0.0945"/>
+    </body>
+  </worldbody>
+</mujoco>

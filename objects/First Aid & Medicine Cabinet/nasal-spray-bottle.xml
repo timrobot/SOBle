@@ -1,0 +1,10 @@
+<mujoco model="nasal-spray-bottle">
+  <custom>
+    <text name="nasal-spray-bottle_visual" data="nasal-spray-bottle.glb"/>
+  </custom>
+  <worldbody>
+    <body name="nasal-spray-bottle">
+      <geom name="nasal-spray-bottle_col" type="box" pos="0 0 0.055" size="0.028 0.017 0.055"/>
+    </body>
+  </worldbody>
+</mujoco>

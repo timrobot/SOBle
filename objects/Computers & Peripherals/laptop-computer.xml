@@ -1,0 +1,10 @@
+<mujoco model="laptop-computer">
+  <custom>
+    <text name="laptop-computer_visual" data="laptop-computer.glb"/>
+  </custom>
+  <worldbody>
+    <body name="laptop-computer">
+      <geom name="laptop-computer_col" type="box" pos="0 0.020486 0.107946" size="0.16 0.130486 0.107946"/>
+    </body>
+  </worldbody>
+</mujoco>

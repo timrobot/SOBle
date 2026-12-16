@@ -1,0 +1,10 @@
+<mujoco model="hose-spray-nozzle">
+  <custom>
+    <text name="hose-spray-nozzle_visual" data="hose-spray-nozzle.glb"/>
+  </custom>
+  <worldbody>
+    <body name="hose-spray-nozzle">
+      <geom name="hose-spray-nozzle_col" type="box" pos="0.044 0 0.095" size="0.086 0.03 0.095"/>
+    </body>
+  </worldbody>
+</mujoco>

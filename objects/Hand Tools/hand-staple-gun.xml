@@ -1,0 +1,10 @@
+<mujoco model="hand-staple-gun">
+  <custom>
+    <text name="hand-staple-gun_visual" data="hand-staple-gun.glb"/>
+  </custom>
+  <worldbody>
+    <body name="hand-staple-gun">
+      <geom name="hand-staple-gun_col" type="box" pos="0.085 0.0555 0.016" size="0.085 0.0555 0.016"/>
+    </body>
+  </worldbody>
+</mujoco>

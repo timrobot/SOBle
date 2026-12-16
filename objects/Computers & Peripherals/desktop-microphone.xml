@@ -1,0 +1,10 @@
+<mujoco model="desktop-microphone">
+  <custom>
+    <text name="desktop-microphone_visual" data="desktop-microphone.glb"/>
+  </custom>
+  <worldbody>
+    <body name="desktop-microphone">
+      <geom name="desktop-microphone_col" type="cylinder" pos="0 0 0.13" size="0.061 0.13"/>
+    </body>
+  </worldbody>
+</mujoco>

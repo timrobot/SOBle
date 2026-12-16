@@ -1,0 +1,10 @@
+<mujoco model="air-fryer">
+  <custom>
+    <text name="air-fryer_visual" data="air-fryer.glb"/>
+  </custom>
+  <worldbody>
+    <body name="air-fryer">
+      <geom name="air-fryer_col" type="box" pos="0 -0.03425 0.1665" size="0.139 0.18425 0.1665"/>
+    </body>
+  </worldbody>
+</mujoco>

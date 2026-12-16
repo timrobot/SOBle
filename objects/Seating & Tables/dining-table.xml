@@ -1,0 +1,10 @@
+<mujoco model="dining-table">
+  <custom>
+    <text name="dining-table_visual" data="dining-table.glb"/>
+  </custom>
+  <worldbody>
+    <body name="dining-table">
+      <geom name="dining-table_col" type="box" pos="0 0 0.375" size="0.9 0.46 0.375"/>
+    </body>
+  </worldbody>
+</mujoco>

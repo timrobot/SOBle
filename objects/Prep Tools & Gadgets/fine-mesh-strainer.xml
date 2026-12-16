@@ -1,0 +1,10 @@
+<mujoco model="fine-mesh-strainer">
+  <custom>
+    <text name="fine-mesh-strainer_visual" data="fine-mesh-strainer.glb"/>
+  </custom>
+  <worldbody>
+    <body name="fine-mesh-strainer">
+      <geom name="fine-mesh-strainer_col" type="box" pos="0.0475 0 0.03735" size="0.1505 0.0825 0.03735"/>
+    </body>
+  </worldbody>
+</mujoco>

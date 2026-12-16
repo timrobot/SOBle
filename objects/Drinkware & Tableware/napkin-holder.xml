@@ -1,0 +1,10 @@
+<mujoco model="napkin-holder">
+  <custom>
+    <text name="napkin-holder_visual" data="napkin-holder.glb"/>
+  </custom>
+  <worldbody>
+    <body name="napkin-holder">
+      <geom name="napkin-holder_col" type="box" pos="0 0 0.05025" size="0.071 0.033 0.05025"/>
+    </body>
+  </worldbody>
+</mujoco>

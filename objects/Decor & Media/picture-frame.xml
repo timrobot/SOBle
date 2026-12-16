@@ -1,0 +1,10 @@
+<mujoco model="picture-frame">
+  <custom>
+    <text name="picture-frame_visual" data="picture-frame.glb"/>
+  </custom>
+  <worldbody>
+    <body name="picture-frame">
+      <geom name="picture-frame_col" type="box" pos="0 -0.013 0.21" size="0.16 0.013 0.21"/>
+    </body>
+  </worldbody>
+</mujoco>

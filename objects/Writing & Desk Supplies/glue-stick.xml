@@ -1,0 +1,10 @@
+<mujoco model="glue-stick">
+  <custom>
+    <text name="glue-stick_visual" data="glue-stick.glb"/>
+  </custom>
+  <worldbody>
+    <body name="glue-stick">
+      <geom name="glue-stick_col" type="cylinder" pos="0 0 0.0525" size="0.013 0.0525"/>
+    </body>
+  </worldbody>
+</mujoco>

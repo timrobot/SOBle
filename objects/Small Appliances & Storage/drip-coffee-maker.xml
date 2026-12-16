@@ -1,0 +1,10 @@
+<mujoco model="drip-coffee-maker">
+  <custom>
+    <text name="drip-coffee-maker_visual" data="drip-coffee-maker.glb"/>
+  </custom>
+  <worldbody>
+    <body name="drip-coffee-maker">
+      <geom name="drip-coffee-maker_col" type="box" pos="0 0 0.1705" size="0.104 0.123 0.1705"/>
+    </body>
+  </worldbody>
+</mujoco>

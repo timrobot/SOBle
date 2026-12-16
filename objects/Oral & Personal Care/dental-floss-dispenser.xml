@@ -1,0 +1,10 @@
+<mujoco model="dental-floss-dispenser">
+  <custom>
+    <text name="dental-floss-dispenser_visual" data="dental-floss-dispenser.glb"/>
+  </custom>
+  <worldbody>
+    <body name="dental-floss-dispenser">
+      <geom name="dental-floss-dispenser_col" type="box" pos="0 0 0.0275" size="0.024 0.012 0.0275"/>
+    </body>
+  </worldbody>
+</mujoco>

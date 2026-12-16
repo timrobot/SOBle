@@ -1,0 +1,10 @@
+<mujoco model="binoculars">
+  <custom>
+    <text name="binoculars_visual" data="binoculars.glb"/>
+  </custom>
+  <worldbody>
+    <body name="binoculars">
+      <geom name="binoculars_col" type="box" pos="0 0 0.031" size="0.078 0.077 0.031"/>
+    </body>
+  </worldbody>
+</mujoco>

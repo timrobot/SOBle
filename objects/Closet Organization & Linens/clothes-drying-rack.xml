@@ -1,0 +1,10 @@
+<mujoco model="clothes-drying-rack">
+  <custom>
+    <text name="clothes-drying-rack_visual" data="clothes-drying-rack.glb"/>
+  </custom>
+  <worldbody>
+    <body name="clothes-drying-rack">
+      <geom name="clothes-drying-rack_col" type="box" pos="0 0 0.48" size="0.45 0.31 0.48"/>
+    </body>
+  </worldbody>
+</mujoco>

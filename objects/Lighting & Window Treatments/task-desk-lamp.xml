@@ -1,0 +1,10 @@
+<mujoco model="task-desk-lamp">
+  <custom>
+    <text name="task-desk-lamp_visual" data="task-desk-lamp.glb"/>
+  </custom>
+  <worldbody>
+    <body name="task-desk-lamp">
+      <geom name="task-desk-lamp_col" type="box" pos="0.098037 0 0.268304" size="0.219037 0.1 0.268304"/>
+    </body>
+  </worldbody>
+</mujoco>

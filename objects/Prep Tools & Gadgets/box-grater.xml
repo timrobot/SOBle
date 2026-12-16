@@ -1,0 +1,10 @@
+<mujoco model="box-grater">
+  <custom>
+    <text name="box-grater_visual" data="box-grater.glb"/>
+  </custom>
+  <worldbody>
+    <body name="box-grater">
+      <geom name="box-grater_col" type="box" pos="0 0 0.1135" size="0.0595 0.0445 0.1135"/>
+    </body>
+  </worldbody>
+</mujoco>

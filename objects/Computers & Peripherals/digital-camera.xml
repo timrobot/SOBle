@@ -1,0 +1,10 @@
+<mujoco model="digital-camera">
+  <custom>
+    <text name="digital-camera_visual" data="digital-camera.glb"/>
+  </custom>
+  <worldbody>
+    <body name="digital-camera">
+      <geom name="digital-camera_col" type="box" pos="-0.003 -0.0375 0.0505" size="0.071 0.0775 0.0505"/>
+    </body>
+  </worldbody>
+</mujoco>

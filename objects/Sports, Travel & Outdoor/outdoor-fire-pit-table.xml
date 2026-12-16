@@ -1,0 +1,10 @@
+<mujoco model="outdoor-fire-pit-table">
+  <custom>
+    <text name="outdoor-fire-pit-table_visual" data="outdoor-fire-pit-table.glb"/>
+  </custom>
+  <worldbody>
+    <body name="outdoor-fire-pit-table">
+      <geom name="outdoor-fire-pit-table_col" type="box" pos="0 0 0.24" size="0.51 0.51 0.24"/>
+    </body>
+  </worldbody>
+</mujoco>

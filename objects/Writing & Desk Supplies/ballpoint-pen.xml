@@ -1,0 +1,10 @@
+<mujoco model="ballpoint-pen">
+  <custom>
+    <text name="ballpoint-pen_visual" data="ballpoint-pen.glb"/>
+  </custom>
+  <worldbody>
+    <body name="ballpoint-pen">
+      <geom name="ballpoint-pen_col" type="box" pos="0.072502 0 0.00696" size="0.072498 0.00558 0.00704"/>
+    </body>
+  </worldbody>
+</mujoco>

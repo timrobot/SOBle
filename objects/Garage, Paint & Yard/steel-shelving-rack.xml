@@ -1,0 +1,10 @@
+<mujoco model="steel-shelving-rack">
+  <custom>
+    <text name="steel-shelving-rack_visual" data="steel-shelving-rack.glb"/>
+  </custom>
+  <worldbody>
+    <body name="steel-shelving-rack">
+      <geom name="steel-shelving-rack_col" type="box" pos="0 0 0.915" size="0.61 0.23 0.915"/>
+    </body>
+  </worldbody>
+</mujoco>

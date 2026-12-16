@@ -1,0 +1,10 @@
+<mujoco model="sleeping-bag">
+  <custom>
+    <text name="sleeping-bag_visual" data="sleeping-bag.glb"/>
+  </custom>
+  <worldbody>
+    <body name="sleeping-bag">
+      <geom name="sleeping-bag_col" type="box" pos="0 0 0.077" size="1.05 0.395 0.077"/>
+    </body>
+  </worldbody>
+</mujoco>

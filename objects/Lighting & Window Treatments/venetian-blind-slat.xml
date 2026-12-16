@@ -1,0 +1,10 @@
+<mujoco model="venetian-blind-slat">
+  <custom>
+    <text name="venetian-blind-slat_visual" data="venetian-blind-slat.glb"/>
+  </custom>
+  <worldbody>
+    <body name="venetian-blind-slat">
+      <geom name="venetian-blind-slat_col" type="box" pos="0 0 0.0023" size="0.45 0.025 0.0023"/>
+    </body>
+  </worldbody>
+</mujoco>

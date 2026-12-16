@@ -1,0 +1,10 @@
+<mujoco model="clipboard">
+  <custom>
+    <text name="clipboard_visual" data="clipboard.glb"/>
+  </custom>
+  <worldbody>
+    <body name="clipboard">
+      <geom name="clipboard_col" type="box" pos="0 0 0.012" size="0.115 0.16 0.012"/>
+    </body>
+  </worldbody>
+</mujoco>

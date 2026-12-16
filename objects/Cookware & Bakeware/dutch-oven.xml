@@ -1,0 +1,10 @@
+<mujoco model="dutch-oven">
+  <custom>
+    <text name="dutch-oven_visual" data="dutch-oven.glb"/>
+  </custom>
+  <worldbody>
+    <body name="dutch-oven">
+      <geom name="dutch-oven_col" type="box" pos="0 0 0.0755" size="0.18625 0.122 0.0755"/>
+    </body>
+  </worldbody>
+</mujoco>

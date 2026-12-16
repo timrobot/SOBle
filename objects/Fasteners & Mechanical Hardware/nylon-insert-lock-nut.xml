@@ -1,0 +1,10 @@
+<mujoco model="nylon-insert-lock-nut">
+  <custom>
+    <text name="nylon-insert-lock-nut_visual" data="nylon-insert-lock-nut.glb"/>
+  </custom>
+  <worldbody>
+    <body name="nylon-insert-lock-nut">
+      <geom name="nylon-insert-lock-nut_col" type="box" pos="0 0 0.00475" size="0.007506 0.0065 0.00475"/>
+    </body>
+  </worldbody>
+</mujoco>

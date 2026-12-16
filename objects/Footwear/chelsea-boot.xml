@@ -1,0 +1,10 @@
+<mujoco model="chelsea-boot">
+  <custom>
+    <text name="chelsea-boot_visual" data="chelsea-boot.glb"/>
+  </custom>
+  <worldbody>
+    <body name="chelsea-boot">
+      <geom name="chelsea-boot_col" type="box" pos="0.149 0 0.1095" size="0.149 0.049 0.1095"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,10 @@
+<mujoco model="interlocking-foam-floor-tile">
+  <custom>
+    <text name="interlocking-foam-floor-tile_visual" data="interlocking-foam-floor-tile.glb"/>
+  </custom>
+  <worldbody>
+    <body name="interlocking-foam-floor-tile">
+      <geom name="interlocking-foam-floor-tile_col" type="box" pos="0.0075 0.0075 0.006" size="0.3075 0.3075 0.006"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,10 @@
+<mujoco model="winter-parka">
+  <custom>
+    <text name="winter-parka_visual" data="winter-parka.glb"/>
+  </custom>
+  <worldbody>
+    <body name="winter-parka">
+      <geom name="winter-parka_col" type="box" pos="0 0.016795 0.623" size="0.59493 0.158221 0.623"/>
+    </body>
+  </worldbody>
+</mujoco>

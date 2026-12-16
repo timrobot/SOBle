@@ -1,0 +1,10 @@
+<mujoco model="sweatpants">
+  <custom>
+    <text name="sweatpants_visual" data="sweatpants.glb"/>
+  </custom>
+  <worldbody>
+    <body name="sweatpants">
+      <geom name="sweatpants_col" type="box" pos="0 -0.005669 0.5" size="0.25 0.137169 0.5"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,10 @@
+<mujoco model="security-safe">
+  <custom>
+    <text name="security-safe_visual" data="security-safe.glb"/>
+  </custom>
+  <worldbody>
+    <body name="security-safe">
+      <geom name="security-safe_col" type="box" pos="0 -0.02 0.16" size="0.21 0.19 0.16"/>
+    </body>
+  </worldbody>
+</mujoco>

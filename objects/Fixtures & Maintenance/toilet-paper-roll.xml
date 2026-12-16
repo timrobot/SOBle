@@ -1,0 +1,10 @@
+<mujoco model="toilet-paper-roll">
+  <custom>
+    <text name="toilet-paper-roll_visual" data="toilet-paper-roll.glb"/>
+  </custom>
+  <worldbody>
+    <body name="toilet-paper-roll">
+      <geom name="toilet-paper-roll_col" type="box" pos="0 -0.001 0.059" size="0.052 0.06 0.059"/>
+    </body>
+  </worldbody>
+</mujoco>

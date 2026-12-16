@@ -1,0 +1,10 @@
+<mujoco model="binder-clip">
+  <custom>
+    <text name="binder-clip_visual" data="binder-clip.glb"/>
+  </custom>
+  <worldbody>
+    <body name="binder-clip">
+      <geom name="binder-clip_col" type="box" pos="0 0 0.029" size="0.016 0.008 0.029"/>
+    </body>
+  </worldbody>
+</mujoco>

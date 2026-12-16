@@ -1,0 +1,10 @@
+<mujoco model="solder-spool">
+  <custom>
+    <text name="solder-spool_visual" data="solder-spool.glb"/>
+  </custom>
+  <worldbody>
+    <body name="solder-spool">
+      <geom name="solder-spool_col" type="cylinder" pos="0 0 0.027" size="0.0275 0.027"/>
+    </body>
+  </worldbody>
+</mujoco>

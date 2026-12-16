@@ -1,0 +1,10 @@
+<mujoco model="ink-stamp-pad">
+  <custom>
+    <text name="ink-stamp-pad_visual" data="ink-stamp-pad.glb"/>
+  </custom>
+  <worldbody>
+    <body name="ink-stamp-pad">
+      <geom name="ink-stamp-pad_col" type="box" pos="0 0 0.0085" size="0.0575 0.0375 0.0085"/>
+    </body>
+  </worldbody>
+</mujoco>

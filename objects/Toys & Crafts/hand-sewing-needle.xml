@@ -1,0 +1,10 @@
+<mujoco model="hand-sewing-needle">
+  <custom>
+    <text name="hand-sewing-needle_visual" data="hand-sewing-needle.glb"/>
+  </custom>
+  <worldbody>
+    <body name="hand-sewing-needle">
+      <geom name="hand-sewing-needle_col" type="box" pos="0 0 0.02" size="0.0007 0.00045 0.02"/>
+    </body>
+  </worldbody>
+</mujoco>

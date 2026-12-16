@@ -1,0 +1,10 @@
+<mujoco model="slotted-turner">
+  <custom>
+    <text name="slotted-turner_visual" data="slotted-turner.glb"/>
+  </custom>
+  <worldbody>
+    <body name="slotted-turner">
+      <geom name="slotted-turner_col" type="box" pos="0.151 0 0.0135" size="0.151 0.039 0.0135"/>
+    </body>
+  </worldbody>
+</mujoco>

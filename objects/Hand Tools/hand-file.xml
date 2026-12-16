@@ -1,0 +1,10 @@
+<mujoco model="hand-file">
+  <custom>
+    <text name="hand-file_visual" data="hand-file.glb"/>
+  </custom>
+  <worldbody>
+    <body name="hand-file">
+      <geom name="hand-file_col" type="cylinder" pos="0.155 0 0.016" quat="0.707107 0 0.707107 0" size="0.016 0.155"/>
+    </body>
+  </worldbody>
+</mujoco>

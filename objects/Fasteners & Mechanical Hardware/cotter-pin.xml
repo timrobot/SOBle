@@ -1,0 +1,10 @@
+<mujoco model="cotter-pin">
+  <custom>
+    <text name="cotter-pin_visual" data="cotter-pin.glb"/>
+  </custom>
+  <worldbody>
+    <body name="cotter-pin">
+      <geom name="cotter-pin_col" type="box" pos="0 0.024 0.002" size="0.004 0.024 0.001994"/>
+    </body>
+  </worldbody>
+</mujoco>

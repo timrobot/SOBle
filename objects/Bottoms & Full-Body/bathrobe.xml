@@ -1,0 +1,10 @@
+<mujoco model="bathrobe">
+  <custom>
+    <text name="bathrobe_visual" data="bathrobe.glb"/>
+  </custom>
+  <worldbody>
+    <body name="bathrobe">
+      <geom name="bathrobe_col" type="box" pos="0 -0.010065 0.6" size="0.63587 0.150904 0.6"/>
+    </body>
+  </worldbody>
+</mujoco>

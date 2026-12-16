@@ -1,0 +1,10 @@
+<mujoco model="bath-mat">
+  <custom>
+    <text name="bath-mat_visual" data="bath-mat.glb"/>
+  </custom>
+  <worldbody>
+    <body name="bath-mat">
+      <geom name="bath-mat_col" type="box" pos="0 0 0.00845" size="0.38 0.25 0.00845"/>
+    </body>
+  </worldbody>
+</mujoco>

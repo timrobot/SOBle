@@ -1,0 +1,10 @@
+<mujoco model="craft-bead">
+  <custom>
+    <text name="craft-bead_visual" data="craft-bead.glb"/>
+  </custom>
+  <worldbody>
+    <body name="craft-bead">
+      <geom name="craft-bead_col" type="sphere" pos="0 0 0.004899" size="0.005"/>
+    </body>
+  </worldbody>
+</mujoco>

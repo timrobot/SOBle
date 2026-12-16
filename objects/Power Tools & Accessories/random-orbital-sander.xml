@@ -1,0 +1,10 @@
+<mujoco model="random-orbital-sander">
+  <custom>
+    <text name="random-orbital-sander_visual" data="random-orbital-sander.glb"/>
+  </custom>
+  <worldbody>
+    <body name="random-orbital-sander">
+      <geom name="random-orbital-sander_col" type="box" pos="-0.0255 0 0.0775" size="0.088 0.0625 0.0775"/>
+    </body>
+  </worldbody>
+</mujoco>

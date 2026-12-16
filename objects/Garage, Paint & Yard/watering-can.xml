@@ -1,0 +1,10 @@
+<mujoco model="watering-can">
+  <custom>
+    <text name="watering-can_visual" data="watering-can.glb"/>
+  </custom>
+  <worldbody>
+    <body name="watering-can">
+      <geom name="watering-can_col" type="box" pos="0.064145 0 0.1825" size="0.289145 0.109 0.1825"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,10 @@
+<mujoco model="saucer">
+  <custom>
+    <text name="saucer_visual" data="saucer.glb"/>
+  </custom>
+  <worldbody>
+    <body name="saucer">
+      <geom name="saucer_col" type="cylinder" pos="0 0 0.008" size="0.0778 0.008"/>
+    </body>
+  </worldbody>
+</mujoco>

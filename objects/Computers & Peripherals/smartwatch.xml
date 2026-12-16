@@ -1,0 +1,10 @@
+<mujoco model="smartwatch">
+  <custom>
+    <text name="smartwatch_visual" data="smartwatch.glb"/>
+  </custom>
+  <worldbody>
+    <body name="smartwatch">
+      <geom name="smartwatch_col" type="box" pos="0 0 0.0065" size="0.023 0.121 0.0065"/>
+    </body>
+  </worldbody>
+</mujoco>

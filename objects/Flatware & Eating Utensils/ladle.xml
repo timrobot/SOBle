@@ -1,0 +1,10 @@
+<mujoco model="ladle">
+  <custom>
+    <text name="ladle_visual" data="ladle.glb"/>
+  </custom>
+  <worldbody>
+    <body name="ladle">
+      <geom name="ladle_col" type="cylinder" pos="0.159721 0 0.0925" quat="0.549303 0.000002 0.835623 0" size="0.044993 0.165066"/>
+    </body>
+  </worldbody>
+</mujoco>

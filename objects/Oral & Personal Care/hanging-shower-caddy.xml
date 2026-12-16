@@ -1,0 +1,10 @@
+<mujoco model="hanging-shower-caddy">
+  <custom>
+    <text name="hanging-shower-caddy_visual" data="hanging-shower-caddy.glb"/>
+  </custom>
+  <worldbody>
+    <body name="hanging-shower-caddy">
+      <geom name="hanging-shower-caddy_col" type="box" pos="0 0 0.242494" size="0.127 0.062 0.242494"/>
+    </body>
+  </worldbody>
+</mujoco>

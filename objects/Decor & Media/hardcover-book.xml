@@ -1,0 +1,10 @@
+<mujoco model="hardcover-book">
+  <custom>
+    <text name="hardcover-book_visual" data="hardcover-book.glb"/>
+  </custom>
+  <worldbody>
+    <body name="hardcover-book">
+      <geom name="hardcover-book_col" type="box" pos="0 0 0.01755" size="0.08 0.1175 0.01755"/>
+    </body>
+  </worldbody>
+</mujoco>

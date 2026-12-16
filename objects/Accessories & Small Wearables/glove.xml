@@ -1,0 +1,10 @@
+<mujoco model="glove">
+  <custom>
+    <text name="glove_visual" data="glove.glb"/>
+  </custom>
+  <worldbody>
+    <body name="glove">
+      <geom name="glove_col" type="box" pos="-0.018401 0.102985 0.0135" size="0.063263 0.102985 0.0135"/>
+    </body>
+  </worldbody>
+</mujoco>

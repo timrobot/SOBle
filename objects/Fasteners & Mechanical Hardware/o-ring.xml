@@ -1,0 +1,10 @@
+<mujoco model="o-ring">
+  <custom>
+    <text name="o-ring_visual" data="o-ring.glb"/>
+  </custom>
+  <worldbody>
+    <body name="o-ring">
+      <geom name="o-ring_col" type="cylinder" pos="0 0 0.0015" size="0.012 0.0015"/>
+    </body>
+  </worldbody>
+</mujoco>

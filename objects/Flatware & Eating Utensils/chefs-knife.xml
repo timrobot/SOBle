@@ -1,0 +1,10 @@
+<mujoco model="chefs-knife">
+  <custom>
+    <text name="chefs-knife_visual" data="chefs-knife.glb"/>
+  </custom>
+  <worldbody>
+    <body name="chefs-knife">
+      <geom name="chefs-knife_col" type="box" pos="0.164 0 0.0265" size="0.164 0.0105 0.0245"/>
+    </body>
+  </worldbody>
+</mujoco>

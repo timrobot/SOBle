@@ -1,0 +1,10 @@
+<mujoco model="bracelet">
+  <custom>
+    <text name="bracelet_visual" data="bracelet.glb"/>
+  </custom>
+  <worldbody>
+    <body name="bracelet">
+      <geom name="bracelet_col" type="cylinder" pos="-0.000114 0 0.0035" size="0.036114 0.0035"/>
+    </body>
+  </worldbody>
+</mujoco>

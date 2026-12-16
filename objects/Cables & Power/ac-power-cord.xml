@@ -1,0 +1,10 @@
+<mujoco model="ac-power-cord">
+  <custom>
+    <text name="ac-power-cord_visual" data="ac-power-cord.glb"/>
+  </custom>
+  <worldbody>
+    <body name="ac-power-cord">
+      <geom name="ac-power-cord_col" type="box" pos="0.214 0.0005 0.018" size="0.295 0.1645 0.018"/>
+    </body>
+  </worldbody>
+</mujoco>

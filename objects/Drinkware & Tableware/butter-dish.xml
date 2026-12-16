@@ -1,0 +1,10 @@
+<mujoco model="butter-dish">
+  <custom>
+    <text name="butter-dish_visual" data="butter-dish.glb"/>
+  </custom>
+  <worldbody>
+    <body name="butter-dish">
+      <geom name="butter-dish_col" type="box" pos="0 0 0.03165" size="0.092 0.054 0.03165"/>
+    </body>
+  </worldbody>
+</mujoco>

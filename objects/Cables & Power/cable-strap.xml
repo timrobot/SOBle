@@ -1,0 +1,10 @@
+<mujoco model="cable-strap">
+  <custom>
+    <text name="cable-strap_visual" data="cable-strap.glb"/>
+  </custom>
+  <worldbody>
+    <body name="cable-strap">
+      <geom name="cable-strap_col" type="box" pos="0.1 0 0.0014" size="0.1 0.012 0.0014"/>
+    </body>
+  </worldbody>
+</mujoco>

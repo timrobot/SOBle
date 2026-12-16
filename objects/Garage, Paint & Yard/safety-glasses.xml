@@ -1,0 +1,10 @@
+<mujoco model="safety-glasses">
+  <custom>
+    <text name="safety-glasses_visual" data="safety-glasses.glb"/>
+  </custom>
+  <worldbody>
+    <body name="safety-glasses">
+      <geom name="safety-glasses_col" type="box" pos="0 0.0725 0.027" size="0.075 0.0775 0.027"/>
+    </body>
+  </worldbody>
+</mujoco>

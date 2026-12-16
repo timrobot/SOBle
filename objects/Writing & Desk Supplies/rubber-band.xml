@@ -1,0 +1,10 @@
+<mujoco model="rubber-band">
+  <custom>
+    <text name="rubber-band_visual" data="rubber-band.glb"/>
+  </custom>
+  <worldbody>
+    <body name="rubber-band">
+      <geom name="rubber-band_col" type="box" pos="0 0 0.002" size="0.045 0.0205 0.002"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,10 @@
+<mujoco model="smartphone-case-and-stand">
+  <custom>
+    <text name="smartphone-case-and-stand_visual" data="smartphone-case-and-stand.glb"/>
+  </custom>
+  <worldbody>
+    <body name="smartphone-case-and-stand">
+      <geom name="smartphone-case-and-stand_col" type="box" pos="0.0495 0 0.05" size="0.089 0.0785 0.05"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,10 @@
+<mujoco model="webcam">
+  <custom>
+    <text name="webcam_visual" data="webcam.glb"/>
+  </custom>
+  <worldbody>
+    <body name="webcam">
+      <geom name="webcam_col" type="box" pos="0 -0.009 0.031" size="0.043 0.027 0.031"/>
+    </body>
+  </worldbody>
+</mujoco>

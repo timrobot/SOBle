@@ -1,0 +1,10 @@
+<mujoco model="liquid-glue-bottle">
+  <custom>
+    <text name="liquid-glue-bottle_visual" data="liquid-glue-bottle.glb"/>
+  </custom>
+  <worldbody>
+    <body name="liquid-glue-bottle">
+      <geom name="liquid-glue-bottle_col" type="box" pos="0 0 0.0755" size="0.029 0.017 0.0755"/>
+    </body>
+  </worldbody>
+</mujoco>

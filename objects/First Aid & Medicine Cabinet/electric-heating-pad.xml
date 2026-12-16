@@ -1,0 +1,10 @@
+<mujoco model="electric-heating-pad">
+  <custom>
+    <text name="electric-heating-pad_visual" data="electric-heating-pad.glb"/>
+  </custom>
+  <worldbody>
+    <body name="electric-heating-pad">
+      <geom name="electric-heating-pad_col" type="box" pos="0.05 0 0.0115" size="0.245 0.15 0.0115"/>
+    </body>
+  </worldbody>
+</mujoco>

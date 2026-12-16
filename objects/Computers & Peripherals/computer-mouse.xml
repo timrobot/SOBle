@@ -1,0 +1,10 @@
+<mujoco model="computer-mouse">
+  <custom>
+    <text name="computer-mouse_visual" data="computer-mouse.glb"/>
+  </custom>
+  <worldbody>
+    <body name="computer-mouse">
+      <geom name="computer-mouse_col" type="box" pos="0 0 0.0195" size="0.0325 0.0575 0.0195"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,10 @@
+<mujoco model="digital-bathroom-scale">
+  <custom>
+    <text name="digital-bathroom-scale_visual" data="digital-bathroom-scale.glb"/>
+  </custom>
+  <worldbody>
+    <body name="digital-bathroom-scale">
+      <geom name="digital-bathroom-scale_col" type="box" pos="0 0 0.013" size="0.15 0.15 0.013"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,10 @@
+<mujoco model="angle-grinder">
+  <custom>
+    <text name="angle-grinder_visual" data="angle-grinder.glb"/>
+  </custom>
+  <worldbody>
+    <body name="angle-grinder">
+      <geom name="angle-grinder_col" type="box" pos="-0.115 0.0545 0.0505" size="0.1775 0.1225 0.0505"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,10 @@
+<mujoco model="portable-pet-carrier">
+  <custom>
+    <text name="portable-pet-carrier_visual" data="portable-pet-carrier.glb"/>
+  </custom>
+  <worldbody>
+    <body name="portable-pet-carrier">
+      <geom name="portable-pet-carrier_col" type="box" pos="0 0 0.2025" size="0.275 0.1775 0.2025"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,10 @@
+<mujoco model="wall-power-adapter">
+  <custom>
+    <text name="wall-power-adapter_visual" data="wall-power-adapter.glb"/>
+  </custom>
+  <worldbody>
+    <body name="wall-power-adapter">
+      <geom name="wall-power-adapter_col" type="box" pos="0 0 0.0305" size="0.0225 0.022 0.0305"/>
+    </body>
+  </worldbody>
+</mujoco>

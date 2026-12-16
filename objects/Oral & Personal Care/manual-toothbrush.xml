@@ -1,0 +1,10 @@
+<mujoco model="manual-toothbrush">
+  <custom>
+    <text name="manual-toothbrush_visual" data="manual-toothbrush.glb"/>
+  </custom>
+  <worldbody>
+    <body name="manual-toothbrush">
+      <geom name="manual-toothbrush_col" type="box" pos="0.095 0 0.01" size="0.095 0.0075 0.01"/>
+    </body>
+  </worldbody>
+</mujoco>

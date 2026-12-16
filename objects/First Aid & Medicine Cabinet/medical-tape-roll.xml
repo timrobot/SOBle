@@ -1,0 +1,10 @@
+<mujoco model="medical-tape-roll">
+  <custom>
+    <text name="medical-tape-roll_visual" data="medical-tape-roll.glb"/>
+  </custom>
+  <worldbody>
+    <body name="medical-tape-roll">
+      <geom name="medical-tape-roll_col" type="cylinder" pos="0.000103 -0.000005 0.0125" size="0.024003 0.0125"/>
+    </body>
+  </worldbody>
+</mujoco>

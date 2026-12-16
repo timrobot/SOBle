@@ -1,0 +1,10 @@
+<mujoco model="countertop-blender">
+  <custom>
+    <text name="countertop-blender_visual" data="countertop-blender.glb"/>
+  </custom>
+  <worldbody>
+    <body name="countertop-blender">
+      <geom name="countertop-blender_col" type="box" pos="0.014 0 0.196" size="0.101 0.087 0.196"/>
+    </body>
+  </worldbody>
+</mujoco>

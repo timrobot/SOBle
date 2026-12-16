@@ -1,0 +1,10 @@
+<mujoco model="dish-drying-rack">
+  <custom>
+    <text name="dish-drying-rack_visual" data="dish-drying-rack.glb"/>
+  </custom>
+  <worldbody>
+    <body name="dish-drying-rack">
+      <geom name="dish-drying-rack_col" type="box" pos="0 0 0.074" size="0.215 0.16 0.074"/>
+    </body>
+  </worldbody>
+</mujoco>

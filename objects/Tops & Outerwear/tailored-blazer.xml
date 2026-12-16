@@ -1,0 +1,10 @@
+<mujoco model="tailored-blazer">
+  <custom>
+    <text name="tailored-blazer_visual" data="tailored-blazer.glb"/>
+  </custom>
+  <worldbody>
+    <body name="tailored-blazer">
+      <geom name="tailored-blazer_col" type="box" pos="0 -0.003659 0.395" size="0.5612 0.119399 0.395"/>
+    </body>
+  </worldbody>
+</mujoco>

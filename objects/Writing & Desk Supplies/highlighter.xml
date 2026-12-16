@@ -1,0 +1,10 @@
+<mujoco model="highlighter">
+  <custom>
+    <text name="highlighter_visual" data="highlighter.glb"/>
+  </custom>
+  <worldbody>
+    <body name="highlighter">
+      <geom name="highlighter_col" type="box" pos="0.0615 0 0.008" size="0.0615 0.0115 0.008"/>
+    </body>
+  </worldbody>
+</mujoco>

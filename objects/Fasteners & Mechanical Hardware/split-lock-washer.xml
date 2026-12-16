@@ -1,0 +1,10 @@
+<mujoco model="split-lock-washer">
+  <custom>
+    <text name="split-lock-washer_visual" data="split-lock-washer.glb"/>
+  </custom>
+  <worldbody>
+    <body name="split-lock-washer">
+      <geom name="split-lock-washer_col" type="cylinder" pos="0 0 0.0019" size="0.0074 0.0019"/>
+    </body>
+  </worldbody>
+</mujoco>

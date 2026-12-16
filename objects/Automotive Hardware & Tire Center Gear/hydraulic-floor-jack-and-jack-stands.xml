@@ -1,0 +1,10 @@
+<mujoco model="hydraulic-floor-jack-and-jack-stands">
+  <custom>
+    <text name="hydraulic-floor-jack-and-jack-stands_visual" data="hydraulic-floor-jack-and-jack-stands.glb"/>
+  </custom>
+  <worldbody>
+    <body name="hydraulic-floor-jack-and-jack-stands">
+      <geom name="hydraulic-floor-jack-and-jack-stands_col" type="cylinder" pos="0.024039 -0.000195 0.430724" quat="0.918572 -0.000591 0.395253 0" size="0.76783 0.282682"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,10 @@
+<mujoco model="sandpaper-sheet">
+  <custom>
+    <text name="sandpaper-sheet_visual" data="sandpaper-sheet.glb"/>
+  </custom>
+  <worldbody>
+    <body name="sandpaper-sheet">
+      <geom name="sandpaper-sheet_col" type="box" pos="0 0 0.0004" size="0.1145 0.1395 0.0004"/>
+    </body>
+  </worldbody>
+</mujoco>

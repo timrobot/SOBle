@@ -1,0 +1,10 @@
+<mujoco model="bicycle-helmet">
+  <custom>
+    <text name="bicycle-helmet_visual" data="bicycle-helmet.glb"/>
+  </custom>
+  <worldbody>
+    <body name="bicycle-helmet">
+      <geom name="bicycle-helmet_col" type="sphere" pos="-0.000032 -0.006805 0.122058" size="0.141168"/>
+    </body>
+  </worldbody>
+</mujoco>

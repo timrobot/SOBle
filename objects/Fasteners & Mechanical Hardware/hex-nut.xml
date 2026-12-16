@@ -1,0 +1,10 @@
+<mujoco model="hex-nut">
+  <custom>
+    <text name="hex-nut_visual" data="hex-nut.glb"/>
+  </custom>
+  <worldbody>
+    <body name="hex-nut">
+      <geom name="hex-nut_col" type="box" pos="0 0 0.00325" size="0.007506 0.0065 0.00325"/>
+    </body>
+  </worldbody>
+</mujoco>

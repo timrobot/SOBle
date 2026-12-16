@@ -1,0 +1,10 @@
+<mujoco model="spirit-level">
+  <custom>
+    <text name="spirit-level_visual" data="spirit-level.glb"/>
+  </custom>
+  <worldbody>
+    <body name="spirit-level">
+      <geom name="spirit-level_col" type="box" pos="0.3 0 0.0125" size="0.3 0.03 0.0125"/>
+    </body>
+  </worldbody>
+</mujoco>

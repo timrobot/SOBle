@@ -1,0 +1,10 @@
+<mujoco model="teapot">
+  <custom>
+    <text name="teapot_visual" data="teapot.glb"/>
+  </custom>
+  <worldbody>
+    <body name="teapot">
+      <geom name="teapot_col" type="box" pos="0.006049 0 0.0825" size="0.129951 0.08 0.0825"/>
+    </body>
+  </worldbody>
+</mujoco>

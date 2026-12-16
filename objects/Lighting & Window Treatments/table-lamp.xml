@@ -1,0 +1,10 @@
+<mujoco model="table-lamp">
+  <custom>
+    <text name="table-lamp_visual" data="table-lamp.glb"/>
+  </custom>
+  <worldbody>
+    <body name="table-lamp">
+      <geom name="table-lamp_col" type="cylinder" pos="0 0 0.32" size="0.180001 0.32"/>
+    </body>
+  </worldbody>
+</mujoco>

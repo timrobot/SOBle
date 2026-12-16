@@ -1,0 +1,10 @@
+<mujoco model="salad-spinner">
+  <custom>
+    <text name="salad-spinner_visual" data="salad-spinner.glb"/>
+  </custom>
+  <worldbody>
+    <body name="salad-spinner">
+      <geom name="salad-spinner_col" type="cylinder" pos="0 0 0.085" size="0.13 0.085"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,10 @@
+<mujoco model="wheelbarrow">
+  <custom>
+    <text name="wheelbarrow_visual" data="wheelbarrow.glb"/>
+  </custom>
+  <worldbody>
+    <body name="wheelbarrow">
+      <geom name="wheelbarrow_col" type="box" pos="0.725 0 0.34" size="0.725 0.315 0.34"/>
+    </body>
+  </worldbody>
+</mujoco>

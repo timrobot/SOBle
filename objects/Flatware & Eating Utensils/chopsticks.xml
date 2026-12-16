@@ -1,0 +1,10 @@
+<mujoco model="chopsticks">
+  <custom>
+    <text name="chopsticks_visual" data="chopsticks.glb"/>
+  </custom>
+  <worldbody>
+    <body name="chopsticks">
+      <geom name="chopsticks_col" type="box" pos="0.115 0 0.004" size="0.115 0.01357 0.00407"/>
+    </body>
+  </worldbody>
+</mujoco>

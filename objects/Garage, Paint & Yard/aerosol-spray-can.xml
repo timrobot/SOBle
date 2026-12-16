@@ -1,0 +1,10 @@
+<mujoco model="aerosol-spray-can">
+  <custom>
+    <text name="aerosol-spray-can_visual" data="aerosol-spray-can.glb"/>
+  </custom>
+  <worldbody>
+    <body name="aerosol-spray-can">
+      <geom name="aerosol-spray-can_col" type="cylinder" pos="0 0 0.103" size="0.033 0.103"/>
+    </body>
+  </worldbody>
+</mujoco>

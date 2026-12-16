@@ -1,0 +1,10 @@
+<mujoco model="plastic-gas-can">
+  <custom>
+    <text name="plastic-gas-can_visual" data="plastic-gas-can.glb"/>
+  </custom>
+  <worldbody>
+    <body name="plastic-gas-can">
+      <geom name="plastic-gas-can_col" type="box" pos="0.046 0 0.2" size="0.211 0.115 0.2"/>
+    </body>
+  </worldbody>
+</mujoco>

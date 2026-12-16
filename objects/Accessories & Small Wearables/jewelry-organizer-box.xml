@@ -1,0 +1,10 @@
+<mujoco model="jewelry-organizer-box">
+  <custom>
+    <text name="jewelry-organizer-box_visual" data="jewelry-organizer-box.glb"/>
+  </custom>
+  <worldbody>
+    <body name="jewelry-organizer-box">
+      <geom name="jewelry-organizer-box_col" type="box" pos="0 0 0.1" size="0.12 0.08 0.1"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,10 @@
+<mujoco model="string-mop">
+  <custom>
+    <text name="string-mop_visual" data="string-mop.glb"/>
+  </custom>
+  <worldbody>
+    <body name="string-mop">
+      <geom name="string-mop_col" type="box" pos="0 0 0.76" size="0.10501 0.066 0.76"/>
+    </body>
+  </worldbody>
+</mujoco>

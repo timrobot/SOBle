@@ -1,0 +1,10 @@
+<mujoco model="staple-remover">
+  <custom>
+    <text name="staple-remover_visual" data="staple-remover.glb"/>
+  </custom>
+  <worldbody>
+    <body name="staple-remover">
+      <geom name="staple-remover_col" type="box" pos="0.0305 0 0.019" size="0.0305 0.0095 0.019"/>
+    </body>
+  </worldbody>
+</mujoco>

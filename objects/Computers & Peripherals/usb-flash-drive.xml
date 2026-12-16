@@ -1,0 +1,10 @@
+<mujoco model="usb-flash-drive">
+  <custom>
+    <text name="usb-flash-drive_visual" data="usb-flash-drive.glb"/>
+  </custom>
+  <worldbody>
+    <body name="usb-flash-drive">
+      <geom name="usb-flash-drive_col" type="box" pos="0.032 0 0.0045" size="0.032 0.01 0.0045"/>
+    </body>
+  </worldbody>
+</mujoco>

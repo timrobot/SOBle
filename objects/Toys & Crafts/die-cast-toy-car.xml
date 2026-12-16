@@ -1,0 +1,10 @@
+<mujoco model="die-cast-toy-car">
+  <custom>
+    <text name="die-cast-toy-car_visual" data="die-cast-toy-car.glb"/>
+  </custom>
+  <worldbody>
+    <body name="die-cast-toy-car">
+      <geom name="die-cast-toy-car_col" type="box" pos="0 0 0.0125" size="0.037 0.0155 0.0125"/>
+    </body>
+  </worldbody>
+</mujoco>

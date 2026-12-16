@@ -1,0 +1,10 @@
+<mujoco model="tent-stake">
+  <custom>
+    <text name="tent-stake_visual" data="tent-stake.glb"/>
+  </custom>
+  <worldbody>
+    <body name="tent-stake">
+      <geom name="tent-stake_col" type="box" pos="0 0.0005 0.11" size="0.01 0.0065 0.11"/>
+    </body>
+  </worldbody>
+</mujoco>

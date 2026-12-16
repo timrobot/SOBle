@@ -1,0 +1,10 @@
+<mujoco model="two-slice-toaster">
+  <custom>
+    <text name="two-slice-toaster_visual" data="two-slice-toaster.glb"/>
+  </custom>
+  <worldbody>
+    <body name="two-slice-toaster">
+      <geom name="two-slice-toaster_col" type="box" pos="0.0155 0 0.0935" size="0.1505 0.0905 0.0935"/>
+    </body>
+  </worldbody>
+</mujoco>

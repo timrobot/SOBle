@@ -1,0 +1,10 @@
+<mujoco model="hand-towel">
+  <custom>
+    <text name="hand-towel_visual" data="hand-towel.glb"/>
+  </custom>
+  <worldbody>
+    <body name="hand-towel">
+      <geom name="hand-towel_col" type="box" pos="0 0 0.00841" size="0.225 0.35 0.00841"/>
+    </body>
+  </worldbody>
+</mujoco>

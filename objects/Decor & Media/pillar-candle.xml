@@ -1,0 +1,10 @@
+<mujoco model="pillar-candle">
+  <custom>
+    <text name="pillar-candle_visual" data="pillar-candle.glb"/>
+  </custom>
+  <worldbody>
+    <body name="pillar-candle">
+      <geom name="pillar-candle_col" type="cylinder" pos="0 0 0.08" size="0.038 0.08"/>
+    </body>
+  </worldbody>
+</mujoco>

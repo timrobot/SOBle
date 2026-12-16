@@ -1,0 +1,10 @@
+<mujoco model="skillet-frying-pan">
+  <custom>
+    <text name="skillet-frying-pan_visual" data="skillet-frying-pan.glb"/>
+  </custom>
+  <worldbody>
+    <body name="skillet-frying-pan">
+      <geom name="skillet-frying-pan_col" type="box" pos="0.095 0 0.0384" size="0.235 0.14 0.0384"/>
+    </body>
+  </worldbody>
+</mujoco>

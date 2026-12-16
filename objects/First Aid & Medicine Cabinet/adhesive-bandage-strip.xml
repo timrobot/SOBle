@@ -1,0 +1,10 @@
+<mujoco model="adhesive-bandage-strip">
+  <custom>
+    <text name="adhesive-bandage-strip_visual" data="adhesive-bandage-strip.glb"/>
+  </custom>
+  <worldbody>
+    <body name="adhesive-bandage-strip">
+      <geom name="adhesive-bandage-strip_col" type="box" pos="0 0 0.0009" size="0.038 0.0125 0.0009"/>
+    </body>
+  </worldbody>
+</mujoco>

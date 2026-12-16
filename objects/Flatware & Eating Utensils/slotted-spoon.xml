@@ -1,0 +1,10 @@
+<mujoco model="slotted-spoon">
+  <custom>
+    <text name="slotted-spoon_visual" data="slotted-spoon.glb"/>
+  </custom>
+  <worldbody>
+    <body name="slotted-spoon">
+      <geom name="slotted-spoon_col" type="box" pos="0.144989 0 0.015024" size="0.144989 0.033982 0.014976"/>
+    </body>
+  </worldbody>
+</mujoco>

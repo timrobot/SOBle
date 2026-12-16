@@ -1,0 +1,10 @@
+<mujoco model="microwave-oven">
+  <custom>
+    <text name="microwave-oven_visual" data="microwave-oven.glb"/>
+  </custom>
+  <worldbody>
+    <body name="microwave-oven">
+      <geom name="microwave-oven_col" type="box" pos="0 -0.01995 0.138" size="0.23 0.19495 0.138"/>
+    </body>
+  </worldbody>
+</mujoco>

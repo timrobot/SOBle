@@ -1,0 +1,10 @@
+<mujoco model="flat-iron-hair-straightener">
+  <custom>
+    <text name="flat-iron-hair-straightener_visual" data="flat-iron-hair-straightener.glb"/>
+  </custom>
+  <worldbody>
+    <body name="flat-iron-hair-straightener">
+      <geom name="flat-iron-hair-straightener_col" type="box" pos="0.135 0 0.0275" size="0.135 0.016 0.0275"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,10 @@
+<mujoco model="earrings">
+  <custom>
+    <text name="earrings_visual" data="earrings.glb"/>
+  </custom>
+  <worldbody>
+    <body name="earrings">
+      <geom name="earrings_col" type="box" pos="0 0 0.0075" size="0.013 0.004 0.0075"/>
+    </body>
+  </worldbody>
+</mujoco>

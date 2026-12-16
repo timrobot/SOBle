@@ -1,0 +1,10 @@
+<mujoco model="duffel-bag">
+  <custom>
+    <text name="duffel-bag_visual" data="duffel-bag.glb"/>
+  </custom>
+  <worldbody>
+    <body name="duffel-bag">
+      <geom name="duffel-bag_col" type="box" pos="0 0 0.2125" size="0.29 0.157 0.2125"/>
+    </body>
+  </worldbody>
+</mujoco>

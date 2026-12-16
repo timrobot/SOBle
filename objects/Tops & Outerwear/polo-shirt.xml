@@ -1,0 +1,10 @@
+<mujoco model="polo-shirt">
+  <custom>
+    <text name="polo-shirt_visual" data="polo-shirt.glb"/>
+  </custom>
+  <worldbody>
+    <body name="polo-shirt">
+      <geom name="polo-shirt_col" type="box" pos="0 -0.0035 0.354" size="0.395365 0.105 0.354"/>
+    </body>
+  </worldbody>
+</mujoco>

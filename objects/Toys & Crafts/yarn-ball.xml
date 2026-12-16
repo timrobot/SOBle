@@ -1,0 +1,10 @@
+<mujoco model="yarn-ball">
+  <custom>
+    <text name="yarn-ball_visual" data="yarn-ball.glb"/>
+  </custom>
+  <worldbody>
+    <body name="yarn-ball">
+      <geom name="yarn-ball_col" type="box" pos="0 0 0.045" size="0.0775 0.045 0.045"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,10 @@
+<mujoco model="interlocking-plastic-building-brick">
+  <custom>
+    <text name="interlocking-plastic-building-brick_visual" data="interlocking-plastic-building-brick.glb"/>
+  </custom>
+  <worldbody>
+    <body name="interlocking-plastic-building-brick">
+      <geom name="interlocking-plastic-building-brick_col" type="box" pos="0 0 0.0057" size="0.0159 0.0079 0.0057"/>
+    </body>
+  </worldbody>
+</mujoco>

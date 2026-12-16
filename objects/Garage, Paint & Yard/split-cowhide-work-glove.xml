@@ -1,0 +1,10 @@
+<mujoco model="split-cowhide-work-glove">
+  <custom>
+    <text name="split-cowhide-work-glove_visual" data="split-cowhide-work-glove.glb"/>
+  </custom>
+  <worldbody>
+    <body name="split-cowhide-work-glove">
+      <geom name="split-cowhide-work-glove_col" type="box" pos="0.0215 0.14 0.016" size="0.0815 0.14 0.016"/>
+    </body>
+  </worldbody>
+</mujoco>

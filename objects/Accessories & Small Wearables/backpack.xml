@@ -1,0 +1,10 @@
+<mujoco model="backpack">
+  <custom>
+    <text name="backpack_visual" data="backpack.glb"/>
+  </custom>
+  <worldbody>
+    <body name="backpack">
+      <geom name="backpack_col" type="box" pos="0 0.01955 0.23475" size="0.149 0.14305 0.23475"/>
+    </body>
+  </worldbody>
+</mujoco>

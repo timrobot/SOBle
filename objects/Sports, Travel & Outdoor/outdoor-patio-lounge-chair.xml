@@ -1,0 +1,10 @@
+<mujoco model="outdoor-patio-lounge-chair">
+  <custom>
+    <text name="outdoor-patio-lounge-chair_visual" data="outdoor-patio-lounge-chair.glb"/>
+  </custom>
+  <worldbody>
+    <body name="outdoor-patio-lounge-chair">
+      <geom name="outdoor-patio-lounge-chair_col" type="box" pos="0 0 0.425" size="0.38 0.405 0.425"/>
+    </body>
+  </worldbody>
+</mujoco>

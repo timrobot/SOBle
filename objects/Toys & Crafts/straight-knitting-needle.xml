@@ -1,0 +1,10 @@
+<mujoco model="straight-knitting-needle">
+  <custom>
+    <text name="straight-knitting-needle_visual" data="straight-knitting-needle.glb"/>
+  </custom>
+  <worldbody>
+    <body name="straight-knitting-needle">
+      <geom name="straight-knitting-needle_col" type="cylinder" pos="0 0 0.175" size="0.006 0.175"/>
+    </body>
+  </worldbody>
+</mujoco>

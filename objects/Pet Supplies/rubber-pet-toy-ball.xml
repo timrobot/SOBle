@@ -1,0 +1,10 @@
+<mujoco model="rubber-pet-toy-ball">
+  <custom>
+    <text name="rubber-pet-toy-ball_visual" data="rubber-pet-toy-ball.glb"/>
+  </custom>
+  <worldbody>
+    <body name="rubber-pet-toy-ball">
+      <geom name="rubber-pet-toy-ball_col" type="sphere" pos="0 0 0.035623" size="0.037"/>
+    </body>
+  </worldbody>
+</mujoco>

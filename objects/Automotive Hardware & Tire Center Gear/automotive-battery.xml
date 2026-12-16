@@ -1,0 +1,10 @@
+<mujoco model="automotive-battery">
+  <custom>
+    <text name="automotive-battery_visual" data="automotive-battery.glb"/>
+  </custom>
+  <worldbody>
+    <body name="automotive-battery">
+      <geom name="automotive-battery_col" type="box" pos="0 0 0.095" size="0.139 0.0875 0.095"/>
+    </body>
+  </worldbody>
+</mujoco>

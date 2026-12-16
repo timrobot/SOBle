@@ -1,0 +1,10 @@
+<mujoco model="hard-cooler">
+  <custom>
+    <text name="hard-cooler_visual" data="hard-cooler.glb"/>
+  </custom>
+  <worldbody>
+    <body name="hard-cooler">
+      <geom name="hard-cooler_col" type="box" pos="0 0 0.21" size="0.34 0.19 0.21"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,10 @@
+<mujoco model="wooden-spoon">
+  <custom>
+    <text name="wooden-spoon_visual" data="wooden-spoon.glb"/>
+  </custom>
+  <worldbody>
+    <body name="wooden-spoon">
+      <geom name="wooden-spoon_col" type="box" pos="0.148489 0 0.0071" size="0.148489 0.028985 0.0071"/>
+    </body>
+  </worldbody>
+</mujoco>

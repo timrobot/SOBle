@@ -1,0 +1,10 @@
+<mujoco model="desktop-tower">
+  <custom>
+    <text name="desktop-tower_visual" data="desktop-tower.glb"/>
+  </custom>
+  <worldbody>
+    <body name="desktop-tower">
+      <geom name="desktop-tower_col" type="box" pos="0 0 0.225" size="0.105 0.22 0.225"/>
+    </body>
+  </worldbody>
+</mujoco>

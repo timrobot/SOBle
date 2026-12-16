@@ -1,0 +1,10 @@
+<mujoco model="pencil-eraser">
+  <custom>
+    <text name="pencil-eraser_visual" data="pencil-eraser.glb"/>
+  </custom>
+  <worldbody>
+    <body name="pencil-eraser">
+      <geom name="pencil-eraser_col" type="box" pos="0 0 0.0055" size="0.027 0.01105 0.00555"/>
+    </body>
+  </worldbody>
+</mujoco>

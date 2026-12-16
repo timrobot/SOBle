@@ -1,0 +1,10 @@
+<mujoco model="serving-platter">
+  <custom>
+    <text name="serving-platter_visual" data="serving-platter.glb"/>
+  </custom>
+  <worldbody>
+    <body name="serving-platter">
+      <geom name="serving-platter_col" type="box" pos="0 0 0.0105" size="0.216 0.1161 0.0105"/>
+    </body>
+  </worldbody>
+</mujoco>

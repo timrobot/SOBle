@@ -1,0 +1,10 @@
+<mujoco model="pendant-light-shade">
+  <custom>
+    <text name="pendant-light-shade_visual" data="pendant-light-shade.glb"/>
+  </custom>
+  <worldbody>
+    <body name="pendant-light-shade">
+      <geom name="pendant-light-shade_col" type="cylinder" pos="0 0 0.104" size="0.2 0.104"/>
+    </body>
+  </worldbody>
+</mujoco>

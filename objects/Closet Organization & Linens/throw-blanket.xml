@@ -1,0 +1,10 @@
+<mujoco model="throw-blanket">
+  <custom>
+    <text name="throw-blanket_visual" data="throw-blanket.glb"/>
+  </custom>
+  <worldbody>
+    <body name="throw-blanket">
+      <geom name="throw-blanket_col" type="box" pos="0 0 0.03664" size="0.55 0.75 0.03664"/>
+    </body>
+  </worldbody>
+</mujoco>

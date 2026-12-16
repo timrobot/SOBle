@@ -1,0 +1,10 @@
+<mujoco model="scarf">
+  <custom>
+    <text name="scarf_visual" data="scarf.glb"/>
+  </custom>
+  <worldbody>
+    <body name="scarf">
+      <geom name="scarf_col" type="box" pos="-0.105285 0 0.039945" size="0.311535 0.20625 0.039944"/>
+    </body>
+  </worldbody>
+</mujoco>

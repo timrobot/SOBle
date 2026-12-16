@@ -1,0 +1,10 @@
+<mujoco model="cat-litter-scoop">
+  <custom>
+    <text name="cat-litter-scoop_visual" data="cat-litter-scoop.glb"/>
+  </custom>
+  <worldbody>
+    <body name="cat-litter-scoop">
+      <geom name="cat-litter-scoop_col" type="box" pos="0.164 0 0.033" size="0.164 0.07 0.033"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,10 @@
+<mujoco model="circular-saw">
+  <custom>
+    <text name="circular-saw_visual" data="circular-saw.glb"/>
+  </custom>
+  <worldbody>
+    <body name="circular-saw">
+      <geom name="circular-saw_col" type="box" pos="0 0.0625 0.1225" size="0.15 0.1075 0.1225"/>
+    </body>
+  </worldbody>
+</mujoco>

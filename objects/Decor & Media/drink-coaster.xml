@@ -1,0 +1,10 @@
+<mujoco model="drink-coaster">
+  <custom>
+    <text name="drink-coaster_visual" data="drink-coaster.glb"/>
+  </custom>
+  <worldbody>
+    <body name="drink-coaster">
+      <geom name="drink-coaster_col" type="cylinder" pos="0 0 0.0035" size="0.051 0.0035"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,10 @@
+<mujoco model="hole-punch">
+  <custom>
+    <text name="hole-punch_visual" data="hole-punch.glb"/>
+  </custom>
+  <worldbody>
+    <body name="hole-punch">
+      <geom name="hole-punch_col" type="box" pos="0 0 0.036" size="0.14 0.05 0.036"/>
+    </body>
+  </worldbody>
+</mujoco>

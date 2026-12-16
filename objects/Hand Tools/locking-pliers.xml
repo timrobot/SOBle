@@ -1,0 +1,10 @@
+<mujoco model="locking-pliers">
+  <custom>
+    <text name="locking-pliers_visual" data="locking-pliers.glb"/>
+  </custom>
+  <worldbody>
+    <body name="locking-pliers">
+      <geom name="locking-pliers_col" type="box" pos="0.115 -0.0035 0.0105" size="0.115 0.0325 0.0105"/>
+    </body>
+  </worldbody>
+</mujoco>

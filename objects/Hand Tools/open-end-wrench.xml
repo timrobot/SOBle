@@ -1,0 +1,10 @@
+<mujoco model="open-end-wrench">
+  <custom>
+    <text name="open-end-wrench_visual" data="open-end-wrench.glb"/>
+  </custom>
+  <worldbody>
+    <body name="open-end-wrench">
+      <geom name="open-end-wrench_col" type="box" pos="0.0925 0 0.0035" size="0.0925 0.018 0.0035"/>
+    </body>
+  </worldbody>
+</mujoco>

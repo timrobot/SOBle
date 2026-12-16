@@ -1,0 +1,10 @@
+<mujoco model="dog-collar">
+  <custom>
+    <text name="dog-collar_visual" data="dog-collar.glb"/>
+  </custom>
+  <worldbody>
+    <body name="dog-collar">
+      <geom name="dog-collar_col" type="box" pos="0.0085 0 0.012" size="0.0885 0.072 0.012"/>
+    </body>
+  </worldbody>
+</mujoco>

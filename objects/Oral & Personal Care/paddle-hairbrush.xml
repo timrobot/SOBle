@@ -1,0 +1,10 @@
+<mujoco model="paddle-hairbrush">
+  <custom>
+    <text name="paddle-hairbrush_visual" data="paddle-hairbrush.glb"/>
+  </custom>
+  <worldbody>
+    <body name="paddle-hairbrush">
+      <geom name="paddle-hairbrush_col" type="box" pos="0.12 0 0.015478" size="0.12 0.038 0.015478"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,10 @@
+<mujoco model="handsaw">
+  <custom>
+    <text name="handsaw_visual" data="handsaw.glb"/>
+  </custom>
+  <worldbody>
+    <body name="handsaw">
+      <geom name="handsaw_col" type="box" pos="0.275 0.07 0.012" size="0.275 0.07 0.012"/>
+    </body>
+  </worldbody>
+</mujoco>

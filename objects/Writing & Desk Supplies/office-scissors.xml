@@ -1,0 +1,10 @@
+<mujoco model="office-scissors">
+  <custom>
+    <text name="office-scissors_visual" data="office-scissors.glb"/>
+  </custom>
+  <worldbody>
+    <body name="office-scissors">
+      <geom name="office-scissors_col" type="box" pos="0.1025 -0.0005 0.005" size="0.1025 0.0395 0.005"/>
+    </body>
+  </worldbody>
+</mujoco>

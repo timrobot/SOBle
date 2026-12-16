@@ -1,0 +1,10 @@
+<mujoco model="roasting-pan">
+  <custom>
+    <text name="roasting-pan_visual" data="roasting-pan.glb"/>
+  </custom>
+  <worldbody>
+    <body name="roasting-pan">
+      <geom name="roasting-pan_col" type="box" pos="0 0 0.0425" size="0.2061 0.133 0.0425"/>
+    </body>
+  </worldbody>
+</mujoco>

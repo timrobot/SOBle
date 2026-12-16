@@ -1,0 +1,10 @@
+<mujoco model="leather-belt">
+  <custom>
+    <text name="leather-belt_visual" data="leather-belt.glb"/>
+  </custom>
+  <worldbody>
+    <body name="leather-belt">
+      <geom name="leather-belt_col" type="cylinder" pos="0.011803 -0.004439 0.0215" size="0.159197 0.0215"/>
+    </body>
+  </worldbody>
+</mujoco>

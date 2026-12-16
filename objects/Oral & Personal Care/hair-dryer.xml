@@ -1,0 +1,10 @@
+<mujoco model="hair-dryer">
+  <custom>
+    <text name="hair-dryer_visual" data="hair-dryer.glb"/>
+  </custom>
+  <worldbody>
+    <body name="hair-dryer">
+      <geom name="hair-dryer_col" type="box" pos="0.1125 0 0.111" size="0.1125 0.039 0.111"/>
+    </body>
+  </worldbody>
+</mujoco>

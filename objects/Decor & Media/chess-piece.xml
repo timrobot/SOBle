@@ -1,0 +1,10 @@
+<mujoco model="chess-piece">
+  <custom>
+    <text name="chess-piece_visual" data="chess-piece.glb"/>
+  </custom>
+  <worldbody>
+    <body name="chess-piece">
+      <geom name="chess-piece_col" type="box" pos="0.118 0 0.049" size="0.133 0.021 0.049"/>
+    </body>
+  </worldbody>
+</mujoco>

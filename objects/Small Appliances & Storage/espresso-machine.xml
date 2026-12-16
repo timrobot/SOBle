@@ -1,0 +1,10 @@
+<mujoco model="espresso-machine">
+  <custom>
+    <text name="espresso-machine_visual" data="espresso-machine.glb"/>
+  </custom>
+  <worldbody>
+    <body name="espresso-machine">
+      <geom name="espresso-machine_col" type="box" pos="0 -0.0225 0.17" size="0.13 0.1975 0.17"/>
+    </body>
+  </worldbody>
+</mujoco>

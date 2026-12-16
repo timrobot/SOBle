@@ -1,0 +1,10 @@
+<mujoco model="steam-iron">
+  <custom>
+    <text name="steam-iron_visual" data="steam-iron.glb"/>
+  </custom>
+  <worldbody>
+    <body name="steam-iron">
+      <geom name="steam-iron_col" type="box" pos="-0.042155 0.000002 0.078895" size="0.193152 0.064559 0.078895"/>
+    </body>
+  </worldbody>
+</mujoco>

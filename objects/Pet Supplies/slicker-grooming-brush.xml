@@ -1,0 +1,10 @@
+<mujoco model="slicker-grooming-brush">
+  <custom>
+    <text name="slicker-grooming-brush_visual" data="slicker-grooming-brush.glb"/>
+  </custom>
+  <worldbody>
+    <body name="slicker-grooming-brush">
+      <geom name="slicker-grooming-brush_col" type="box" pos="0.0975 0 0.023993" size="0.0975 0.06 0.023993"/>
+    </body>
+  </worldbody>
+</mujoco>

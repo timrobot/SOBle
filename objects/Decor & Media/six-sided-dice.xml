@@ -1,0 +1,10 @@
+<mujoco model="six-sided-dice">
+  <custom>
+    <text name="six-sided-dice_visual" data="six-sided-dice.glb"/>
+  </custom>
+  <worldbody>
+    <body name="six-sided-dice">
+      <geom name="six-sided-dice_col" type="box" pos="0 0 0.008" size="0.007987 0.007987 0.007987"/>
+    </body>
+  </worldbody>
+</mujoco>

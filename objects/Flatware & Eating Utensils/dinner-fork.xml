@@ -1,0 +1,10 @@
+<mujoco model="dinner-fork">
+  <custom>
+    <text name="dinner-fork_visual" data="dinner-fork.glb"/>
+  </custom>
+  <worldbody>
+    <body name="dinner-fork">
+      <geom name="dinner-fork_col" type="box" pos="0.102 0 0.004925" size="0.102 0.013 0.004175"/>
+    </body>
+  </worldbody>
+</mujoco>

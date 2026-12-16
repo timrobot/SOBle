@@ -1,0 +1,10 @@
+<mujoco model="flat-screen-television">
+  <custom>
+    <text name="flat-screen-television_visual" data="flat-screen-television.glb"/>
+  </custom>
+  <worldbody>
+    <body name="flat-screen-television">
+      <geom name="flat-screen-television_col" type="box" pos="0 0 0.39" size="0.615 0.14 0.39"/>
+    </body>
+  </worldbody>
+</mujoco>

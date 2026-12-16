@@ -1,0 +1,10 @@
+<mujoco model="magazine">
+  <custom>
+    <text name="magazine_visual" data="magazine.glb"/>
+  </custom>
+  <worldbody>
+    <body name="magazine">
+      <geom name="magazine_col" type="box" pos="0 0 0.0025" size="0.105 0.1375 0.0025"/>
+    </body>
+  </worldbody>
+</mujoco>

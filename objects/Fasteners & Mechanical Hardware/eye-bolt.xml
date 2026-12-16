@@ -1,0 +1,10 @@
+<mujoco model="eye-bolt">
+  <custom>
+    <text name="eye-bolt_visual" data="eye-bolt.glb"/>
+  </custom>
+  <worldbody>
+    <body name="eye-bolt">
+      <geom name="eye-bolt_col" type="box" pos="0 0 0.036" size="0.016 0.004 0.036"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,10 @@
+<mujoco model="silicone-spatula">
+  <custom>
+    <text name="silicone-spatula_visual" data="silicone-spatula.glb"/>
+  </custom>
+  <worldbody>
+    <body name="silicone-spatula">
+      <geom name="silicone-spatula_col" type="box" pos="0.139 -0.0025 0.008" size="0.139 0.0255 0.008"/>
+    </body>
+  </worldbody>
+</mujoco>

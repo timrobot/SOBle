@@ -1,0 +1,10 @@
+<mujoco model="baking-sheet-half-sheet">
+  <custom>
+    <text name="baking-sheet-half-sheet_visual" data="baking-sheet-half-sheet.glb"/>
+  </custom>
+  <worldbody>
+    <body name="baking-sheet-half-sheet">
+      <geom name="baking-sheet-half-sheet_col" type="box" pos="0 0 0.012" size="0.2285 0.1685 0.012"/>
+    </body>
+  </worldbody>
+</mujoco>

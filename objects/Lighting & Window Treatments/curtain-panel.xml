@@ -1,0 +1,10 @@
+<mujoco model="curtain-panel">
+  <custom>
+    <text name="curtain-panel_visual" data="curtain-panel.glb"/>
+  </custom>
+  <worldbody>
+    <body name="curtain-panel">
+      <geom name="curtain-panel_col" type="box" pos="0.56 0 1.05" size="0.56 0.055 1.05"/>
+    </body>
+  </worldbody>
+</mujoco>

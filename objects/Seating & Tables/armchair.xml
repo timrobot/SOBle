@@ -1,0 +1,10 @@
+<mujoco model="armchair">
+  <custom>
+    <text name="armchair_visual" data="armchair.glb"/>
+  </custom>
+  <worldbody>
+    <body name="armchair">
+      <geom name="armchair_col" type="box" pos="0 0 0.44" size="0.48 0.46 0.44"/>
+    </body>
+  </worldbody>
+</mujoco>

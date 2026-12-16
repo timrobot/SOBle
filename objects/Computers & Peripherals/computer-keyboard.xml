@@ -1,0 +1,10 @@
+<mujoco model="computer-keyboard">
+  <custom>
+    <text name="computer-keyboard_visual" data="computer-keyboard.glb"/>
+  </custom>
+  <worldbody>
+    <body name="computer-keyboard">
+      <geom name="computer-keyboard_col" type="box" pos="0 0 0.0155" size="0.2215 0.0725 0.0155"/>
+    </body>
+  </worldbody>
+</mujoco>

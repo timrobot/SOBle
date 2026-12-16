@@ -1,0 +1,10 @@
+<mujoco model="mattress">
+  <custom>
+    <text name="mattress_visual" data="mattress.glb"/>
+  </custom>
+  <worldbody>
+    <body name="mattress">
+      <geom name="mattress_col" type="box" pos="0 0 0.12" size="0.8 1.05 0.12"/>
+    </body>
+  </worldbody>
+</mujoco>

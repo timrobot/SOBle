@@ -1,0 +1,10 @@
+<mujoco model="windshield-sunshade">
+  <custom>
+    <text name="windshield-sunshade_visual" data="windshield-sunshade.glb"/>
+  </custom>
+  <worldbody>
+    <body name="windshield-sunshade">
+      <geom name="windshield-sunshade_col" type="box" pos="0 0 0.018" size="0.7 0.36 0.018"/>
+    </body>
+  </worldbody>
+</mujoco>

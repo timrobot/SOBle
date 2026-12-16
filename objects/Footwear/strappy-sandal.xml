@@ -1,0 +1,10 @@
+<mujoco model="strappy-sandal">
+  <custom>
+    <text name="strappy-sandal_visual" data="strappy-sandal.glb"/>
+  </custom>
+  <worldbody>
+    <body name="strappy-sandal">
+      <geom name="strappy-sandal_col" type="box" pos="0.136 0 0.04785" size="0.136 0.0468 0.04785"/>
+    </body>
+  </worldbody>
+</mujoco>

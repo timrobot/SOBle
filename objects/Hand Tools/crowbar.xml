@@ -1,0 +1,10 @@
+<mujoco model="crowbar">
+  <custom>
+    <text name="crowbar_visual" data="crowbar.glb"/>
+  </custom>
+  <worldbody>
+    <body name="crowbar">
+      <geom name="crowbar_col" type="box" pos="0.225 0.03 0.014" size="0.225 0.045 0.014"/>
+    </body>
+  </worldbody>
+</mujoco>

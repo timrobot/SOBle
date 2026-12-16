@@ -1,0 +1,10 @@
+<mujoco model="paint-roller-frame">
+  <custom>
+    <text name="paint-roller-frame_visual" data="paint-roller-frame.glb"/>
+  </custom>
+  <worldbody>
+    <body name="paint-roller-frame">
+      <geom name="paint-roller-frame_col" type="box" pos="-0.01 0 0.18" size="0.124 0.02 0.18"/>
+    </body>
+  </worldbody>
+</mujoco>

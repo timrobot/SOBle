@@ -1,0 +1,10 @@
+<mujoco model="paperclip">
+  <custom>
+    <text name="paperclip_visual" data="paperclip.glb"/>
+  </custom>
+  <worldbody>
+    <body name="paperclip">
+      <geom name="paperclip_col" type="box" pos="0.0165 0 0.0005" size="0.0165 0.005 0.0005"/>
+    </body>
+  </worldbody>
+</mujoco>

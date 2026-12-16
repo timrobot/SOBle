@@ -1,0 +1,10 @@
+<mujoco model="serrated-utility-knife">
+  <custom>
+    <text name="serrated-utility-knife_visual" data="serrated-utility-knife.glb"/>
+  </custom>
+  <worldbody>
+    <body name="serrated-utility-knife">
+      <geom name="serrated-utility-knife_col" type="box" pos="0.1175 0 0.01449" size="0.1175 0.009 0.01149"/>
+    </body>
+  </worldbody>
+</mujoco>

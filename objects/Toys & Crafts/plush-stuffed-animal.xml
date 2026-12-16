@@ -1,0 +1,10 @@
+<mujoco model="plush-stuffed-animal">
+  <custom>
+    <text name="plush-stuffed-animal_visual" data="plush-stuffed-animal.glb"/>
+  </custom>
+  <worldbody>
+    <body name="plush-stuffed-animal">
+      <geom name="plush-stuffed-animal_col" type="box" pos="0 -0.020093 0.124956" size="0.098479 0.079865 0.124956"/>
+    </body>
+  </worldbody>
+</mujoco>

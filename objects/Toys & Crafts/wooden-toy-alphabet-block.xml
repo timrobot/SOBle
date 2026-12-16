@@ -1,0 +1,10 @@
+<mujoco model="wooden-toy-alphabet-block">
+  <custom>
+    <text name="wooden-toy-alphabet-block_visual" data="wooden-toy-alphabet-block.glb"/>
+  </custom>
+  <worldbody>
+    <body name="wooden-toy-alphabet-block">
+      <geom name="wooden-toy-alphabet-block_col" type="box" pos="0 0 0.0208" size="0.0208 0.0208 0.0208"/>
+    </body>
+  </worldbody>
+</mujoco>

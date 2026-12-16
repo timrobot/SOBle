@@ -1,0 +1,10 @@
+<mujoco model="toaster-oven">
+  <custom>
+    <text name="toaster-oven_visual" data="toaster-oven.glb"/>
+  </custom>
+  <worldbody>
+    <body name="toaster-oven">
+      <geom name="toaster-oven_col" type="box" pos="0 -0.022 0.135" size="0.22 0.177 0.135"/>
+    </body>
+  </worldbody>
+</mujoco>

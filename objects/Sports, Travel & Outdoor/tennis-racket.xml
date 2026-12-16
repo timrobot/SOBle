@@ -1,0 +1,10 @@
+<mujoco model="tennis-racket">
+  <custom>
+    <text name="tennis-racket_visual" data="tennis-racket.glb"/>
+  </custom>
+  <worldbody>
+    <body name="tennis-racket">
+      <geom name="tennis-racket_col" type="box" pos="0 0.3425 0.017" size="0.14 0.3425 0.017"/>
+    </body>
+  </worldbody>
+</mujoco>

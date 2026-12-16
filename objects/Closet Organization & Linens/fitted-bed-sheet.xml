@@ -1,0 +1,10 @@
+<mujoco model="fitted-bed-sheet">
+  <custom>
+    <text name="fitted-bed-sheet_visual" data="fitted-bed-sheet.glb"/>
+  </custom>
+  <worldbody>
+    <body name="fitted-bed-sheet">
+      <geom name="fitted-bed-sheet_col" type="box" pos="0 0 0.12648" size="0.806465 1.0568 0.12648"/>
+    </body>
+  </worldbody>
+</mujoco>

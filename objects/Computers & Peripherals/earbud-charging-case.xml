@@ -1,0 +1,10 @@
+<mujoco model="earbud-charging-case">
+  <custom>
+    <text name="earbud-charging-case_visual" data="earbud-charging-case.glb"/>
+  </custom>
+  <worldbody>
+    <body name="earbud-charging-case">
+      <geom name="earbud-charging-case_col" type="box" pos="0 0.0025 0.035" size="0.031 0.0225 0.035"/>
+    </body>
+  </worldbody>
+</mujoco>

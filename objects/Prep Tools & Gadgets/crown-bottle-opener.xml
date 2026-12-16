@@ -1,0 +1,10 @@
+<mujoco model="crown-bottle-opener">
+  <custom>
+    <text name="crown-bottle-opener_visual" data="crown-bottle-opener.glb"/>
+  </custom>
+  <worldbody>
+    <body name="crown-bottle-opener">
+      <geom name="crown-bottle-opener_col" type="box" pos="0.0825 0 0.008" size="0.0825 0.0195 0.008"/>
+    </body>
+  </worldbody>
+</mujoco>

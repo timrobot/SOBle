@@ -1,0 +1,10 @@
+<mujoco model="flange-toilet-plunger">
+  <custom>
+    <text name="flange-toilet-plunger_visual" data="flange-toilet-plunger.glb"/>
+  </custom>
+  <worldbody>
+    <body name="flange-toilet-plunger">
+      <geom name="flange-toilet-plunger_col" type="cylinder" pos="0 0 0.285" size="0.078 0.285"/>
+    </body>
+  </worldbody>
+</mujoco>

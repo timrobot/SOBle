@@ -1,0 +1,10 @@
+<mujoco model="desktop-calculator">
+  <custom>
+    <text name="desktop-calculator_visual" data="desktop-calculator.glb"/>
+  </custom>
+  <worldbody>
+    <body name="desktop-calculator">
+      <geom name="desktop-calculator_col" type="box" pos="0 0 0.019" size="0.0675 0.09 0.019"/>
+    </body>
+  </worldbody>
+</mujoco>

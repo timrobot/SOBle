@@ -1,0 +1,10 @@
+<mujoco model="packing-cube">
+  <custom>
+    <text name="packing-cube_visual" data="packing-cube.glb"/>
+  </custom>
+  <worldbody>
+    <body name="packing-cube">
+      <geom name="packing-cube_col" type="box" pos="0 0 0.0525" size="0.175 0.125 0.0525"/>
+    </body>
+  </worldbody>
+</mujoco>

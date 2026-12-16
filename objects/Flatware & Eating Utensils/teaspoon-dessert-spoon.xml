@@ -1,0 +1,10 @@
+<mujoco model="teaspoon-dessert-spoon">
+  <custom>
+    <text name="teaspoon-dessert-spoon_visual" data="teaspoon-dessert-spoon.glb"/>
+  </custom>
+  <worldbody>
+    <body name="teaspoon-dessert-spoon">
+      <geom name="teaspoon-dessert-spoon_col" type="box" pos="0.0735 0 0.004825" size="0.0735 0.0155 0.004825"/>
+    </body>
+  </worldbody>
+</mujoco>

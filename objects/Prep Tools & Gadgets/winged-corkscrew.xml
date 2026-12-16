@@ -1,0 +1,10 @@
+<mujoco model="winged-corkscrew">
+  <custom>
+    <text name="winged-corkscrew_visual" data="winged-corkscrew.glb"/>
+  </custom>
+  <worldbody>
+    <body name="winged-corkscrew">
+      <geom name="winged-corkscrew_col" type="box" pos="0 0 0.0925" size="0.072 0.02 0.0925"/>
+    </body>
+  </worldbody>
+</mujoco>

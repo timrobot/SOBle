@@ -1,0 +1,10 @@
+<mujoco model="utility-knife">
+  <custom>
+    <text name="utility-knife_visual" data="utility-knife.glb"/>
+  </custom>
+  <worldbody>
+    <body name="utility-knife">
+      <geom name="utility-knife_col" type="box" pos="0.0775 0 0.01" size="0.0775 0.016 0.01"/>
+    </body>
+  </worldbody>
+</mujoco>

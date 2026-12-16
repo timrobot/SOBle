@@ -1,0 +1,10 @@
+<mujoco model="three-seat-sofa">
+  <custom>
+    <text name="three-seat-sofa_visual" data="three-seat-sofa.glb"/>
+  </custom>
+  <worldbody>
+    <body name="three-seat-sofa">
+      <geom name="three-seat-sofa_col" type="box" pos="0 0 0.44" size="1.08 0.46 0.44"/>
+    </body>
+  </worldbody>
+</mujoco>

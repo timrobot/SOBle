@@ -1,0 +1,10 @@
+<mujoco model="garden-hose">
+  <custom>
+    <text name="garden-hose_visual" data="garden-hose.glb"/>
+  </custom>
+  <worldbody>
+    <body name="garden-hose">
+      <geom name="garden-hose_col" type="box" pos="0.008625 -0.005625 0.018" size="0.317375 0.30875 0.018"/>
+    </body>
+  </worldbody>
+</mujoco>

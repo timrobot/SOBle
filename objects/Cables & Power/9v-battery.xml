@@ -1,0 +1,10 @@
+<mujoco model="9v-battery">
+  <custom>
+    <text name="9v-battery_visual" data="9v-battery.glb"/>
+  </custom>
+  <worldbody>
+    <body name="9v-battery">
+      <geom name="9v-battery_col" type="box" pos="0 0 0.02425" size="0.01325 0.00875 0.02425"/>
+    </body>
+  </worldbody>
+</mujoco>

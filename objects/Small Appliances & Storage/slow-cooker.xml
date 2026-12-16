@@ -1,0 +1,10 @@
+<mujoco model="slow-cooker">
+  <custom>
+    <text name="slow-cooker_visual" data="slow-cooker.glb"/>
+  </custom>
+  <worldbody>
+    <body name="slow-cooker">
+      <geom name="slow-cooker_col" type="box" pos="0 0 0.1085" size="0.214 0.133 0.1085"/>
+    </body>
+  </worldbody>
+</mujoco>

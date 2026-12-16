@@ -1,0 +1,10 @@
+<mujoco model="french-press">
+  <custom>
+    <text name="french-press_visual" data="french-press.glb"/>
+  </custom>
+  <worldbody>
+    <body name="french-press">
+      <geom name="french-press_col" type="box" pos="0.0255 0 0.1175" size="0.0775 0.052 0.1175"/>
+    </body>
+  </worldbody>
+</mujoco>

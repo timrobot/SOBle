@@ -1,0 +1,10 @@
+<mujoco model="prescription-eyeglasses">
+  <custom>
+    <text name="prescription-eyeglasses_visual" data="prescription-eyeglasses.glb"/>
+  </custom>
+  <worldbody>
+    <body name="prescription-eyeglasses">
+      <geom name="prescription-eyeglasses_col" type="box" pos="0 0.072 0.022" size="0.071 0.075 0.022"/>
+    </body>
+  </worldbody>
+</mujoco>

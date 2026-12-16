@@ -1,0 +1,10 @@
+<mujoco model="ice-cube-tray">
+  <custom>
+    <text name="ice-cube-tray_visual" data="ice-cube-tray.glb"/>
+  </custom>
+  <worldbody>
+    <body name="ice-cube-tray">
+      <geom name="ice-cube-tray_col" type="box" pos="0 0 0.0175" size="0.142 0.058 0.0175"/>
+    </body>
+  </worldbody>
+</mujoco>

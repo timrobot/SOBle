@@ -1,0 +1,10 @@
+<mujoco model="clothespin">
+  <custom>
+    <text name="clothespin_visual" data="clothespin.glb"/>
+  </custom>
+  <worldbody>
+    <body name="clothespin">
+      <geom name="clothespin_col" type="box" pos="0.0375 0 0.006" size="0.0375 0.008 0.006"/>
+    </body>
+  </worldbody>
+</mujoco>

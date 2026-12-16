@@ -1,0 +1,10 @@
+<mujoco model="travel-neck-pillow">
+  <custom>
+    <text name="travel-neck-pillow_visual" data="travel-neck-pillow.glb"/>
+  </custom>
+  <worldbody>
+    <body name="travel-neck-pillow">
+      <geom name="travel-neck-pillow_col" type="box" pos="0 0.010099 0.05" size="0.16 0.149901 0.05"/>
+    </body>
+  </worldbody>
+</mujoco>

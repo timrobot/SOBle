@@ -1,0 +1,10 @@
+<mujoco model="power-strip">
+  <custom>
+    <text name="power-strip_visual" data="power-strip.glb"/>
+  </custom>
+  <worldbody>
+    <body name="power-strip">
+      <geom name="power-strip_col" type="box" pos="-0.0195 0 0.018562" size="0.2205 0.029 0.018562"/>
+    </body>
+  </worldbody>
+</mujoco>

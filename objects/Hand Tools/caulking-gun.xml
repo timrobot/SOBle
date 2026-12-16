@@ -1,0 +1,10 @@
+<mujoco model="caulking-gun">
+  <custom>
+    <text name="caulking-gun_visual" data="caulking-gun.glb"/>
+  </custom>
+  <worldbody>
+    <body name="caulking-gun">
+      <geom name="caulking-gun_col" type="box" pos="0.2 -0.0575 0.031" size="0.2 0.0885 0.031"/>
+    </body>
+  </worldbody>
+</mujoco>

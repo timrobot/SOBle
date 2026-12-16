@@ -1,0 +1,10 @@
+<mujoco model="a19-lightbulb">
+  <custom>
+    <text name="a19-lightbulb_visual" data="a19-lightbulb.glb"/>
+  </custom>
+  <worldbody>
+    <body name="a19-lightbulb">
+      <geom name="a19-lightbulb_col" type="cylinder" pos="0 0 0.055" size="0.03 0.055"/>
+    </body>
+  </worldbody>
+</mujoco>

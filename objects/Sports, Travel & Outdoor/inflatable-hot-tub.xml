@@ -1,0 +1,10 @@
+<mujoco model="inflatable-hot-tub">
+  <custom>
+    <text name="inflatable-hot-tub_visual" data="inflatable-hot-tub.glb"/>
+  </custom>
+  <worldbody>
+    <body name="inflatable-hot-tub">
+      <geom name="inflatable-hot-tub_col" type="box" pos="0.16 0 0.355" size="1.11 0.95 0.355"/>
+    </body>
+  </worldbody>
+</mujoco>

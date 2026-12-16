@@ -1,0 +1,10 @@
+<mujoco model="impact-driver">
+  <custom>
+    <text name="impact-driver_visual" data="impact-driver.glb"/>
+  </custom>
+  <worldbody>
+    <body name="impact-driver">
+      <geom name="impact-driver_col" type="box" pos="0.0305 0 0.094" size="0.0855 0.039 0.094"/>
+    </body>
+  </worldbody>
+</mujoco>

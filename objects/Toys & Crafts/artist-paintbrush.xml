@@ -1,0 +1,10 @@
+<mujoco model="artist-paintbrush">
+  <custom>
+    <text name="artist-paintbrush_visual" data="artist-paintbrush.glb"/>
+  </custom>
+  <worldbody>
+    <body name="artist-paintbrush">
+      <geom name="artist-paintbrush_col" type="cylinder" pos="0 0 0.105" size="0.004 0.105"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,10 @@
+<mujoco model="snow-shovel">
+  <custom>
+    <text name="snow-shovel_visual" data="snow-shovel.glb"/>
+  </custom>
+  <worldbody>
+    <body name="snow-shovel">
+      <geom name="snow-shovel_col" type="box" pos="0 0 0.695" size="0.24 0.05 0.695"/>
+    </body>
+  </worldbody>
+</mujoco>

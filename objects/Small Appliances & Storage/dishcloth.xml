@@ -1,0 +1,10 @@
+<mujoco model="dishcloth">
+  <custom>
+    <text name="dishcloth_visual" data="dishcloth.glb"/>
+  </custom>
+  <worldbody>
+    <body name="dishcloth">
+      <geom name="dishcloth_col" type="box" pos="0 0 0.0015" size="0.25 0.175 0.0015"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,10 @@
+<mujoco model="ointment-tube">
+  <custom>
+    <text name="ointment-tube_visual" data="ointment-tube.glb"/>
+  </custom>
+  <worldbody>
+    <body name="ointment-tube">
+      <geom name="ointment-tube_col" type="box" pos="0 0 0.0725" size="0.02 0.013 0.0725"/>
+    </body>
+  </worldbody>
+</mujoco>

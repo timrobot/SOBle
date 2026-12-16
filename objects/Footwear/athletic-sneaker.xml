@@ -1,0 +1,10 @@
+<mujoco model="athletic-sneaker">
+  <custom>
+    <text name="athletic-sneaker_visual" data="athletic-sneaker.glb"/>
+  </custom>
+  <worldbody>
+    <body name="athletic-sneaker">
+      <geom name="athletic-sneaker_col" type="box" pos="0.147 0 0.05375" size="0.147 0.0517 0.05375"/>
+    </body>
+  </worldbody>
+</mujoco>

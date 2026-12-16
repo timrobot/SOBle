@@ -1,0 +1,10 @@
+<mujoco model="manila-file-folder">
+  <custom>
+    <text name="manila-file-folder_visual" data="manila-file-folder.glb"/>
+  </custom>
+  <worldbody>
+    <body name="manila-file-folder">
+      <geom name="manila-file-folder_col" type="box" pos="0 0.008 0.001" size="0.1525 0.1205 0.001"/>
+    </body>
+  </worldbody>
+</mujoco>

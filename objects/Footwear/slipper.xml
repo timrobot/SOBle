@@ -1,0 +1,10 @@
+<mujoco model="slipper">
+  <custom>
+    <text name="slipper_visual" data="slipper.glb"/>
+  </custom>
+  <worldbody>
+    <body name="slipper">
+      <geom name="slipper_col" type="box" pos="0.142 0 0.038" size="0.142 0.0526 0.038"/>
+    </body>
+  </worldbody>
+</mujoco>

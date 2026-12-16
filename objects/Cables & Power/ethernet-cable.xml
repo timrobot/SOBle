@@ -1,0 +1,10 @@
+<mujoco model="ethernet-cable">
+  <custom>
+    <text name="ethernet-cable_visual" data="ethernet-cable.glb"/>
+  </custom>
+  <worldbody>
+    <body name="ethernet-cable">
+      <geom name="ethernet-cable_col" type="box" pos="0.1805 0 0.008" size="0.2335 0.1095 0.008"/>
+    </body>
+  </worldbody>
+</mujoco>

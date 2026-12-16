@@ -1,0 +1,10 @@
+<mujoco model="necklace">
+  <custom>
+    <text name="necklace_visual" data="necklace.glb"/>
+  </custom>
+  <worldbody>
+    <body name="necklace">
+      <geom name="necklace_col" type="box" pos="0 -0.000009 0.0015" size="0.075017 0.105008 0.0015"/>
+    </body>
+  </worldbody>
+</mujoco>

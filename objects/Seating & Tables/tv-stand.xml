@@ -1,0 +1,10 @@
+<mujoco model="tv-stand">
+  <custom>
+    <text name="tv-stand_visual" data="tv-stand.glb"/>
+  </custom>
+  <worldbody>
+    <body name="tv-stand">
+      <geom name="tv-stand_col" type="box" pos="0 0 0.26" size="0.825 0.21 0.26"/>
+    </body>
+  </worldbody>
+</mujoco>

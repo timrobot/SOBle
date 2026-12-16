@@ -1,0 +1,10 @@
+<mujoco model="hex-key">
+  <custom>
+    <text name="hex-key_visual" data="hex-key.glb"/>
+  </custom>
+  <worldbody>
+    <body name="hex-key">
+      <geom name="hex-key_col" type="box" pos="0.0515 0.0165 0.002887" size="0.0515 0.019 0.002887"/>
+    </body>
+  </worldbody>
+</mujoco>

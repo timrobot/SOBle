@@ -1,0 +1,10 @@
+<mujoco model="gravy-boat">
+  <custom>
+    <text name="gravy-boat_visual" data="gravy-boat.glb"/>
+  </custom>
+  <worldbody>
+    <body name="gravy-boat">
+      <geom name="gravy-boat_col" type="box" pos="-0.001426 0 0.0325" size="0.122426 0.043175 0.0325"/>
+    </body>
+  </worldbody>
+</mujoco>

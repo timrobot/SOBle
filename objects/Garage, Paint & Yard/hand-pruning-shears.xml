@@ -1,0 +1,10 @@
+<mujoco model="hand-pruning-shears">
+  <custom>
+    <text name="hand-pruning-shears_visual" data="hand-pruning-shears.glb"/>
+  </custom>
+  <worldbody>
+    <body name="hand-pruning-shears">
+      <geom name="hand-pruning-shears_col" type="box" pos="0.105 0 0.01" size="0.105 0.035 0.01"/>
+    </body>
+  </worldbody>
+</mujoco>

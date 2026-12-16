@@ -1,0 +1,10 @@
+<mujoco model="roof-cargo-box">
+  <custom>
+    <text name="roof-cargo-box_visual" data="roof-cargo-box.glb"/>
+  </custom>
+  <worldbody>
+    <body name="roof-cargo-box">
+      <geom name="roof-cargo-box_col" type="box" pos="0 -0.0015 0.225" size="1.0521 0.4515 0.225"/>
+    </body>
+  </worldbody>
+</mujoco>

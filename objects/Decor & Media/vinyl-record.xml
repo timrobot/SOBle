@@ -1,0 +1,10 @@
+<mujoco model="vinyl-record">
+  <custom>
+    <text name="vinyl-record_visual" data="vinyl-record.glb"/>
+  </custom>
+  <worldbody>
+    <body name="vinyl-record">
+      <geom name="vinyl-record_col" type="cylinder" pos="0 0 0.0011" size="0.1524 0.0011"/>
+    </body>
+  </worldbody>
+</mujoco>

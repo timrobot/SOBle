@@ -1,0 +1,10 @@
+<mujoco model="camera-tripod">
+  <custom>
+    <text name="camera-tripod_visual" data="camera-tripod.glb"/>
+  </custom>
+  <worldbody>
+    <body name="camera-tripod">
+      <geom name="camera-tripod_col" type="box" pos="0.152517 0 0.715" size="0.482483 0.553241 0.715"/>
+    </body>
+  </worldbody>
+</mujoco>

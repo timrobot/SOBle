@@ -1,0 +1,10 @@
+<mujoco model="safety-pin">
+  <custom>
+    <text name="safety-pin_visual" data="safety-pin.glb"/>
+  </custom>
+  <worldbody>
+    <body name="safety-pin">
+      <geom name="safety-pin_col" type="box" pos="0.0215 0 0.002" size="0.0215 0.006 0.002"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,10 @@
+<mujoco model="necktie">
+  <custom>
+    <text name="necktie_visual" data="necktie.glb"/>
+  </custom>
+  <worldbody>
+    <body name="necktie">
+      <geom name="necktie_col" type="box" pos="0 0.002 0.32315" size="0.0808 0.012 0.32315"/>
+    </body>
+  </worldbody>
+</mujoco>

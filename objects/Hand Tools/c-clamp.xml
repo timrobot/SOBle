@@ -1,0 +1,10 @@
+<mujoco model="c-clamp">
+  <custom>
+    <text name="c-clamp_visual" data="c-clamp.glb"/>
+  </custom>
+  <worldbody>
+    <body name="c-clamp">
+      <geom name="c-clamp_col" type="box" pos="0.1025 0.063 0.014" size="0.1025 0.063 0.014"/>
+    </body>
+  </worldbody>
+</mujoco>

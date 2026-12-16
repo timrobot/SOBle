@@ -1,0 +1,10 @@
+<mujoco model="end-table">
+  <custom>
+    <text name="end-table_visual" data="end-table.glb"/>
+  </custom>
+  <worldbody>
+    <body name="end-table">
+      <geom name="end-table_col" type="box" pos="0 0 0.32" size="0.26 0.26 0.32"/>
+    </body>
+  </worldbody>
+</mujoco>

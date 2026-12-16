@@ -1,0 +1,10 @@
+<mujoco model="model-train-car">
+  <custom>
+    <text name="model-train-car_visual" data="model-train-car.glb"/>
+  </custom>
+  <worldbody>
+    <body name="model-train-car">
+      <geom name="model-train-car_col" type="box" pos="0 0 0.0245" size="0.082 0.017 0.0245"/>
+    </body>
+  </worldbody>
+</mujoco>

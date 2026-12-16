@@ -1,0 +1,10 @@
+<mujoco model="microplane">
+  <custom>
+    <text name="microplane_visual" data="microplane.glb"/>
+  </custom>
+  <worldbody>
+    <body name="microplane">
+      <geom name="microplane_col" type="box" pos="0.166 0 0.008" size="0.166 0.0195 0.007972"/>
+    </body>
+  </worldbody>
+</mujoco>

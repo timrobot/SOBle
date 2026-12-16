@@ -1,0 +1,10 @@
+<mujoco model="blind-tilt-wand">
+  <custom>
+    <text name="blind-tilt-wand_visual" data="blind-tilt-wand.glb"/>
+  </custom>
+  <worldbody>
+    <body name="blind-tilt-wand">
+      <geom name="blind-tilt-wand_col" type="box" pos="-0.000004 0 0.464999" size="0.012496 0.005 0.464999"/>
+    </body>
+  </worldbody>
+</mujoco>

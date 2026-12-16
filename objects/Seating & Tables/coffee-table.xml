@@ -1,0 +1,10 @@
+<mujoco model="coffee-table">
+  <custom>
+    <text name="coffee-table_visual" data="coffee-table.glb"/>
+  </custom>
+  <worldbody>
+    <body name="coffee-table">
+      <geom name="coffee-table_col" type="box" pos="0 0 0.215" size="0.575 0.3 0.215"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,10 @@
+<mujoco model="stackable-plastic-storage-tote">
+  <custom>
+    <text name="stackable-plastic-storage-tote_visual" data="stackable-plastic-storage-tote.glb"/>
+  </custom>
+  <worldbody>
+    <body name="stackable-plastic-storage-tote">
+      <geom name="stackable-plastic-storage-tote_col" type="box" pos="0 0 0.1825" size="0.33 0.225 0.1825"/>
+    </body>
+  </worldbody>
+</mujoco>

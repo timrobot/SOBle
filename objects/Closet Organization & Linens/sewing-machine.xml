@@ -1,0 +1,10 @@
+<mujoco model="sewing-machine">
+  <custom>
+    <text name="sewing-machine_visual" data="sewing-machine.glb"/>
+  </custom>
+  <worldbody>
+    <body name="sewing-machine">
+      <geom name="sewing-machine_col" type="box" pos="0 0 0.155" size="0.205 0.09 0.155"/>
+    </body>
+  </worldbody>
+</mujoco>

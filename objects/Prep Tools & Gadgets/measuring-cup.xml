@@ -1,0 +1,10 @@
+<mujoco model="measuring-cup">
+  <custom>
+    <text name="measuring-cup_visual" data="measuring-cup.glb"/>
+  </custom>
+  <worldbody>
+    <body name="measuring-cup">
+      <geom name="measuring-cup_col" type="box" pos="-0.0145 0 0.055" size="0.0945 0.067 0.055"/>
+    </body>
+  </worldbody>
+</mujoco>

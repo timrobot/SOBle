@@ -1,0 +1,10 @@
+<mujoco model="kitchen-apron">
+  <custom>
+    <text name="kitchen-apron_visual" data="kitchen-apron.glb"/>
+  </custom>
+  <worldbody>
+    <body name="kitchen-apron">
+      <geom name="kitchen-apron_col" type="box" pos="0 0.515 0.0025" size="0.725 0.515 0.0025"/>
+    </body>
+  </worldbody>
+</mujoco>

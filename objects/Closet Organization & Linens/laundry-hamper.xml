@@ -1,0 +1,10 @@
+<mujoco model="laundry-hamper">
+  <custom>
+    <text name="laundry-hamper_visual" data="laundry-hamper.glb"/>
+  </custom>
+  <worldbody>
+    <body name="laundry-hamper">
+      <geom name="laundry-hamper_col" type="box" pos="0 0 0.303" size="0.217 0.187 0.303"/>
+    </body>
+  </worldbody>
+</mujoco>

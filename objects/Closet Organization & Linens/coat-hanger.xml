@@ -1,0 +1,10 @@
+<mujoco model="coat-hanger">
+  <custom>
+    <text name="coat-hanger_visual" data="coat-hanger.glb"/>
+  </custom>
+  <worldbody>
+    <body name="coat-hanger">
+      <geom name="coat-hanger_col" type="box" pos="0 0 0.102092" size="0.216 0.0045 0.102092"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,10 @@
+<mujoco model="security-camera">
+  <custom>
+    <text name="security-camera_visual" data="security-camera.glb"/>
+  </custom>
+  <worldbody>
+    <body name="security-camera">
+      <geom name="security-camera_col" type="box" pos="0 -0.0325 0.05" size="0.043 0.0625 0.05"/>
+    </body>
+  </worldbody>
+</mujoco>

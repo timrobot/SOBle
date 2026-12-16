@@ -1,0 +1,10 @@
+<mujoco model="washcloth">
+  <custom>
+    <text name="washcloth_visual" data="washcloth.glb"/>
+  </custom>
+  <worldbody>
+    <body name="washcloth">
+      <geom name="washcloth_col" type="box" pos="0 0 0.00776" size="0.15 0.15 0.00776"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,10 @@
+<mujoco model="pullover-sweater">
+  <custom>
+    <text name="pullover-sweater_visual" data="pullover-sweater.glb"/>
+  </custom>
+  <worldbody>
+    <body name="pullover-sweater">
+      <geom name="pullover-sweater_col" type="box" pos="0 0 0.362" size="0.550655 0.115485 0.362"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,10 @@
+<mujoco model="duct-tape-roll">
+  <custom>
+    <text name="duct-tape-roll_visual" data="duct-tape-roll.glb"/>
+  </custom>
+  <worldbody>
+    <body name="duct-tape-roll">
+      <geom name="duct-tape-roll_col" type="cylinder" pos="0.00013 0.000061 0.024" size="0.062644 0.024"/>
+    </body>
+  </worldbody>
+</mujoco>

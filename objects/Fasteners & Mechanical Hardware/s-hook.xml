@@ -1,0 +1,10 @@
+<mujoco model="s-hook">
+  <custom>
+    <text name="s-hook_visual" data="s-hook.glb"/>
+  </custom>
+  <worldbody>
+    <body name="s-hook">
+      <geom name="s-hook_col" type="box" pos="0 0 0.0025" size="0.019991 0.037495 0.0025"/>
+    </body>
+  </worldbody>
+</mujoco>

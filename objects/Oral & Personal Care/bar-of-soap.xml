@@ -1,0 +1,10 @@
+<mujoco model="bar-of-soap">
+  <custom>
+    <text name="bar-of-soap_visual" data="bar-of-soap.glb"/>
+  </custom>
+  <worldbody>
+    <body name="bar-of-soap">
+      <geom name="bar-of-soap_col" type="box" pos="0 0 0.015" size="0.0475 0.03 0.015"/>
+    </body>
+  </worldbody>
+</mujoco>

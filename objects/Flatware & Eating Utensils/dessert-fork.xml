@@ -1,0 +1,10 @@
+<mujoco model="dessert-fork">
+  <custom>
+    <text name="dessert-fork_visual" data="dessert-fork.glb"/>
+  </custom>
+  <worldbody>
+    <body name="dessert-fork">
+      <geom name="dessert-fork_col" type="box" pos="0.0765 0 0.004925" size="0.0765 0.0105 0.004175"/>
+    </body>
+  </worldbody>
+</mujoco>

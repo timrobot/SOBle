@@ -1,0 +1,10 @@
+<mujoco model="rain-jacket">
+  <custom>
+    <text name="rain-jacket_visual" data="rain-jacket.glb"/>
+  </custom>
+  <worldbody>
+    <body name="rain-jacket">
+      <geom name="rain-jacket_col" type="box" pos="0 -0.004495 0.5205" size="0.568995 0.150388 0.5205"/>
+    </body>
+  </worldbody>
+</mujoco>

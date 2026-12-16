@@ -1,0 +1,10 @@
+<mujoco model="paper-towel-holder">
+  <custom>
+    <text name="paper-towel-holder_visual" data="paper-towel-holder.glb"/>
+  </custom>
+  <worldbody>
+    <body name="paper-towel-holder">
+      <geom name="paper-towel-holder_col" type="cylinder" pos="0 0 0.161875" size="0.079 0.161875"/>
+    </body>
+  </worldbody>
+</mujoco>

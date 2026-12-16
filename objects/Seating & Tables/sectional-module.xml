@@ -1,0 +1,10 @@
+<mujoco model="sectional-module">
+  <custom>
+    <text name="sectional-module_visual" data="sectional-module.glb"/>
+  </custom>
+  <worldbody>
+    <body name="sectional-module">
+      <geom name="sectional-module_col" type="box" pos="0 0 0.44" size="0.45 0.46 0.44"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,10 @@
+<mujoco model="wall-mirror">
+  <custom>
+    <text name="wall-mirror_visual" data="wall-mirror.glb"/>
+  </custom>
+  <worldbody>
+    <body name="wall-mirror">
+      <geom name="wall-mirror_col" type="box" pos="0 -0.016 0.45" size="0.3 0.016 0.45"/>
+    </body>
+  </worldbody>
+</mujoco>

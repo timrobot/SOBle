@@ -1,0 +1,10 @@
+<mujoco model="speed-jump-rope">
+  <custom>
+    <text name="speed-jump-rope_visual" data="speed-jump-rope.glb"/>
+  </custom>
+  <worldbody>
+    <body name="speed-jump-rope">
+      <geom name="speed-jump-rope_col" type="box" pos="0 0 0.01" size="0.75 0.16 0.01"/>
+    </body>
+  </worldbody>
+</mujoco>

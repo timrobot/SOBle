@@ -1,0 +1,10 @@
+<mujoco model="brad">
+  <custom>
+    <text name="brad_visual" data="brad.glb"/>
+  </custom>
+  <worldbody>
+    <body name="brad">
+      <geom name="brad_col" type="box" pos="0 0 0.0125" size="0.001 0.0005 0.0125"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,10 @@
+<mujoco model="three-ring-binder">
+  <custom>
+    <text name="three-ring-binder_visual" data="three-ring-binder.glb"/>
+  </custom>
+  <worldbody>
+    <body name="three-ring-binder">
+      <geom name="three-ring-binder_col" type="box" pos="0 0 0.0275" size="0.14 0.155 0.0275"/>
+    </body>
+  </worldbody>
+</mujoco>

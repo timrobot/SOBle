@@ -1,0 +1,10 @@
+<mujoco model="molded-chew-bone">
+  <custom>
+    <text name="molded-chew-bone_visual" data="molded-chew-bone.glb"/>
+  </custom>
+  <worldbody>
+    <body name="molded-chew-bone">
+      <geom name="molded-chew-bone_col" type="box" pos="0 0 0.018" size="0.084961 0.029962 0.017961"/>
+    </body>
+  </worldbody>
+</mujoco>

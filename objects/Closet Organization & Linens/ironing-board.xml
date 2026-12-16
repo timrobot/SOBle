@@ -1,0 +1,10 @@
+<mujoco model="ironing-board">
+  <custom>
+    <text name="ironing-board_visual" data="ironing-board.glb"/>
+  </custom>
+  <worldbody>
+    <body name="ironing-board">
+      <geom name="ironing-board_col" type="box" pos="0.0035 0 0.443" size="0.6035 0.2195 0.443"/>
+    </body>
+  </worldbody>
+</mujoco>

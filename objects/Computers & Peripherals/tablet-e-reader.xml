@@ -1,0 +1,10 @@
+<mujoco model="tablet-e-reader">
+  <custom>
+    <text name="tablet-e-reader_visual" data="tablet-e-reader.glb"/>
+  </custom>
+  <worldbody>
+    <body name="tablet-e-reader">
+      <geom name="tablet-e-reader_col" type="box" pos="0 0 0.0038" size="0.089 0.124 0.0038"/>
+    </body>
+  </worldbody>
+</mujoco>

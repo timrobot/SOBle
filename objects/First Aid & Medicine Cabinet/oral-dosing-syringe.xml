@@ -1,0 +1,10 @@
+<mujoco model="oral-dosing-syringe">
+  <custom>
+    <text name="oral-dosing-syringe_visual" data="oral-dosing-syringe.glb"/>
+  </custom>
+  <worldbody>
+    <body name="oral-dosing-syringe">
+      <geom name="oral-dosing-syringe_col" type="box" pos="0 0 0.0605" size="0.017 0.009 0.0605"/>
+    </body>
+  </worldbody>
+</mujoco>

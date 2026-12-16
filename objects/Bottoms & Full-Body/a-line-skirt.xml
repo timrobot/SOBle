@@ -1,0 +1,10 @@
+<mujoco model="a-line-skirt">
+  <custom>
+    <text name="a-line-skirt_visual" data="a-line-skirt.glb"/>
+  </custom>
+  <worldbody>
+    <body name="a-line-skirt">
+      <geom name="a-line-skirt_col" type="box" pos="0 0 0.325" size="0.3515 0.176905 0.325"/>
+    </body>
+  </worldbody>
+</mujoco>

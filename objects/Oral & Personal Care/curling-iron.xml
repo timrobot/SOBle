@@ -1,0 +1,10 @@
+<mujoco model="curling-iron">
+  <custom>
+    <text name="curling-iron_visual" data="curling-iron.glb"/>
+  </custom>
+  <worldbody>
+    <body name="curling-iron">
+      <geom name="curling-iron_col" type="box" pos="0.17 0 0.0245" size="0.17 0.02 0.0245"/>
+    </body>
+  </worldbody>
+</mujoco>

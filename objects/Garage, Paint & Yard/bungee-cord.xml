@@ -1,0 +1,10 @@
+<mujoco model="bungee-cord">
+  <custom>
+    <text name="bungee-cord_visual" data="bungee-cord.glb"/>
+  </custom>
+  <worldbody>
+    <body name="bungee-cord">
+      <geom name="bungee-cord_col" type="box" pos="0 0.000007 0.005" size="0.405 0.02799 0.005"/>
+    </body>
+  </worldbody>
+</mujoco>

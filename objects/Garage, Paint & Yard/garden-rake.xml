@@ -1,0 +1,10 @@
+<mujoco model="garden-rake">
+  <custom>
+    <text name="garden-rake_visual" data="garden-rake.glb"/>
+  </custom>
+  <worldbody>
+    <body name="garden-rake">
+      <geom name="garden-rake_col" type="box" pos="0 0.031 0.785" size="0.2 0.05 0.785"/>
+    </body>
+  </worldbody>
+</mujoco>

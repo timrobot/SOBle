@@ -1,0 +1,10 @@
+<mujoco model="kitchen-trash-can">
+  <custom>
+    <text name="kitchen-trash-can_visual" data="kitchen-trash-can.glb"/>
+  </custom>
+  <worldbody>
+    <body name="kitchen-trash-can">
+      <geom name="kitchen-trash-can_col" type="box" pos="0 -0.03425 0.2675" size="0.153 0.20225 0.2675"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,10 @@
+<mujoco model="salad-fork">
+  <custom>
+    <text name="salad-fork_visual" data="salad-fork.glb"/>
+  </custom>
+  <worldbody>
+    <body name="salad-fork">
+      <geom name="salad-fork_col" type="box" pos="0.091 0 0.004925" size="0.091 0.0155 0.004175"/>
+    </body>
+  </worldbody>
+</mujoco>

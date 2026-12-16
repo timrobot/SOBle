@@ -1,0 +1,10 @@
+<mujoco model="shaving-brush">
+  <custom>
+    <text name="shaving-brush_visual" data="shaving-brush.glb"/>
+  </custom>
+  <worldbody>
+    <body name="shaving-brush">
+      <geom name="shaving-brush_col" type="cylinder" pos="0 0 0.056" size="0.026 0.056"/>
+    </body>
+  </worldbody>
+</mujoco>

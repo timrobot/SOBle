@@ -1,0 +1,10 @@
+<mujoco model="shoe-rack">
+  <custom>
+    <text name="shoe-rack_visual" data="shoe-rack.glb"/>
+  </custom>
+  <worldbody>
+    <body name="shoe-rack">
+      <geom name="shoe-rack_col" type="box" pos="0 0 0.2775" size="0.368 0.163 0.2775"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,10 @@
+<mujoco model="soccer-ball-basketball">
+  <custom>
+    <text name="soccer-ball-basketball_visual" data="soccer-ball-basketball.glb"/>
+  </custom>
+  <worldbody>
+    <body name="soccer-ball-basketball">
+      <geom name="soccer-ball-basketball_col" type="sphere" pos="-0.000005 -0.000004 0.109998" size="0.110007"/>
+    </body>
+  </worldbody>
+</mujoco>

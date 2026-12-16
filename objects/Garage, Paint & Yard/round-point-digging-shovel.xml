@@ -1,0 +1,10 @@
+<mujoco model="round-point-digging-shovel">
+  <custom>
+    <text name="round-point-digging-shovel_visual" data="round-point-digging-shovel.glb"/>
+  </custom>
+  <worldbody>
+    <body name="round-point-digging-shovel">
+      <geom name="round-point-digging-shovel_col" type="box" pos="0 -0.003722 0.74" size="0.115 0.033722 0.74"/>
+    </body>
+  </worldbody>
+</mujoco>

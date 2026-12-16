@@ -1,0 +1,10 @@
+<mujoco model="can-opener">
+  <custom>
+    <text name="can-opener_visual" data="can-opener.glb"/>
+  </custom>
+  <worldbody>
+    <body name="can-opener">
+      <geom name="can-opener_col" type="box" pos="0.094001 0 0.0185" size="0.093999 0.037002 0.0185"/>
+    </body>
+  </worldbody>
+</mujoco>

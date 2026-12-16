@@ -1,0 +1,10 @@
+<mujoco model="tumbler-key">
+  <custom>
+    <text name="tumbler-key_visual" data="tumbler-key.glb"/>
+  </custom>
+  <worldbody>
+    <body name="tumbler-key">
+      <geom name="tumbler-key_col" type="box" pos="0.0315 0 0.0012" size="0.0315 0.013 0.0012"/>
+    </body>
+  </worldbody>
+</mujoco>

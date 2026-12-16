@@ -1,0 +1,10 @@
+<mujoco model="kitchen-tongs">
+  <custom>
+    <text name="kitchen-tongs_visual" data="kitchen-tongs.glb"/>
+  </custom>
+  <worldbody>
+    <body name="kitchen-tongs">
+      <geom name="kitchen-tongs_col" type="box" pos="0.142491 0 0.0445" size="0.142491 0.025563 0.044495"/>
+    </body>
+  </worldbody>
+</mujoco>

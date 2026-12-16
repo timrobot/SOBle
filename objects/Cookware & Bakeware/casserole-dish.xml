@@ -1,0 +1,10 @@
+<mujoco model="casserole-dish">
+  <custom>
+    <text name="casserole-dish_visual" data="casserole-dish.glb"/>
+  </custom>
+  <worldbody>
+    <body name="casserole-dish">
+      <geom name="casserole-dish_col" type="box" pos="0 0 0.0325" size="0.19 0.1045 0.0325"/>
+    </body>
+  </worldbody>
+</mujoco>

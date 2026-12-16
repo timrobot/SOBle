@@ -1,0 +1,10 @@
+<mujoco model="jumper-cables-and-portable-jump-starter">
+  <custom>
+    <text name="jumper-cables-and-portable-jump-starter_visual" data="jumper-cables-and-portable-jump-starter.glb"/>
+  </custom>
+  <worldbody>
+    <body name="jumper-cables-and-portable-jump-starter">
+      <geom name="jumper-cables-and-portable-jump-starter_col" type="box" pos="0 0 0.026" size="0.556 0.372 0.026"/>
+    </body>
+  </worldbody>
+</mujoco>

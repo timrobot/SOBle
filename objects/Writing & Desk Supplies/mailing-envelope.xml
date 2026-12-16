@@ -1,0 +1,10 @@
+<mujoco model="mailing-envelope">
+  <custom>
+    <text name="mailing-envelope_visual" data="mailing-envelope.glb"/>
+  </custom>
+  <worldbody>
+    <body name="mailing-envelope">
+      <geom name="mailing-envelope_col" type="box" pos="0 0 0.00075" size="0.1205 0.0525 0.00075"/>
+    </body>
+  </worldbody>
+</mujoco>

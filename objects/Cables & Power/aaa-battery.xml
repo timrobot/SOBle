@@ -1,0 +1,10 @@
+<mujoco model="aaa-battery">
+  <custom>
+    <text name="aaa-battery_visual" data="aaa-battery.glb"/>
+  </custom>
+  <worldbody>
+    <body name="aaa-battery">
+      <geom name="aaa-battery_col" type="cylinder" pos="0 -0.000239 0.02225" size="0.005489 0.02225"/>
+    </body>
+  </worldbody>
+</mujoco>

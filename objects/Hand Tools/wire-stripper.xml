@@ -1,0 +1,10 @@
+<mujoco model="wire-stripper">
+  <custom>
+    <text name="wire-stripper_visual" data="wire-stripper.glb"/>
+  </custom>
+  <worldbody>
+    <body name="wire-stripper">
+      <geom name="wire-stripper_col" type="box" pos="0.1 0 0.008" size="0.1 0.029 0.008"/>
+    </body>
+  </worldbody>
+</mujoco>

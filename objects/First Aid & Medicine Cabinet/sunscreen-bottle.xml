@@ -1,0 +1,10 @@
+<mujoco model="sunscreen-bottle">
+  <custom>
+    <text name="sunscreen-bottle_visual" data="sunscreen-bottle.glb"/>
+  </custom>
+  <worldbody>
+    <body name="sunscreen-bottle">
+      <geom name="sunscreen-bottle_col" type="box" pos="0 0 0.082" size="0.038 0.02 0.082"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,10 @@
+<mujoco model="bifold-wallet">
+  <custom>
+    <text name="bifold-wallet_visual" data="bifold-wallet.glb"/>
+  </custom>
+  <worldbody>
+    <body name="bifold-wallet">
+      <geom name="bifold-wallet_col" type="box" pos="0 0 0.015729" size="0.104843 0.046 0.015729"/>
+    </body>
+  </worldbody>
+</mujoco>

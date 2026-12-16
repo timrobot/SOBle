@@ -1,0 +1,10 @@
+<mujoco model="tank-top">
+  <custom>
+    <text name="tank-top_visual" data="tank-top.glb"/>
+  </custom>
+  <worldbody>
+    <body name="tank-top">
+      <geom name="tank-top_col" type="box" pos="0 -0.000243 0.3105" size="0.219899 0.087793 0.3105"/>
+    </body>
+  </worldbody>
+</mujoco>

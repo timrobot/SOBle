@@ -1,0 +1,10 @@
+<mujoco model="duvet-comforter">
+  <custom>
+    <text name="duvet-comforter_visual" data="duvet-comforter.glb"/>
+  </custom>
+  <worldbody>
+    <body name="duvet-comforter">
+      <geom name="duvet-comforter_col" type="box" pos="0 0 0.039375" size="1 1.1 0.039375"/>
+    </body>
+  </worldbody>
+</mujoco>

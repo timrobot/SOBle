@@ -1,0 +1,10 @@
+<mujoco model="bathroom-squeegee">
+  <custom>
+    <text name="bathroom-squeegee_visual" data="bathroom-squeegee.glb"/>
+  </custom>
+  <worldbody>
+    <body name="bathroom-squeegee">
+      <geom name="bathroom-squeegee_col" type="box" pos="0 0.1125 0.015" size="0.1275 0.1125 0.015"/>
+    </body>
+  </worldbody>
+</mujoco>

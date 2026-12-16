@@ -1,0 +1,10 @@
+<mujoco model="hex-bolt">
+  <custom>
+    <text name="hex-bolt_visual" data="hex-bolt.glb"/>
+  </custom>
+  <worldbody>
+    <body name="hex-bolt">
+      <geom name="hex-bolt_col" type="box" pos="0 0 0.02265" size="0.007506 0.0065 0.02265"/>
+    </body>
+  </worldbody>
+</mujoco>

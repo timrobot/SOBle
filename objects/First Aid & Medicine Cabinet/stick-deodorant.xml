@@ -1,0 +1,10 @@
+<mujoco model="stick-deodorant">
+  <custom>
+    <text name="stick-deodorant_visual" data="stick-deodorant.glb"/>
+  </custom>
+  <worldbody>
+    <body name="stick-deodorant">
+      <geom name="stick-deodorant_col" type="box" pos="0 0 0.0595" size="0.032 0.0185 0.0595"/>
+    </body>
+  </worldbody>
+</mujoco>

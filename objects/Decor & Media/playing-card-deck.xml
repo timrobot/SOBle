@@ -1,0 +1,10 @@
+<mujoco model="playing-card-deck">
+  <custom>
+    <text name="playing-card-deck_visual" data="playing-card-deck.glb"/>
+  </custom>
+  <worldbody>
+    <body name="playing-card-deck">
+      <geom name="playing-card-deck_col" type="box" pos="0 0 0.009575" size="0.033 0.0455 0.009575"/>
+    </body>
+  </worldbody>
+</mujoco>

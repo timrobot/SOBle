@@ -1,0 +1,10 @@
+<mujoco model="flip-flop">
+  <custom>
+    <text name="flip-flop_visual" data="flip-flop.glb"/>
+  </custom>
+  <worldbody>
+    <body name="flip-flop">
+      <geom name="flip-flop_col" type="box" pos="0.138 0 0.025" size="0.138 0.0481 0.025"/>
+    </body>
+  </worldbody>
+</mujoco>

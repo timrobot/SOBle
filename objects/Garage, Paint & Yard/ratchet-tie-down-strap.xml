@@ -1,0 +1,10 @@
+<mujoco model="ratchet-tie-down-strap">
+  <custom>
+    <text name="ratchet-tie-down-strap_visual" data="ratchet-tie-down-strap.glb"/>
+  </custom>
+  <worldbody>
+    <body name="ratchet-tie-down-strap">
+      <geom name="ratchet-tie-down-strap_col" type="box" pos="0 0 0.04" size="0.7 0.034 0.04"/>
+    </body>
+  </worldbody>
+</mujoco>

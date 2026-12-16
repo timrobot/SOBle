@@ -1,0 +1,10 @@
+<mujoco model="colander">
+  <custom>
+    <text name="colander_visual" data="colander.glb"/>
+  </custom>
+  <worldbody>
+    <body name="colander">
+      <geom name="colander_col" type="box" pos="0 0 0.04715" size="0.154 0.1271 0.04715"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,10 @@
+<mujoco model="bread-knife">
+  <custom>
+    <text name="bread-knife_visual" data="bread-knife.glb"/>
+  </custom>
+  <worldbody>
+    <body name="bread-knife">
+      <geom name="bread-knife_col" type="box" pos="0.17 0 0.0171" size="0.17 0.01 0.0151"/>
+    </body>
+  </worldbody>
+</mujoco>

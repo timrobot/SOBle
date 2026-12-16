@@ -1,0 +1,10 @@
+<mujoco model="food-processor">
+  <custom>
+    <text name="food-processor_visual" data="food-processor.glb"/>
+  </custom>
+  <worldbody>
+    <body name="food-processor">
+      <geom name="food-processor_col" type="box" pos="0.018 0 0.1755" size="0.129 0.111 0.1755"/>
+    </body>
+  </worldbody>
+</mujoco>

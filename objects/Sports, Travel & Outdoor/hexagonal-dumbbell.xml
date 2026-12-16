@@ -1,0 +1,10 @@
+<mujoco model="hexagonal-dumbbell">
+  <custom>
+    <text name="hexagonal-dumbbell_visual" data="hexagonal-dumbbell.glb"/>
+  </custom>
+  <worldbody>
+    <body name="hexagonal-dumbbell">
+      <geom name="hexagonal-dumbbell_col" type="box" pos="0 0 0.064952" size="0.16 0.075 0.064952"/>
+    </body>
+  </worldbody>
+</mujoco>

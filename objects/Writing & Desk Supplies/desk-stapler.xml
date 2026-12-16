@@ -1,0 +1,10 @@
+<mujoco model="desk-stapler">
+  <custom>
+    <text name="desk-stapler_visual" data="desk-stapler.glb"/>
+  </custom>
+  <worldbody>
+    <body name="desk-stapler">
+      <geom name="desk-stapler_col" type="box" pos="0.0785 0 0.0295" size="0.0785 0.02 0.0295"/>
+    </body>
+  </worldbody>
+</mujoco>

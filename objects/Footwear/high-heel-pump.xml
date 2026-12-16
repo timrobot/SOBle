@@ -1,0 +1,10 @@
+<mujoco model="high-heel-pump">
+  <custom>
+    <text name="high-heel-pump_visual" data="high-heel-pump.glb"/>
+  </custom>
+  <worldbody>
+    <body name="high-heel-pump">
+      <geom name="high-heel-pump_col" type="box" pos="0.132 0 0.069095" size="0.132 0.043 0.069095"/>
+    </body>
+  </worldbody>
+</mujoco>

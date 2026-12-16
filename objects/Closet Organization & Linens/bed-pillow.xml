@@ -1,0 +1,10 @@
+<mujoco model="bed-pillow">
+  <custom>
+    <text name="bed-pillow_visual" data="bed-pillow.glb"/>
+  </custom>
+  <worldbody>
+    <body name="bed-pillow">
+      <geom name="bed-pillow_col" type="box" pos="0 0 0.0715" size="0.358455 0.25228 0.0715"/>
+    </body>
+  </worldbody>
+</mujoco>

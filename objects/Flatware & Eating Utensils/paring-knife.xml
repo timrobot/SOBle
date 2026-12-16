@@ -1,0 +1,10 @@
+<mujoco model="paring-knife">
+  <custom>
+    <text name="paring-knife_visual" data="paring-knife.glb"/>
+  </custom>
+  <worldbody>
+    <body name="paring-knife">
+      <geom name="paring-knife_col" type="box" pos="0.093 0 0.0118" size="0.093 0.008 0.01"/>
+    </body>
+  </worldbody>
+</mujoco>

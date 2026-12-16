@@ -1,0 +1,10 @@
+<mujoco model="butter-knife">
+  <custom>
+    <text name="butter-knife_visual" data="butter-knife.glb"/>
+  </custom>
+  <worldbody>
+    <body name="butter-knife">
+      <geom name="butter-knife_col" type="box" pos="0.0865 0 0.004" size="0.0865 0.01 0.0026"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,10 @@
+<mujoco model="wide-tooth-comb">
+  <custom>
+    <text name="wide-tooth-comb_visual" data="wide-tooth-comb.glb"/>
+  </custom>
+  <worldbody>
+    <body name="wide-tooth-comb">
+      <geom name="wide-tooth-comb_col" type="box" pos="0 -0.021 0.003" size="0.09 0.029 0.003"/>
+    </body>
+  </worldbody>
+</mujoco>

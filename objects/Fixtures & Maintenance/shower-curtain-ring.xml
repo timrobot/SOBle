@@ -1,0 +1,10 @@
+<mujoco model="shower-curtain-ring">
+  <custom>
+    <text name="shower-curtain-ring_visual" data="shower-curtain-ring.glb"/>
+  </custom>
+  <worldbody>
+    <body name="shower-curtain-ring">
+      <geom name="shower-curtain-ring_col" type="cylinder" pos="0.000547 0 0.027339" quat="0.707107 -0.707107 0 0" size="0.02807 0.0025"/>
+    </body>
+  </worldbody>
+</mujoco>

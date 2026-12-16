@@ -1,0 +1,10 @@
+<mujoco model="steak-knife">
+  <custom>
+    <text name="steak-knife_visual" data="steak-knife.glb"/>
+  </custom>
+  <worldbody>
+    <body name="steak-knife">
+      <geom name="steak-knife_col" type="box" pos="0.113 0 0.011815" size="0.113 0.009 0.011165"/>
+    </body>
+  </worldbody>
+</mujoco>

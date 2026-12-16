@@ -1,0 +1,10 @@
+<mujoco model="mesh-bath-pouf">
+  <custom>
+    <text name="mesh-bath-pouf_visual" data="mesh-bath-pouf.glb"/>
+  </custom>
+  <worldbody>
+    <body name="mesh-bath-pouf">
+      <geom name="mesh-bath-pouf_col" type="sphere" pos="-0.000938 -0.000733 0.04819" size="0.063868"/>
+    </body>
+  </worldbody>
+</mujoco>

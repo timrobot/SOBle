@@ -1,0 +1,10 @@
+<mujoco model="hooded-sweatshirt">
+  <custom>
+    <text name="hooded-sweatshirt_visual" data="hooded-sweatshirt.glb"/>
+  </custom>
+  <worldbody>
+    <body name="hooded-sweatshirt">
+      <geom name="hooded-sweatshirt_col" type="box" pos="0 0.010622 0.4955" size="0.556425 0.148295 0.4955"/>
+    </body>
+  </worldbody>
+</mujoco>

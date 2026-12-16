@@ -1,0 +1,10 @@
+<mujoco model="water-pitcher">
+  <custom>
+    <text name="water-pitcher_visual" data="water-pitcher.glb"/>
+  </custom>
+  <worldbody>
+    <body name="water-pitcher">
+      <geom name="water-pitcher_col" type="box" pos="-0.011401 0 0.0965" size="0.096401 0.063 0.0965"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,10 @@
+<mujoco model="over-ear-headphones">
+  <custom>
+    <text name="over-ear-headphones_visual" data="over-ear-headphones.glb"/>
+  </custom>
+  <worldbody>
+    <body name="over-ear-headphones">
+      <geom name="over-ear-headphones_col" type="box" pos="0 0 0.115" size="0.11 0.044 0.115"/>
+    </body>
+  </worldbody>
+</mujoco>

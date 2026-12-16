@@ -1,0 +1,10 @@
+<mujoco model="nightstand">
+  <custom>
+    <text name="nightstand_visual" data="nightstand.glb"/>
+  </custom>
+  <worldbody>
+    <body name="nightstand">
+      <geom name="nightstand_col" type="box" pos="0 -0.0165 0.3" size="0.26 0.2165 0.3"/>
+    </body>
+  </worldbody>
+</mujoco>

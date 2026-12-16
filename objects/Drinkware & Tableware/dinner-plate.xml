@@ -1,0 +1,10 @@
+<mujoco model="dinner-plate">
+  <custom>
+    <text name="dinner-plate_visual" data="dinner-plate.glb"/>
+  </custom>
+  <worldbody>
+    <body name="dinner-plate">
+      <geom name="dinner-plate_col" type="cylinder" pos="0 0 0.0105" size="0.135 0.0105"/>
+    </body>
+  </worldbody>
+</mujoco>

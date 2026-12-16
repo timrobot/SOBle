@@ -1,0 +1,10 @@
+<mujoco model="paper-shredder">
+  <custom>
+    <text name="paper-shredder_visual" data="paper-shredder.glb"/>
+  </custom>
+  <worldbody>
+    <body name="paper-shredder">
+      <geom name="paper-shredder_col" type="box" pos="0 0 0.23" size="0.165 0.1075 0.23"/>
+    </body>
+  </worldbody>
+</mujoco>

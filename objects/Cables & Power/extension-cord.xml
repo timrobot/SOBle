@@ -1,0 +1,10 @@
+<mujoco model="extension-cord">
+  <custom>
+    <text name="extension-cord_visual" data="extension-cord.glb"/>
+  </custom>
+  <worldbody>
+    <body name="extension-cord">
+      <geom name="extension-cord_col" type="box" pos="0.453 0.0065 0.018" size="0.548 0.2065 0.018"/>
+    </body>
+  </worldbody>
+</mujoco>

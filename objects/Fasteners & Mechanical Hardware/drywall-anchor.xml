@@ -1,0 +1,10 @@
+<mujoco model="drywall-anchor">
+  <custom>
+    <text name="drywall-anchor_visual" data="drywall-anchor.glb"/>
+  </custom>
+  <worldbody>
+    <body name="drywall-anchor">
+      <geom name="drywall-anchor_col" type="cylinder" pos="0 0 0.02" size="0.0055 0.02"/>
+    </body>
+  </worldbody>
+</mujoco>

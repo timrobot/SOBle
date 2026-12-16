@@ -1,0 +1,10 @@
+<mujoco model="flat-bed-sheet">
+  <custom>
+    <text name="flat-bed-sheet_visual" data="flat-bed-sheet.glb"/>
+  </custom>
+  <worldbody>
+    <body name="flat-bed-sheet">
+      <geom name="flat-bed-sheet_col" type="box" pos="0 0 0.02622" size="1.3 1.2 0.02622"/>
+    </body>
+  </worldbody>
+</mujoco>

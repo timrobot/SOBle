@@ -1,0 +1,10 @@
+<mujoco model="loaf-pan">
+  <custom>
+    <text name="loaf-pan_visual" data="loaf-pan.glb"/>
+  </custom>
+  <worldbody>
+    <body name="loaf-pan">
+      <geom name="loaf-pan_col" type="box" pos="0 0 0.0365" size="0.1235 0.071 0.0365"/>
+    </body>
+  </worldbody>
+</mujoco>

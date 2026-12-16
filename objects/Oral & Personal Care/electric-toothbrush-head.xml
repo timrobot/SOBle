@@ -1,0 +1,10 @@
+<mujoco model="electric-toothbrush-head">
+  <custom>
+    <text name="electric-toothbrush-head_visual" data="electric-toothbrush-head.glb"/>
+  </custom>
+  <worldbody>
+    <body name="electric-toothbrush-head">
+      <geom name="electric-toothbrush-head_col" type="box" pos="0 -0.0053 0.0365" size="0.009 0.0125 0.0365"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,10 @@
+<mujoco model="flathead-screwdriver">
+  <custom>
+    <text name="flathead-screwdriver_visual" data="flathead-screwdriver.glb"/>
+  </custom>
+  <worldbody>
+    <body name="flathead-screwdriver">
+      <geom name="flathead-screwdriver_col" type="cylinder" pos="0.1125 0 0.017" quat="0.707107 0 0.707107 0" size="0.017 0.1125"/>
+    </body>
+  </worldbody>
+</mujoco>

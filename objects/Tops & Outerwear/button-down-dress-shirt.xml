@@ -1,0 +1,10 @@
+<mujoco model="button-down-dress-shirt">
+  <custom>
+    <text name="button-down-dress-shirt_visual" data="button-down-dress-shirt.glb"/>
+  </custom>
+  <worldbody>
+    <body name="button-down-dress-shirt">
+      <geom name="button-down-dress-shirt_col" type="box" pos="0 -0.003369 0.389" size="0.55042 0.10872 0.389"/>
+    </body>
+  </worldbody>
+</mujoco>

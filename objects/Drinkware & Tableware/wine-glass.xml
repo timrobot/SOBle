@@ -1,0 +1,10 @@
+<mujoco model="wine-glass">
+  <custom>
+    <text name="wine-glass_visual" data="wine-glass.glb"/>
+  </custom>
+  <worldbody>
+    <body name="wine-glass">
+      <geom name="wine-glass_col" type="cylinder" pos="0 0 0.1" size="0.045 0.1"/>
+    </body>
+  </worldbody>
+</mujoco>

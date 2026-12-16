@@ -1,0 +1,10 @@
+<mujoco model="soup-bowl">
+  <custom>
+    <text name="soup-bowl_visual" data="soup-bowl.glb"/>
+  </custom>
+  <worldbody>
+    <body name="soup-bowl">
+      <geom name="soup-bowl_col" type="cylinder" pos="0 0 0.0287" size="0.0932 0.0287"/>
+    </body>
+  </worldbody>
+</mujoco>

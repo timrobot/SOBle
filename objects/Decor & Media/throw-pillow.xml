@@ -1,0 +1,10 @@
+<mujoco model="throw-pillow">
+  <custom>
+    <text name="throw-pillow_visual" data="throw-pillow.glb"/>
+  </custom>
+  <worldbody>
+    <body name="throw-pillow">
+      <geom name="throw-pillow_col" type="box" pos="0 0 0.0775" size="0.225 0.225 0.0775"/>
+    </body>
+  </worldbody>
+</mujoco>

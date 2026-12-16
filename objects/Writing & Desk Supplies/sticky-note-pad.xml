@@ -1,0 +1,10 @@
+<mujoco model="sticky-note-pad">
+  <custom>
+    <text name="sticky-note-pad_visual" data="sticky-note-pad.glb"/>
+  </custom>
+  <worldbody>
+    <body name="sticky-note-pad">
+      <geom name="sticky-note-pad_col" type="box" pos="0 0 0.005" size="0.038 0.038 0.005"/>
+    </body>
+  </worldbody>
+</mujoco>

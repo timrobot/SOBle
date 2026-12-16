@@ -1,0 +1,10 @@
+<mujoco model="cup-plunger">
+  <custom>
+    <text name="cup-plunger_visual" data="cup-plunger.glb"/>
+  </custom>
+  <worldbody>
+    <body name="cup-plunger">
+      <geom name="cup-plunger_col" type="cylinder" pos="0 0 0.255" size="0.074 0.255"/>
+    </body>
+  </worldbody>
+</mujoco>

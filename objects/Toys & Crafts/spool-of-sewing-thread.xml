@@ -1,0 +1,10 @@
+<mujoco model="spool-of-sewing-thread">
+  <custom>
+    <text name="spool-of-sewing-thread_visual" data="spool-of-sewing-thread.glb"/>
+  </custom>
+  <worldbody>
+    <body name="spool-of-sewing-thread">
+      <geom name="spool-of-sewing-thread_col" type="cylinder" pos="0 0 0.0265" size="0.017 0.0265"/>
+    </body>
+  </worldbody>
+</mujoco>

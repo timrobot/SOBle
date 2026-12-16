@@ -1,0 +1,10 @@
+<mujoco model="oxford-dress-shoe">
+  <custom>
+    <text name="oxford-dress-shoe_visual" data="oxford-dress-shoe.glb"/>
+  </custom>
+  <worldbody>
+    <body name="oxford-dress-shoe">
+      <geom name="oxford-dress-shoe_col" type="box" pos="0.147 0 0.0453" size="0.147 0.0468 0.0453"/>
+    </body>
+  </worldbody>
+</mujoco>

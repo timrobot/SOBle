@@ -1,0 +1,10 @@
+<mujoco model="electric-kettle">
+  <custom>
+    <text name="electric-kettle_visual" data="electric-kettle.glb"/>
+  </custom>
+  <worldbody>
+    <body name="electric-kettle">
+      <geom name="electric-kettle_col" type="box" pos="-0.003944 0 0.1025" size="0.134944 0.089 0.1025"/>
+    </body>
+  </worldbody>
+</mujoco>

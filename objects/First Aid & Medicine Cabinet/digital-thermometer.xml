@@ -1,0 +1,10 @@
+<mujoco model="digital-thermometer">
+  <custom>
+    <text name="digital-thermometer_visual" data="digital-thermometer.glb"/>
+  </custom>
+  <worldbody>
+    <body name="digital-thermometer">
+      <geom name="digital-thermometer_col" type="box" pos="0.066 0 0.006" size="0.066 0.0095 0.006"/>
+    </body>
+  </worldbody>
+</mujoco>

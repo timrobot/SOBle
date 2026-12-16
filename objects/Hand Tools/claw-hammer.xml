@@ -1,0 +1,10 @@
+<mujoco model="claw-hammer">
+  <custom>
+    <text name="claw-hammer_visual" data="claw-hammer.glb"/>
+  </custom>
+  <worldbody>
+    <body name="claw-hammer">
+      <geom name="claw-hammer_col" type="box" pos="0.1675 0.018 0.018" size="0.1675 0.068 0.018"/>
+    </body>
+  </worldbody>
+</mujoco>

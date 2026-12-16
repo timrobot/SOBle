@@ -1,0 +1,10 @@
+<mujoco model="retractable-tape-measure">
+  <custom>
+    <text name="retractable-tape-measure_visual" data="retractable-tape-measure.glb"/>
+  </custom>
+  <worldbody>
+    <body name="retractable-tape-measure">
+      <geom name="retractable-tape-measure_col" type="box" pos="0.19 0 0.021" size="0.19 0.04 0.021"/>
+    </body>
+  </worldbody>
+</mujoco>

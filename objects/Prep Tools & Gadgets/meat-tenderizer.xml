@@ -1,0 +1,10 @@
+<mujoco model="meat-tenderizer">
+  <custom>
+    <text name="meat-tenderizer_visual" data="meat-tenderizer.glb"/>
+  </custom>
+  <worldbody>
+    <body name="meat-tenderizer">
+      <geom name="meat-tenderizer_col" type="box" pos="0.1355 0 0.023" size="0.1355 0.029 0.023"/>
+    </body>
+  </worldbody>
+</mujoco>

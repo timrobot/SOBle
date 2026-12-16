@@ -1,0 +1,10 @@
+<mujoco model="wirebound-spiral-notebook">
+  <custom>
+    <text name="wirebound-spiral-notebook_visual" data="wirebound-spiral-notebook.glb"/>
+  </custom>
+  <worldbody>
+    <body name="wirebound-spiral-notebook">
+      <geom name="wirebound-spiral-notebook_col" type="box" pos="-0.00235 0 0.0107" size="0.10235 0.135 0.0107"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,10 @@
+<mujoco model="tv-remote-control">
+  <custom>
+    <text name="tv-remote-control_visual" data="tv-remote-control.glb"/>
+  </custom>
+  <worldbody>
+    <body name="tv-remote-control">
+      <geom name="tv-remote-control_col" type="box" pos="0 0 0.0115" size="0.024 0.0925 0.0115"/>
+    </body>
+  </worldbody>
+</mujoco>

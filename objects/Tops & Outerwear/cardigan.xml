@@ -1,0 +1,10 @@
+<mujoco model="cardigan">
+  <custom>
+    <text name="cardigan_visual" data="cardigan.glb"/>
+  </custom>
+  <worldbody>
+    <body name="cardigan">
+      <geom name="cardigan_col" type="box" pos="0 -0.003288 0.365" size="0.544225 0.115557 0.365"/>
+    </body>
+  </worldbody>
+</mujoco>

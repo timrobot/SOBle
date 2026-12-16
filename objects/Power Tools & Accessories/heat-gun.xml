@@ -1,0 +1,10 @@
+<mujoco model="heat-gun">
+  <custom>
+    <text name="heat-gun_visual" data="heat-gun.glb"/>
+  </custom>
+  <worldbody>
+    <body name="heat-gun">
+      <geom name="heat-gun_col" type="box" pos="0.0675 0 0.1055" size="0.1275 0.041 0.1055"/>
+    </body>
+  </worldbody>
+</mujoco>

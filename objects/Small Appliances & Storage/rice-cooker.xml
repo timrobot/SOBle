@@ -1,0 +1,10 @@
+<mujoco model="rice-cooker">
+  <custom>
+    <text name="rice-cooker_visual" data="rice-cooker.glb"/>
+  </custom>
+  <worldbody>
+    <body name="rice-cooker">
+      <geom name="rice-cooker_col" type="cylinder" pos="0 0.000186 0.132" size="0.155809 0.132"/>
+    </body>
+  </worldbody>
+</mujoco>

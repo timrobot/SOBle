@@ -1,0 +1,10 @@
+<mujoco model="pill-blister-pack">
+  <custom>
+    <text name="pill-blister-pack_visual" data="pill-blister-pack.glb"/>
+  </custom>
+  <worldbody>
+    <body name="pill-blister-pack">
+      <geom name="pill-blister-pack_col" type="box" pos="0 0 0.004" size="0.055 0.024 0.004"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,10 @@
+<mujoco model="splatter-screen">
+  <custom>
+    <text name="splatter-screen_visual" data="splatter-screen.glb"/>
+  </custom>
+  <worldbody>
+    <body name="splatter-screen">
+      <geom name="splatter-screen_col" type="box" pos="0.0925 0 0.01275" size="0.2375 0.145 0.01275"/>
+    </body>
+  </worldbody>
+</mujoco>

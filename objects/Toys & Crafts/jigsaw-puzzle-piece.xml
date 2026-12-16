@@ -1,0 +1,10 @@
+<mujoco model="jigsaw-puzzle-piece">
+  <custom>
+    <text name="jigsaw-puzzle-piece_visual" data="jigsaw-puzzle-piece.glb"/>
+  </custom>
+  <worldbody>
+    <body name="jigsaw-puzzle-piece">
+      <geom name="jigsaw-puzzle-piece_col" type="box" pos="0.0035 0.0035 0.001" size="0.0185 0.0185 0.001"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,10 @@
+<mujoco model="ice-cream-scoop">
+  <custom>
+    <text name="ice-cream-scoop_visual" data="ice-cream-scoop.glb"/>
+  </custom>
+  <worldbody>
+    <body name="ice-cream-scoop">
+      <geom name="ice-cream-scoop_col" type="box" pos="0.111492 0 0.018007" size="0.111492 0.028485 0.017993"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,10 @@
+<mujoco model="waiters-corkscrew">
+  <custom>
+    <text name="waiters-corkscrew_visual" data="waiters-corkscrew.glb"/>
+  </custom>
+  <worldbody>
+    <body name="waiters-corkscrew">
+      <geom name="waiters-corkscrew_col" type="box" pos="0.096 0 0.0395" size="0.096 0.0125 0.0395"/>
+    </body>
+  </worldbody>
+</mujoco>

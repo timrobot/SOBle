@@ -1,0 +1,10 @@
+<mujoco model="ergonomic-office-chair">
+  <custom>
+    <text name="ergonomic-office-chair_visual" data="ergonomic-office-chair.glb"/>
+  </custom>
+  <worldbody>
+    <body name="ergonomic-office-chair">
+      <geom name="ergonomic-office-chair_col" type="box" pos="0 0.03008 0.585" size="0.321583 0.31492 0.585"/>
+    </body>
+  </worldbody>
+</mujoco>

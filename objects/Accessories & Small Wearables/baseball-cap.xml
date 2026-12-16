@@ -1,0 +1,10 @@
+<mujoco model="baseball-cap">
+  <custom>
+    <text name="baseball-cap_visual" data="baseball-cap.glb"/>
+  </custom>
+  <worldbody>
+    <body name="baseball-cap">
+      <geom name="baseball-cap_col" type="box" pos="0.046838 0 0.0701" size="0.146862 0.08585 0.0701"/>
+    </body>
+  </worldbody>
+</mujoco>

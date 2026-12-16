@@ -1,0 +1,10 @@
+<mujoco model="detachable-tool-battery-pack">
+  <custom>
+    <text name="detachable-tool-battery-pack_visual" data="detachable-tool-battery-pack.glb"/>
+  </custom>
+  <worldbody>
+    <body name="detachable-tool-battery-pack">
+      <geom name="detachable-tool-battery-pack_col" type="box" pos="0 0 0.0345" size="0.0575 0.039 0.0345"/>
+    </body>
+  </worldbody>
+</mujoco>

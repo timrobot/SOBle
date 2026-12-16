@@ -1,0 +1,10 @@
+<mujoco model="all-weather-car-floor-mat">
+  <custom>
+    <text name="all-weather-car-floor-mat_visual" data="all-weather-car-floor-mat.glb"/>
+  </custom>
+  <worldbody>
+    <body name="all-weather-car-floor-mat">
+      <geom name="all-weather-car-floor-mat_col" type="box" pos="0 0 0.014" size="0.255 0.355 0.014"/>
+    </body>
+  </worldbody>
+</mujoco>

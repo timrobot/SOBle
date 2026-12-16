@@ -1,0 +1,10 @@
+<mujoco model="plastic-zip-tie">
+  <custom>
+    <text name="plastic-zip-tie_visual" data="plastic-zip-tie.glb"/>
+  </custom>
+  <worldbody>
+    <body name="plastic-zip-tie">
+      <geom name="plastic-zip-tie_col" type="box" pos="0.1025 0 0.003" size="0.1025 0.004 0.003"/>
+    </body>
+  </worldbody>
+</mujoco>

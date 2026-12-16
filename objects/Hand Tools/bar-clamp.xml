@@ -1,0 +1,10 @@
+<mujoco model="bar-clamp">
+  <custom>
+    <text name="bar-clamp_visual" data="bar-clamp.glb"/>
+  </custom>
+  <worldbody>
+    <body name="bar-clamp">
+      <geom name="bar-clamp_col" type="box" pos="0.2325 0.075 0.016" size="0.2325 0.075 0.016"/>
+    </body>
+  </worldbody>
+</mujoco>

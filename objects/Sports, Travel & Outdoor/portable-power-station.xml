@@ -1,0 +1,10 @@
+<mujoco model="portable-power-station">
+  <custom>
+    <text name="portable-power-station_visual" data="portable-power-station.glb"/>
+  </custom>
+  <worldbody>
+    <body name="portable-power-station">
+      <geom name="portable-power-station_col" type="box" pos="0 0 0.156" size="0.18 0.12 0.156"/>
+    </body>
+  </worldbody>
+</mujoco>

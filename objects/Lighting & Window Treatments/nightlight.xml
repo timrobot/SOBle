@@ -1,0 +1,10 @@
+<mujoco model="nightlight">
+  <custom>
+    <text name="nightlight_visual" data="nightlight.glb"/>
+  </custom>
+  <worldbody>
+    <body name="nightlight">
+      <geom name="nightlight_col" type="box" pos="0 0.011 0.0435" size="0.027 0.0315 0.0435"/>
+    </body>
+  </worldbody>
+</mujoco>

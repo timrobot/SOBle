@@ -1,0 +1,10 @@
+<mujoco model="stockpot">
+  <custom>
+    <text name="stockpot_visual" data="stockpot.glb"/>
+  </custom>
+  <worldbody>
+    <body name="stockpot">
+      <geom name="stockpot_col" type="box" pos="0 0 0.101" size="0.17005 0.122 0.101"/>
+    </body>
+  </worldbody>
+</mujoco>

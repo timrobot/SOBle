@@ -1,0 +1,10 @@
+<mujoco model="toothpaste-tube">
+  <custom>
+    <text name="toothpaste-tube_visual" data="toothpaste-tube.glb"/>
+  </custom>
+  <worldbody>
+    <body name="toothpaste-tube">
+      <geom name="toothpaste-tube_col" type="box" pos="0 0 0.09" size="0.024 0.015 0.09"/>
+    </body>
+  </worldbody>
+</mujoco>

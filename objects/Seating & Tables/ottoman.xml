@@ -1,0 +1,10 @@
+<mujoco model="ottoman">
+  <custom>
+    <text name="ottoman_visual" data="ottoman.glb"/>
+  </custom>
+  <worldbody>
+    <body name="ottoman">
+      <geom name="ottoman_col" type="box" pos="0 0 0.215" size="0.38 0.275 0.215"/>
+    </body>
+  </worldbody>
+</mujoco>

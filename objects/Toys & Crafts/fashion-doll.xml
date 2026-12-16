@@ -1,0 +1,10 @@
+<mujoco model="fashion-doll">
+  <custom>
+    <text name="fashion-doll_visual" data="fashion-doll.glb"/>
+  </custom>
+  <worldbody>
+    <body name="fashion-doll">
+      <geom name="fashion-doll_col" type="box" pos="0 0.002966 0.144974" size="0.042583 0.022958 0.144974"/>
+    </body>
+  </worldbody>
+</mujoco>

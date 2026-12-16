@@ -1,0 +1,10 @@
+<mujoco model="pet-chest-harness">
+  <custom>
+    <text name="pet-chest-harness_visual" data="pet-chest-harness.glb"/>
+  </custom>
+  <worldbody>
+    <body name="pet-chest-harness">
+      <geom name="pet-chest-harness_col" type="box" pos="0 0 0.121" size="0.1025 0.09 0.121"/>
+    </body>
+  </worldbody>
+</mujoco>

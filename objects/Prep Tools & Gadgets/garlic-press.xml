@@ -1,0 +1,10 @@
+<mujoco model="garlic-press">
+  <custom>
+    <text name="garlic-press_visual" data="garlic-press.glb"/>
+  </custom>
+  <worldbody>
+    <body name="garlic-press">
+      <geom name="garlic-press_col" type="box" pos="0.0865 0 0.0195" size="0.0865 0.019 0.0195"/>
+    </body>
+  </worldbody>
+</mujoco>

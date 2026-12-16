@@ -1,0 +1,10 @@
+<mujoco model="split-key-ring">
+  <custom>
+    <text name="split-key-ring_visual" data="split-key-ring.glb"/>
+  </custom>
+  <worldbody>
+    <body name="split-key-ring">
+      <geom name="split-key-ring_col" type="cylinder" pos="0 0 0.00185" size="0.015 0.00185"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,10 @@
+<mujoco model="meat-cleaver">
+  <custom>
+    <text name="meat-cleaver_visual" data="meat-cleaver.glb"/>
+  </custom>
+  <worldbody>
+    <body name="meat-cleaver">
+      <geom name="meat-cleaver_col" type="box" pos="0.15 0 0.042" size="0.15 0.0115 0.04"/>
+    </body>
+  </worldbody>
+</mujoco>

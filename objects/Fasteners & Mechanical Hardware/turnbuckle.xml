@@ -1,0 +1,10 @@
+<mujoco model="turnbuckle">
+  <custom>
+    <text name="turnbuckle_visual" data="turnbuckle.glb"/>
+  </custom>
+  <worldbody>
+    <body name="turnbuckle">
+      <geom name="turnbuckle_col" type="box" pos="0 0 0.096" size="0.014 0.006 0.096"/>
+    </body>
+  </worldbody>
+</mujoco>

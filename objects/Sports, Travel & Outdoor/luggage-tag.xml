@@ -1,0 +1,10 @@
+<mujoco model="luggage-tag">
+  <custom>
+    <text name="luggage-tag_visual" data="luggage-tag.glb"/>
+  </custom>
+  <worldbody>
+    <body name="luggage-tag">
+      <geom name="luggage-tag_col" type="box" pos="0.087 0 0.0035" size="0.087 0.0325 0.0035"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,10 @@
+<mujoco model="protractor">
+  <custom>
+    <text name="protractor_visual" data="protractor.glb"/>
+  </custom>
+  <worldbody>
+    <body name="protractor">
+      <geom name="protractor_col" type="box" pos="0 0.0325 0.001" size="0.075 0.0425 0.001"/>
+    </body>
+  </worldbody>
+</mujoco>

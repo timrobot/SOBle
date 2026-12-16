@@ -1,0 +1,10 @@
+<mujoco model="extension-ladder">
+  <custom>
+    <text name="extension-ladder_visual" data="extension-ladder.glb"/>
+  </custom>
+  <worldbody>
+    <body name="extension-ladder">
+      <geom name="extension-ladder_col" type="box" pos="0 0.04 2.29" size="0.23 0.0725 2.29"/>
+    </body>
+  </worldbody>
+</mujoco>

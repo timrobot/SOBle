@@ -1,0 +1,10 @@
+<mujoco model="cartridge-razor">
+  <custom>
+    <text name="cartridge-razor_visual" data="cartridge-razor.glb"/>
+  </custom>
+  <worldbody>
+    <body name="cartridge-razor">
+      <geom name="cartridge-razor_col" type="box" pos="0.0725 0 0.011" size="0.0725 0.0215 0.011"/>
+    </body>
+  </worldbody>
+</mujoco>

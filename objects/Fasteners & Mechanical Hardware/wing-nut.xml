@@ -1,0 +1,10 @@
+<mujoco model="wing-nut">
+  <custom>
+    <text name="wing-nut_visual" data="wing-nut.glb"/>
+  </custom>
+  <worldbody>
+    <body name="wing-nut">
+      <geom name="wing-nut_col" type="box" pos="0 0 0.009" size="0.018 0.007 0.009"/>
+    </body>
+  </worldbody>
+</mujoco>

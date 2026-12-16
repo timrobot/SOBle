@@ -1,0 +1,10 @@
+<mujoco model="bench">
+  <custom>
+    <text name="bench_visual" data="bench.glb"/>
+  </custom>
+  <worldbody>
+    <body name="bench">
+      <geom name="bench_col" type="box" pos="0 0 0.225" size="0.725 0.195 0.225"/>
+    </body>
+  </worldbody>
+</mujoco>

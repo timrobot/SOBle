@@ -1,0 +1,10 @@
+<mujoco model="loafer">
+  <custom>
+    <text name="loafer_visual" data="loafer.glb"/>
+  </custom>
+  <worldbody>
+    <body name="loafer">
+      <geom name="loafer_col" type="box" pos="0.1435 0 0.041795" size="0.1435 0.0486 0.041795"/>
+    </body>
+  </worldbody>
+</mujoco>

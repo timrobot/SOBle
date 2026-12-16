@@ -1,0 +1,10 @@
+<mujoco model="bookshelf">
+  <custom>
+    <text name="bookshelf_visual" data="bookshelf.glb"/>
+  </custom>
+  <worldbody>
+    <body name="bookshelf">
+      <geom name="bookshelf_col" type="box" pos="0 0 0.95" size="0.45 0.16 0.95"/>
+    </body>
+  </worldbody>
+</mujoco>

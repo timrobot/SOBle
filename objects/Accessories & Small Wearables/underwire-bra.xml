@@ -1,0 +1,10 @@
+<mujoco model="underwire-bra">
+  <custom>
+    <text name="underwire-bra_visual" data="underwire-bra.glb"/>
+  </custom>
+  <worldbody>
+    <body name="underwire-bra">
+      <geom name="underwire-bra_col" type="box" pos="0 -0.003833 0.094217" size="0.1538 0.073133 0.094173"/>
+    </body>
+  </worldbody>
+</mujoco>

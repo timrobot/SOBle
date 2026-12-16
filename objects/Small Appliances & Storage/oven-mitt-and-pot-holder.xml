@@ -1,0 +1,10 @@
+<mujoco model="oven-mitt-and-pot-holder">
+  <custom>
+    <text name="oven-mitt-and-pot-holder_visual" data="oven-mitt-and-pot-holder.glb"/>
+  </custom>
+  <worldbody>
+    <body name="oven-mitt-and-pot-holder">
+      <geom name="oven-mitt-and-pot-holder_col" type="box" pos="0.135 0.155 0.012" size="0.21 0.155 0.012"/>
+    </body>
+  </worldbody>
+</mujoco>

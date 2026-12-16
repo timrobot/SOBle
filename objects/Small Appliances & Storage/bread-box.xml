@@ -1,0 +1,10 @@
+<mujoco model="bread-box">
+  <custom>
+    <text name="bread-box_visual" data="bread-box.glb"/>
+  </custom>
+  <worldbody>
+    <body name="bread-box">
+      <geom name="bread-box_col" type="box" pos="0 -0.004 0.1115" size="0.206 0.136 0.1115"/>
+    </body>
+  </worldbody>
+</mujoco>

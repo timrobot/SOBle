@@ -1,0 +1,10 @@
+<mujoco model="colored-pencil">
+  <custom>
+    <text name="colored-pencil_visual" data="colored-pencil.glb"/>
+  </custom>
+  <worldbody>
+    <body name="colored-pencil">
+      <geom name="colored-pencil_col" type="box" pos="0 0 0.0875" size="0.004041 0.0035 0.0875"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,10 @@
+<mujoco model="pop-up-canopy-tent">
+  <custom>
+    <text name="pop-up-canopy-tent_visual" data="pop-up-canopy-tent.glb"/>
+  </custom>
+  <worldbody>
+    <body name="pop-up-canopy-tent">
+      <geom name="pop-up-canopy-tent_col" type="box" pos="0 0 1.59" size="1.5 1.5 1.59"/>
+    </body>
+  </worldbody>
+</mujoco>

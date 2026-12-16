@@ -1,0 +1,10 @@
+<mujoco model="pizza-cutter">
+  <custom>
+    <text name="pizza-cutter_visual" data="pizza-cutter.glb"/>
+  </custom>
+  <worldbody>
+    <body name="pizza-cutter">
+      <geom name="pizza-cutter_col" type="box" pos="0.1085 0 0.04" size="0.1085 0.015 0.04"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,10 @@
+<mujoco model="lint-roller">
+  <custom>
+    <text name="lint-roller_visual" data="lint-roller.glb"/>
+  </custom>
+  <worldbody>
+    <body name="lint-roller">
+      <geom name="lint-roller_col" type="box" pos="0.024505 0 0.10295" size="0.084495 0.03 0.10294"/>
+    </body>
+  </worldbody>
+</mujoco>

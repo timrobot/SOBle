@@ -1,0 +1,10 @@
+<mujoco model="broadband-modem">
+  <custom>
+    <text name="broadband-modem_visual" data="broadband-modem.glb"/>
+  </custom>
+  <worldbody>
+    <body name="broadband-modem">
+      <geom name="broadband-modem_col" type="box" pos="0 0 0.105" size="0.038 0.0725 0.105"/>
+    </body>
+  </worldbody>
+</mujoco>

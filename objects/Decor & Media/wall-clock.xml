@@ -1,0 +1,10 @@
+<mujoco model="wall-clock">
+  <custom>
+    <text name="wall-clock_visual" data="wall-clock.glb"/>
+  </custom>
+  <worldbody>
+    <body name="wall-clock">
+      <geom name="wall-clock_col" type="cylinder" pos="0 -0.022 0.155" quat="0.707107 -0.707107 0 0" size="0.155001 0.022"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,10 @@
+<mujoco model="screwdriver-bit">
+  <custom>
+    <text name="screwdriver-bit_visual" data="screwdriver-bit.glb"/>
+  </custom>
+  <worldbody>
+    <body name="screwdriver-bit">
+      <geom name="screwdriver-bit_col" type="box" pos="0 0 0.025" size="0.003666 0.003175 0.025"/>
+    </body>
+  </worldbody>
+</mujoco>

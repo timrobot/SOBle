@@ -1,0 +1,10 @@
+<mujoco model="swimsuit">
+  <custom>
+    <text name="swimsuit_visual" data="swimsuit.glb"/>
+  </custom>
+  <worldbody>
+    <body name="swimsuit">
+      <geom name="swimsuit_col" type="box" pos="0 0 0.2885" size="0.194 0.10492 0.2885"/>
+    </body>
+  </worldbody>
+</mujoco>

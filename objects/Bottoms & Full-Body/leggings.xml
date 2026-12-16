@@ -1,0 +1,10 @@
+<mujoco model="leggings">
+  <custom>
+    <text name="leggings_visual" data="leggings.glb"/>
+  </custom>
+  <worldbody>
+    <body name="leggings">
+      <geom name="leggings_col" type="box" pos="0 0 0.48" size="0.21 0.111 0.48"/>
+    </body>
+  </worldbody>
+</mujoco>

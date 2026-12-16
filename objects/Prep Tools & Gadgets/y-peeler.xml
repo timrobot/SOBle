@@ -1,0 +1,10 @@
+<mujoco model="y-peeler">
+  <custom>
+    <text name="y-peeler_visual" data="y-peeler.glb"/>
+  </custom>
+  <worldbody>
+    <body name="y-peeler">
+      <geom name="y-peeler_col" type="box" pos="0.0755 0 0.008" size="0.0755 0.0327 0.007983"/>
+    </body>
+  </worldbody>
+</mujoco>

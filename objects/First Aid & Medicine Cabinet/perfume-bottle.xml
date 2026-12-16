@@ -1,0 +1,10 @@
+<mujoco model="perfume-bottle">
+  <custom>
+    <text name="perfume-bottle_visual" data="perfume-bottle.glb"/>
+  </custom>
+  <worldbody>
+    <body name="perfume-bottle">
+      <geom name="perfume-bottle_col" type="box" pos="0 0 0.048" size="0.032 0.017 0.048"/>
+    </body>
+  </worldbody>
+</mujoco>

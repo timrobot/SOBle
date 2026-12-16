@@ -1,0 +1,10 @@
+<mujoco model="smartphone">
+  <custom>
+    <text name="smartphone_visual" data="smartphone.glb"/>
+  </custom>
+  <worldbody>
+    <body name="smartphone">
+      <geom name="smartphone_col" type="box" pos="0 0 0.005225" size="0.037 0.076 0.005225"/>
+    </body>
+  </worldbody>
+</mujoco>
