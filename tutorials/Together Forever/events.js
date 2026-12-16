@@ -12,12 +12,6 @@ function feetInches(inches) {
 
 const isNear = (a, b, tolerance) => Number.isFinite(a) && Math.abs(a - b) < tolerance
 
-function part(document, name) {
-  return document?.instances.find((instance) =>
-    instance.id === name || instance.name?.toLowerCase().replace(/ <\d+>$/, '').replaceAll(' ', '_') === name,
-  )
-}
-
 function cylinders(document) {
   return (document?.instances || []).filter((instance) =>
     instance.kind === 'cylinder' && !instance.fixed && !instance.draft,
@@ -154,22 +148,28 @@ export function poseShield() {
   }
 }
 
-/** A shield in the outline, held to the forearm by an accepted Fastened mate. */
+/**
+ * A shield in the outline, held to the knight by an accepted Fastened mate.
+ * The braced arm stands behind the shield, so whichever knight part the
+ * player picks there (the forearm, a vambrace band, the hand, the elbow...)
+ * counts: the outline already says where the shield is.
+ */
 export function shieldIsFastened(document, device = 'desktop') {
-  const forearm = part(document, 'left_forearm')
-  if (!forearm) return false
+  // The knight's parts are the scene's fixed solids (Ground is no solid).
+  const knight = new Set((document?.instances || [])
+    .filter((instance) => instance.fixed && instance.kind !== 'ground' && instance.kind !== 'plane').map(({ id }) => id))
   return posedShields(document, device).some((shield) => document.mates.some((mate) => {
     if (mate.type !== 'fastened' || mate.draft || mate.valid !== true) return false
     const parts = (mate.connectors || []).map((connector) => connectorPart(document, connector))
-    return parts.includes(forearm.id) && parts.includes(shield.id)
+    return parts.includes(shield.id) && parts.some((id) => knight.has(id))
   }))
 }
 
 export function fastenShield() {
   return {
     message: {
-      desktop: 'A **Fastened mate** holds two parts together. Click **Fastened** in the toolbar, click the **raised gold forearm**, then the **shield**. Fastened keeps them where they stand, so click the checkmark.',
-      mobile: 'A **Fastened mate** holds two parts together. Tap **Fastened** (in **Mates**), tap the **raised gold forearm**, then the **shield**. Fastened keeps them where they stand, so tap the checkmark.',
+      desktop: 'A **Fastened mate** holds two parts together. Click **Fastened** in the toolbar, click the knight’s **raised arm** (it’s behind the shield, so orbit to the side to reach it), then the **shield**. Fastened keeps them where they stand, so click the checkmark.',
+      mobile: 'A **Fastened mate** holds two parts together. Tap **Fastened** (in **Mates**), tap the knight’s **raised arm** (it’s behind the shield, so orbit to the side to reach it), then the **shield**. Fastened keeps them where they stand, so tap the checkmark.',
     },
     options: {
       next: 'finished',
