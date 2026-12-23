@@ -1,6 +1,10 @@
 /** The green pad (scene.xml `green_pad`): its center and half size, in meters. */
 const PAD = { x: 1.4, y: 0.9, half: 0.2 }
 
+// The outline: the rover (scene.xml `robot`, wheels included) parked over the
+// pad's center. Any heading counts, as long as its center is over the pad.
+const roverOutline = { x: PAD.x, y: PAD.y, z: 0.048, sx: 0.24, sy: 0.215, sz: 0.095 }
+
 /** True when the rover's center is over the green pad. */
 export function onGreenPad(scene) {
   const position = scene?.follower?.position('robot')
@@ -24,24 +28,24 @@ export function drive() {
 * up and down drive forward and back
 * left and right turn on the spot
 
-Park with the middle of the rover over the green pad.`,
+Park the rover in the **green outline** on the pad. Any direction counts.`,
       mobile: `Drive with the **joystick** in the lower left:
 
 * push up or down to drive forward or back
 * push left or right to turn on the spot
 
-Park with the middle of the rover over the green pad.`,
+Park the rover in the **green outline** on the pad. Any direction counts.`,
     },
     options: {
       next: 'parked',
-      highlight_sphere: { x: PAD.x, y: PAD.y, z: 0, radius: PAD.half },
+      highlight_outline: roverOutline,
       on: onGreenPad,
     },
   }
 }
 
-const parkedSummary = `## Parked!
-The tank drive skill turned the joystick into a speed for each wheel: the same on both to go straight, opposite to turn.
+const parkedSummary = `## Congratulations!
+You parked the rover on the green pad. The tank drive skill turned the joystick into a speed for each wheel: the same on both to go straight, opposite to turn.
 
 The rover’s only sensor is an **IMU**, which reports which way the chassis is facing. Next, in **Is the cake a lie?**, you’ll drive a real robot the same way.`
 
@@ -50,10 +54,10 @@ export function parked() {
     message: {
       desktop: `${parkedSummary}
 
-Click the **Plugboard icon** in the upper-left corner to exit, then choose **Tutorials**.`,
+Click the **Plugboard icon** in the upper-left corner to exit, then choose **Tutorials** to try another lesson.`,
       mobile: `${parkedSummary}
 
-Tap the **Plugboard icon** in the upper-left corner to exit, then choose **Tutorials**.`,
+Tap the **Plugboard icon** in the upper-left corner to exit, then choose **Tutorials** to try another lesson.`,
     },
     options: null,
   }

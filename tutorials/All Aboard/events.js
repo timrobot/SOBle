@@ -55,7 +55,7 @@ const trackSettings = `Check **Move**, enter **${feetInches(inches(guideOffset))
 export function makeTrackConnector() {
   return {
     message: {
-      desktop: `Click **Create Mate**, then click the center of the gold plate’s **top face** between the rails (**+Z center**). ${trackSettings} Click the checkmark.`,
+      desktop: `Click **Create Mate** in the toolbar, then click the center of the gold plate’s **top face** between the rails (**+Z center**). ${trackSettings} Click the checkmark.`,
       mobile: `Tap **Create Mate** (in **Mates**), then tap the center of the gold plate’s **top face** between the rails (**+Z center**). ${trackSettings} Tap the checkmark.`,
     },
     options: {
@@ -102,7 +102,7 @@ export function setLimits() {
       mobile: `Check **Limits** in the Slider dialog, enter **${feetInches(-inches(travel))}** in **Min** and **${feetInches(inches(travel))}** in **Max**, then tap the checkmark. Already saved it? Reopen it from **Mate features**.`,
     },
     options: {
-      next: 'driveTrain',
+      next: 'driveForward',
       on: { type: 'documentChanged', where: ({ document }) => Boolean(findSlider(document, true)) },
     },
   }
@@ -124,29 +124,41 @@ function isTrainPart(document, entityId) {
   return false
 }
 
-export function driveTrain() {
-  const stops = new Set()
-  let sliderId
+// The outline: the engine (every part in assembly.json) standing at a stop.
+// Its bounds run 1.32 m along the track, centered 0.53 m behind the coupler
+// plate, which the Slider stops at x = ±travel.
+const engineBehindCoupler = 0.53
+const engineOutline = (stop) => ({ x: stop - engineBehindCoupler, y: 0, z: 0.438, sx: 1.32, sy: 0.53, sz: 0.677 })
+const stopTolerance = 0.0254 // a train within an inch of a stop has reached it
+
+/** A step that waits for a drag of any train part to bring the coupler plate to `stop` (meters along X). */
+function driveTo(stop, message, next) {
   return {
-    message: 'Zoom out until you see both red markers. Drag the **train** along the rails until it stops, then drag it the other way to the second stop.',
+    message,
     options: {
-      next: 'finished',
+      next,
+      highlight_outline: engineOutline(stop),
       on: {
         type: 'documentChanged',
         where: ({ document, transform }) => {
-          const slider = findSlider(document, true)
-          if (slider?.id !== sliderId) {
-            sliderId = slider?.id
-            stops.clear()
-          }
-          if (!slider || transform?.type !== 'translate' || !isTrainPart(document, transform.entityId)) return false
+          if (!findSlider(document, true) || transform?.type !== 'translate' || !isTrainPart(document, transform.entityId)) return false
           const position = document.poses?.find(({ id }) => id === trainCouplerId)?.pos?.[0]
-          if (closeTo(Math.abs(position), travel, 0.005)) stops.add(Math.sign(position))
-          return stops.size === 2
+          return closeTo(position, stop, stopTolerance)
         },
       },
     },
   }
+}
+
+export function driveForward() {
+  return driveTo(travel, {
+    desktop: 'Scroll down to zoom out until you see the red marker ahead of the engine. Drag the **train** with the **left mouse button** along the rails into the **green outline**. The Slider’s limit stops it there.',
+    mobile: 'Pinch to zoom out until you see the red marker ahead of the engine. Drag the **train** with **one finger** along the rails into the **green outline**. The Slider’s limit stops it there.',
+  }, 'driveBack')
+}
+
+export function driveBack() {
+  return driveTo(-travel, 'First stop! Now drag the train the other way, all the way back into the green outline at the other red marker.', 'finished')
 }
 
 export function finished() {

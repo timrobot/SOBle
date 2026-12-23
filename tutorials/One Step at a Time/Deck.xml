@@ -1,0 +1,27 @@
+<mujoco model="deck">
+  <asset>
+    <material name="deck_timber" rgba="0.42 0.30 0.21 1"/>
+    <material name="deck_boards" rgba="0.66 0.49 0.33 1"/>
+    <material name="deck_rail" rgba="0.31 0.49 0.53 1"/>
+    <material name="telescope_brass" rgba="0.80 0.62 0.25 1"/>
+  </asset>
+  <worldbody>
+    <geom name="deck" type="box" pos="0 1.5748 1.1684" size="0.762 0.5588 0.0508" material="deck_boards"/>
+    <geom name="left_front_leg" type="box" pos="-0.6858 1.0922 0.5588" size="0.0762 0.0762 0.5588" material="deck_timber"/>
+    <geom name="left_front_newel" type="box" pos="-0.6858 1.0922 1.651" size="0.0508 0.0508 0.4318" material="deck_timber"/>
+    <geom name="left_back_leg" type="box" pos="-0.6858 2.0574 0.5588" size="0.0762 0.0762 0.5588" material="deck_timber"/>
+    <geom name="left_back_newel" type="box" pos="-0.6858 2.0574 1.651" size="0.0508 0.0508 0.4318" material="deck_timber"/>
+    <geom name="left_rail" type="box" pos="-0.6858 1.5748 2.032" size="0.0508 0.4318 0.0381" material="deck_rail"/>
+    <geom name="left_mid_rail" type="box" pos="-0.6858 1.5748 1.6256" size="0.0254 0.4318 0.0381" material="deck_rail"/>
+    <geom name="right_front_leg" type="box" pos="0.6858 1.0922 0.5588" size="0.0762 0.0762 0.5588" material="deck_timber"/>
+    <geom name="right_front_newel" type="box" pos="0.6858 1.0922 1.651" size="0.0508 0.0508 0.4318" material="deck_timber"/>
+    <geom name="right_back_leg" type="box" pos="0.6858 2.0574 0.5588" size="0.0762 0.0762 0.5588" material="deck_timber"/>
+    <geom name="right_back_newel" type="box" pos="0.6858 2.0574 1.651" size="0.0508 0.0508 0.4318" material="deck_timber"/>
+    <geom name="right_rail" type="box" pos="0.6858 1.5748 2.032" size="0.0508 0.4318 0.0381" material="deck_rail"/>
+    <geom name="right_mid_rail" type="box" pos="0.6858 1.5748 1.6256" size="0.0254 0.4318 0.0381" material="deck_rail"/>
+    <geom name="back_rail" type="box" pos="0 2.0574 2.032" size="0.635 0.0508 0.0381" material="deck_rail"/>
+    <geom name="back_mid_rail" type="box" pos="0 2.0574 1.6256" size="0.635 0.0254 0.0381" material="deck_rail"/>
+    <geom name="telescope_stand" type="box" pos="0 1.7272 1.524" size="0.0508 0.0508 0.3048" material="deck_timber"/>
+    <geom name="telescope" type="box" pos="0 1.7272 1.905" size="0.0635 0.254 0.0635" material="telescope_brass"/>
+  </worldbody>
+</mujoco>

@@ -45,8 +45,8 @@ Tap **Disable** to stop the motors at any time.`,
 export function finished() {
   return {
     message: {
-      desktop: '## The cake is real\nYou drove a real robot with the same tank drive skill as the simulation, and watched it report back through its IMU.\n\nClick the **Plugboard icon** in the upper-left corner to disconnect and exit.',
-      mobile: '## The cake is real\nYou drove a real robot with the same tank drive skill as the simulation, and watched it report back through its IMU.\n\nTap the **Plugboard icon** in the upper-left corner to disconnect and exit.',
+      desktop: '## Congratulations!\nThe cake is real: you drove a real robot with the same tank drive skill as the simulation, and watched it report back through its IMU.\n\nClick the **Plugboard icon** in the upper-left corner to disconnect and exit.',
+      mobile: '## Congratulations!\nThe cake is real: you drove a real robot with the same tank drive skill as the simulation, and watched it report back through its IMU.\n\nTap the **Plugboard icon** in the upper-left corner to disconnect and exit.',
     },
     options: null,
   }

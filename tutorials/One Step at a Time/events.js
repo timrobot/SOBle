@@ -1,10 +1,25 @@
-const count = 5
-// Step spacing in meters (it meets Landing.xml); the text shows inches, the
-// UI's unit, rounded so typing them stays inside the 3 mm check.
-const run = 0.3
-const rise = 0.2
-const inches = (meters) => +(meters / 0.0254).toFixed(2)
-const starterId = 'starter_step'
+// The stairs are sized in inches, the UI's unit; the checks compare meters.
+const INCH = 0.0254
+// The deck (Deck.xml) stands 48 in high, with a 48 in opening between its
+// front posts: six 8 in rises reach it. Tread depth and landing keep the
+// Stairs tool's sizes.
+const goal = { steps: 6, rise: 8, width: 48 }
+const tread = 10
+const landingDepth = 36
+const deckFrontY = 40
+// Where the stairs' origin (the middle of the first riser's bottom edge)
+// stands when the landing meets the deck.
+const goalPosition = [0, deckFrontY - landingDepth - (goal.steps - 1) * tread, 0]
+// The outline: the landing, the last step, against the deck.
+const landingOutline = {
+  x: 0, y: (deckFrontY - landingDepth / 2) * INCH, z: goal.steps * goal.rise * INCH / 2,
+  sx: goal.width * INCH, sy: landingDepth * INCH, sz: goal.steps * goal.rise * INCH,
+}
+// Scale drags land on whole inches; a finger may leave the width a little off,
+// and gets more room to set the stairs down.
+const widthTolerance = { desktop: 0.5, mobile: 4 }
+const placeTolerance = { desktop: 1.5, mobile: 4 }
+
 // A length in inches as the UI shows it: 12 in or more in feet and inches (`2 ft 4 in`).
 function feetInches(inches) {
   const n = +Math.abs(inches).toFixed(2)
@@ -14,47 +29,110 @@ function feetInches(inches) {
   return inches < 0 ? `-${text}` : text
 }
 
-function hasStaircase({ document }) {
-  const poses = new Map(document.poses.map((pose) => [pose.id, pose]))
-  function isStep(id, index) {
-    const pose = poses.get(id)
-    return pose && Math.hypot(pose.pos[0] + 0.75 - index * run, pose.pos[1], pose.pos[2] - 0.1 - index * rise) < 0.003
-      && Math.abs(pose.quat[0]) > 0.99999
-  }
-  return isStep(starterId, 0) && document.instances.some((pattern) =>
-    pattern.kind === 'linear-pattern' && !pattern.draft && pattern.repetitions === count
-    && pattern.seedIds.length === 1 && pattern.seedIds[0] === starterId
-    && pattern.children.length === count - 1
-    && pattern.children.every((step) => step.visible !== false && isStep(step.id, step.patternIndex)))
+const isNear = (meters, inches, tolerance) => Number.isFinite(meters) && Math.abs(meters / INCH - inches) <= tolerance
+
+/** The stairs the player has placed. */
+function stairs(document) {
+  return (document?.instances ?? []).filter((part) => part.kind === 'stairs' && !part.draft)
+}
+
+const hasSteps = ({ params }) => params.steps === goal.steps
+const hasRise = ({ params }) => isNear(params.rise, goal.rise, 0.25)
+const hasWidth = ({ params }, device) => isNear(params.width, goal.width, widthTolerance[device] ?? widthTolerance.desktop)
+
+/** Stairs whose landing meets the deck, still facing it. */
+function meetsDeck(document, part, device) {
+  const pose = document?.poses?.find(({ id }) => id === part.id)
+  if (!pose) return false
+  const away = Math.hypot(...pose.pos.map((v, i) => v / INCH - goalPosition[i]))
+  // Within 5° of unturned: the quaternion's w is the cosine of half the turn.
+  return away <= (placeTolerance[device] ?? placeTolerance.desktop) && Math.abs(pose.quat[0]) >= Math.cos(2.5 * Math.PI / 180)
 }
 
 export function init() {
   return {
-    message: '## One Step at a Time\nThe upper landing is out of reach. There’s one step at the bottom and room for four more.',
-    options: { next: 'buildStairs' },
+    message: '## One Step at a Time\nThere’s a telescope up on the lookout deck and no way to reach it. Let’s build some stairs.',
+    options: { next: 'placeStairs' },
   }
 }
 
-const spacing = `Set **Instance count** to **${count}**, including the starter, the red **X** spacing to **${feetInches(inches(run))}** and the blue **Z** spacing to **${feetInches(inches(rise))}**. Leave the rest at zero.`
-
-export function buildStairs() {
+export function placeStairs() {
   return {
     message: {
-      desktop: `A **Linear Pattern** makes copies a fixed distance apart. Click **Linear Pattern** in the upper-left toolbar, then select **Starter step** under **Instances** on the left.
+      desktop: 'A **generator** builds a whole part from a few numbers. Click **Stairs** in the toolbar, then click the grid in front of the deck to place a flight.',
+      mobile: 'A **generator** builds a whole part from a few numbers. Tap **Stairs** (in **Generators**), then tap the grid in front of the deck to place a flight.',
+    },
+    options: {
+      next: 'addSteps',
+      highlight_pos: { tool: 'stairs' },
+      highlight_outline: landingOutline,
+      on: { type: 'documentChanged', where: ({ document }) => stairs(document).length > 0 },
+    },
+  }
+}
 
-${spacing} Press Enter after each value, then click the checkmark.
+export function addSteps() {
+  return {
+    message: {
+      desktop: `The flight starts with two steps: one tread and a wide **landing** at the top. **Right-click** the stairs and press **+** until **Number of steps** reads **${goal.steps}**.`,
+      mobile: `The flight starts with two steps: one tread and a wide **landing** at the top. **Hold a finger still** on the stairs, then tap **+** until **Number of steps** reads **${goal.steps}**.`,
+    },
+    options: {
+      next: 'raiseSteps',
+      highlight_outline: landingOutline,
+      on: { type: 'documentChanged', where: ({ document }) => stairs(document).some(hasSteps) },
+    },
+  }
+}
 
-Stairs miss the landing? Click the **Linear Pattern** row under **Instances** to fix it.`,
-      mobile: `A **Linear Pattern** makes copies a fixed distance apart. Tap **Linear Pattern** (in **Patterns**), then select **Starter step** under **Instances**.
+export function raiseSteps() {
+  const rise = `Each step’s height is its **rise**. ${goal.steps} steps of ${feetInches(goal.rise)} reach the ${feetInches(goal.steps * goal.rise)} deck.`
+  return {
+    message: {
+      desktop: `${rise} Turn on **Scale** in the toolbar and drag the stairs **up** until the rise reads **${feetInches(goal.rise)}**.`,
+      mobile: `${rise} Pick **Scale** (in **Transform**) and drag the stairs **up** until the rise reads **${feetInches(goal.rise)}**.`,
+    },
+    options: {
+      next: 'widenSteps',
+      highlight_pos: { tool: 'scale' },
+      highlight_outline: landingOutline,
+      on: { type: 'documentChanged', where: ({ document }) => stairs(document).some((part) => hasSteps(part) && hasRise(part)) },
+    },
+  }
+}
 
-${spacing} Then tap the checkmark.
+export function widenSteps() {
+  return {
+    message: {
+      desktop: `Now fill the opening between the deck’s posts. With **Scale** still on, drag a side of the stairs **outward** until they are **${feetInches(goal.width)}** wide.`,
+      mobile: `Now fill the opening between the deck’s posts. With **Scale** still on, drag a side of the stairs **outward** until they are about **${feetInches(goal.width)}** wide. Close is good enough.`,
+    },
+    options: {
+      next: 'moveStairs',
+      highlight_outline: landingOutline,
+      on: {
+        type: 'documentChanged',
+        where: ({ document, device }) => stairs(document).some((part) => hasSteps(part) && hasRise(part) && hasWidth(part, device)),
+      },
+    },
+  }
+}
 
-Stairs miss the landing? Tap the **Linear Pattern** row under **Instances** to fix it.`,
+export function moveStairs() {
+  return {
+    message: {
+      desktop: 'Turn on **Translate** in the toolbar and move the stairs until the landing fills the **green outline**. Drag an **arrow** to slide them along one direction, and keep them on the ground.',
+      mobile: 'Pick **Translate** (in **Transform**) and drag the stairs until the landing fills the **green outline**. Orbit to look from the side and from above, and keep them on the ground.',
     },
     options: {
       next: 'finished',
-      highlight_pos: { tool: 'linear-pattern' },
-      on: { type: 'documentChanged', where: hasStaircase },
+      highlight_pos: { tool: 'translate' },
+      highlight_outline: landingOutline,
+      on: {
+        type: 'documentChanged',
+        where: ({ document, device }) => stairs(document).some((part) =>
+          hasSteps(part) && hasRise(part) && hasWidth(part, device) && meetsDeck(document, part, device)),
+      },
     },
   }
 }
@@ -62,8 +140,8 @@ Stairs miss the landing? Tap the **Linear Pattern** row under **Instances** to f
 export function finished() {
   return {
     message: {
-      desktop: '## Congratulations!\nYour five steps climb all the way to the landing. One starting step set the shape of the whole flight.\n\nClick the **Plugboard icon** in the upper-left corner to exit, then choose **Tutorials**.',
-      mobile: '## Congratulations!\nYour five steps climb all the way to the landing. One starting step set the shape of the whole flight.\n\nTap the **Plugboard icon** in the upper-left corner to exit, then choose **Tutorials**.',
+      desktop: '## Congratulations!\nYour stairs climb all the way to the deck, and the telescope is yours.\n\nClick the **Plugboard icon** in the upper-left corner to exit, then choose **Tutorials** to try another lesson.',
+      mobile: '## Congratulations!\nYour stairs climb all the way to the deck, and the telescope is yours.\n\nTap the **Plugboard icon** in the upper-left corner to exit, then choose **Tutorials** to try another lesson.',
     },
     options: null,
   }

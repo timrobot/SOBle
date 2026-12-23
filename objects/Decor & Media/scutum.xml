@@ -1,0 +1,10 @@
+<mujoco model="scutum">
+  <custom>
+    <text name="scutum_visual" data="scutum.glb"/>
+  </custom>
+  <worldbody>
+    <body name="scutum">
+      <geom name="scutum_col" type="box" pos="0 0 0" size="0.3129 0.1053 0.512"/>
+    </body>
+  </worldbody>
+</mujoco>
