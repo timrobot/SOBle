@@ -53,9 +53,6 @@
   </default>
 
   <worldbody>
-    <geom name="ground" type="plane" size="6 4 0.1" material="groundplane"
-      friction="1 0.005 0.0001"/>
-
     <!-- Body origin at wheel-axle height; 4 in diameter → 2 in (0.0508 m) above ground. -->
     <body name="robot" pos="0 0 0.0508" childclass="platform">
       <freejoint name="platform_free"/>
@@ -220,11 +217,6 @@
   </worldbody>
 
   <asset>
-    <texture name="groundplane" type="2d" builtin="checker" mark="edge"
-      rgb1="0.85 0.85 0.85" rgb2="0.65 0.65 0.65" markrgb="0.9 0.9 0.9"
-      width="300" height="300"/>
-    <material name="groundplane" texture="groundplane" texuniform="true"
-      texrepeat="8 8" reflectance="0.05"/>
     <mesh name="platform_chassis" file="ChassisV2.stl"/>
     <mesh name="platform_omniwheel" file="Omniwheel.stl"/>
     <mesh name="platform_wheel" file="FrontWheel.stl"/>

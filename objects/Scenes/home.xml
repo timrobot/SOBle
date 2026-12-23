@@ -1,0 +1,147 @@
+<mujoco model="home">
+  <!--
+    A furnished home: a kitchen, a bedroom and a bathroom, joined by two open
+    doors. A scene: it holds no robot. A robot starts at the origin, on open
+    kitchen floor, and faces +x, toward the bedroom door (docs/selection.md).
+
+    Written by scripts/home-scene.py from the home in SimpleSim; change it there.
+    Lengths are meters. Each piece is a GLB object, drawn as the file its
+    <name>__glb text names and touched as its box (docs/scene-file.md). The geoms
+    in group 3 are touched but not drawn: the walls, which their room's GLB draws
+    from the inside only, and the sides of the sink.
+  -->
+  <size nuser_geom="5"/>
+  <asset>
+    <!-- The sky is CSS skyblue. -->
+    <texture type="skybox" builtin="flat" rgb1="0.529 0.808 0.922" rgb2="0.529 0.808 0.922" width="64" height="384"/>
+  </asset>
+
+  <custom>
+    <text name="roble__format" data="roble scene 1"/>
+    <text name="kitchen__glb" data="home/kitchen.glb"/>
+    <text name="base_cabinet_left__glb" data="home/base-cabinet-left.glb"/>
+    <text name="base_cabinet_sink__glb" data="home/base-cabinet-sink.glb"/>
+    <text name="base_cabinet_right__glb" data="home/base-cabinet-right.glb"/>
+    <text name="countertop__glb" data="home/countertop.glb"/>
+    <text name="sink__glb" data="home/undermount-drop-in-kitchen-sink.glb"/>
+    <text name="upper_cabinet_left__glb" data="home/upper-cabinet-left.glb"/>
+    <text name="upper_cabinet_right__glb" data="home/upper-cabinet-right.glb"/>
+    <text name="faucet__glb" data="home/single-lever-pull-down-faucet.glb"/>
+    <text name="toaster__glb" data="home/two-slice-toaster.glb"/>
+    <text name="kettle__glb" data="home/electric-kettle.glb"/>
+    <text name="mixing_bowl__glb" data="home/mixing-bowl.glb"/>
+    <text name="coffee_mug__glb" data="home/coffee-mug.glb"/>
+    <text name="refrigerator__glb" data="home/refrigerator.glb"/>
+    <text name="dishwasher__glb" data="home/dishwasher.glb"/>
+    <text name="dining_table__glb" data="home/dining-table.glb"/>
+    <text name="dining_chair_1__glb" data="home/dining-chair.glb"/>
+    <text name="dining_chair_2__glb" data="home/dining-chair.glb"/>
+    <text name="interior_door__glb" data="home/hinged-interior-panel-door.glb"/>
+    <text name="range__glb" data="home/kitchen-range-oven.glb"/>
+    <text name="island_left__glb" data="home/kitchen-island-narrow.glb"/>
+    <text name="island_right__glb" data="home/kitchen-island-narrow.glb"/>
+    <text name="bedroom__glb" data="home/bedroom.glb"/>
+    <text name="bathroom__glb" data="home/bathroom.glb"/>
+    <text name="pantry_door__glb" data="home/hinged-interior-panel-door.glb"/>
+    <text name="bedroom_door__glb" data="home/hinged-interior-panel-door.glb"/>
+    <text name="bathroom_door__glb" data="home/hinged-interior-panel-door.glb"/>
+    <text name="bed__glb" data="home/bed-frame.glb"/>
+    <text name="bed_pillow_1__glb" data="home/bed-pillow.glb"/>
+    <text name="bed_pillow_2__glb" data="home/bed-pillow.glb"/>
+    <text name="nightstand_1__glb" data="home/nightstand.glb"/>
+    <text name="nightstand_2__glb" data="home/nightstand.glb"/>
+    <text name="table_lamp_1__glb" data="home/table-lamp.glb"/>
+    <text name="table_lamp_2__glb" data="home/table-lamp.glb"/>
+    <text name="dresser__glb" data="home/dresser.glb"/>
+    <text name="vanity__glb" data="home/bathroom-vanity-cabinet.glb"/>
+    <text name="toilet__glb" data="home/two-piece-one-piece-flush-toilet.glb"/>
+    <text name="bathtub__glb" data="home/alcove-bathtub.glb"/>
+  </custom>
+
+  <worldbody>
+    <light pos="0 0 6" dir="0 0 -1" directional="true"/>
+
+    <!-- Not drawn: catches a robot that leaves the house. -->
+    <geom name="floor" type="plane" size="8 6 0.1"/>
+
+    <!-- Kitchen, 6 x 5 m -->
+    <body name="kitchen" pos="1.2 1.15 0" quat="0.70711 0 0 -0.70711"><geom name="kitchen" type="box" pos="0 0 0.025" size="3 2.5 0.025" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <geom name="wall_kitchen_left_1" type="box" group="3" pos="3.27825 4.2 1.35" size="0.42175 0.05 1.3"/>
+    <geom name="wall_kitchen_left_2" type="box" group="3" pos="1.1 4.2 1.35" size="0.9435 0.05 1.3"/>
+    <geom name="wall_kitchen_left_3" type="box" group="3" pos="-0.97825 4.2 1.35" size="0.32175 0.05 1.3"/>
+    <geom name="wall_kitchen_left_4" type="box" group="3" pos="2.45 4.2 2.366" size="0.4065 0.05 0.284"/>
+    <geom name="wall_kitchen_left_5" type="box" group="3" pos="-0.25 4.2 2.366" size="0.4065 0.05 0.284"/>
+    <geom name="wall_kitchen_back_1" type="box" group="3" pos="3.75 2.25325 1.35" size="0.05 1.89675 1.3"/>
+    <geom name="wall_kitchen_back_2" type="box" group="3" pos="3.75 -1.15325 1.35" size="0.05 0.69675 1.3"/>
+    <geom name="wall_kitchen_back_3" type="box" group="3" pos="3.75 -0.05 2.366" size="0.05 0.4065 0.284"/>
+    <geom name="wall_kitchen_right" type="box" group="3" pos="1.2 -1.9 1.35" size="2.5 0.05 1.3"/>
+    <geom name="wall_kitchen_front" type="box" group="3" pos="-1.35 1.15 1.35" size="0.05 3 1.3"/>
+
+    <!-- Counter: cabinets, granite top and sink -->
+    <body name="base_cabinet_left" pos="-0.99 2.25 0.05" quat="0.70711 0 0 -0.70711"><geom name="base_cabinet_left" type="box" pos="0 0.0195 0.4372" size="0.45 0.3245 0.4372" rgba="0.19216 0.36078 0.34902 1" user="1"/></body>
+    <body name="base_cabinet_sink" pos="-0.99 0.7 0.05" quat="0.70711 0 0 -0.70711"><geom name="base_cabinet_sink" type="box" pos="0 0.0195 0.3272" size="0.5 0.3245 0.3272" rgba="0.19216 0.36078 0.34902 1" user="1"/></body>
+    <body name="base_cabinet_right" pos="-0.99 -0.55 0.05" quat="0.70711 0 0 -0.70711"><geom name="base_cabinet_right" type="box" pos="0 0.0195 0.4372" size="0.75 0.3245 0.4372" rgba="0.19216 0.36078 0.34902 1" user="1"/></body>
+    <geom name="dishwasher_filler" type="box" rgba="0.19216 0.36078 0.34902 1" pos="-0.99 1.5 0.9097" size="0.305 0.3 0.0147"/>
+    <body name="countertop" pos="-0.96 0.7 0.9244" quat="0.70711 0 0 -0.70711"><geom name="countertop" type="box" pos="-1.1875 0 0.02" size="0.8125 0.34 0.02" rgba="0.70588 0.68627 0.61961 1" user="1"/></body>
+    <geom name="countertop_2" type="box" group="3" pos="-0.96 -0.4875 0.9444" size="0.34 0.8125 0.02"/>
+    <geom name="countertop_3" type="box" group="3" pos="-0.6525 0.7 0.9444" size="0.0325 0.375 0.02"/>
+    <geom name="countertop_4" type="box" group="3" pos="-1.2275 0.7 0.9444" size="0.0725 0.375 0.02"/>
+    <body name="sink" pos="-0.92 0.7 0.7554" quat="0.70711 0 0 -0.70711"><geom name="sink" type="box" pos="0 0 0.003" size="0.36 0.225 0.003" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <geom name="sink_side_1" type="box" group="3" pos="-0.92 1.063 0.8594" size="0.232 0.0045 0.105"/>
+    <geom name="sink_side_3" type="box" group="3" pos="-0.692 0.7 0.8594" size="0.0045 0.367 0.105"/>
+    <geom name="sink_side_2" type="box" group="3" pos="-0.92 0.337 0.8594" size="0.232 0.0045 0.105"/>
+    <geom name="sink_side_4" type="box" group="3" pos="-1.148 0.7 0.8594" size="0.0045 0.367 0.105"/>
+    <body name="upper_cabinet_left" pos="-1.3 2.14 1.422" quat="0.70711 0 0 -0.70711"><geom name="upper_cabinet_left" type="box" pos="0 0.1625 0.381" size="0.51 0.1625 0.381" rgba="0.19216 0.36078 0.34902 1" user="1"/></body>
+    <body name="upper_cabinet_right" pos="-1.3 -0.765 1.422" quat="0.70711 0 0 -0.70711"><geom name="upper_cabinet_right" type="box" pos="0 0.1625 0.381" size="0.535 0.1625 0.381" rgba="0.19216 0.36078 0.34902 1" user="1"/></body>
+
+    <!-- Kitchen appliances and furniture -->
+    <body name="faucet" pos="-1.196 0.7 0.9644" quat="0.70711 0 0 0.70711"><geom name="faucet" type="box" pos="0.039 -0.0915 0.2235" size="0.078 0.1305 0.2235" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <body name="toaster" pos="-1.04 2.34 0.9644" quat="0.70711 0 0 0.70711"><geom name="toaster" type="box" pos="0.0155 0 0.0935" size="0.1505 0.0905 0.0935" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <body name="kettle" pos="-0.99 1.72 0.9644" quat="0.55253 0 0 -0.83349"><geom name="kettle" type="box" pos="-0.00394 0 0.1025" size="0.13494 0.089 0.1025" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <body name="mixing_bowl" pos="-0.84 -0.08 0.9644" quat="0.70711 0 0 -0.70711"><geom name="mixing_bowl" type="box" pos="0 0 0.0532" size="0.14074 0.14074 0.0532" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <body name="coffee_mug" pos="-0.74 1.39 0.9644" quat="0.70711 0 0 -0.70711"><freejoint name="coffee_mug__free"/><geom name="coffee_mug" type="box" pos="0.01593 0 0.04745" size="0.05793 0.042 0.04745" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <body name="refrigerator" pos="0.85 3.79 0.05"><geom name="refrigerator" type="box" pos="0 -0.063 0.9" size="0.45 0.403 0.9" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <body name="dishwasher" pos="-1.015 1.5 0.05" quat="0.70711 0 0 0.70711"><geom name="dishwasher" type="box" pos="0 -0.061 0.4225" size="0.3 0.341 0.4225" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <body name="dining_table" pos="1.65 -0.9 0.05"><geom name="dining_table" type="box" pos="0 0 0.375" size="0.9 0.46 0.375" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <body name="dining_chair_1" pos="2.83 -0.9 0.05" quat="0.70711 0 0 -0.70711"><geom name="dining_chair_1" type="box" pos="0 0 0.45" size="0.235 0.27 0.45" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <body name="dining_chair_2" pos="0.47 -0.9 0.05" quat="0.70711 0 0 0.70711"><geom name="dining_chair_2" type="box" pos="0 0 0.45" size="0.235 0.27 0.45" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <body name="interior_door" pos="2.45 4.165 0.05"><geom name="interior_door" type="box" pos="0 -0.0035 1.016" size="0.4065 0.0245 1.016" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+
+    <!-- Island: the range between two narrowed island cabinets -->
+    <body name="range" pos="2.45 1.6 0.05" quat="0.70711 0 0 -0.70711"><geom name="range" type="box" pos="0 -0.0615 0.465" size="0.38 0.3765 0.465" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <body name="island_left" pos="2.45 2.3 0.05" quat="0.70711 0 0 -0.70711"><geom name="island_left" type="box" pos="0 0 0.457" size="0.32 0.43 0.457" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <body name="island_right" pos="2.45 0.9 0.05" quat="0.70711 0 0 -0.70711"><geom name="island_right" type="box" pos="0 0 0.457" size="0.32 0.43 0.457" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <geom name="range_worktop" type="box" rgba="0.85748 0.84468 0.82277 1" pos="2.8225 1.6 0.9412" size="0.0575 0.38 0.0232"/>
+    <geom name="range_back" type="box" rgba="0.57647 0.38431 0.24706 1" pos="2.7985 1.6 0.484" size="0.0335 0.38 0.434"/>
+
+    <!-- Bedroom, 4 x 3.6 m -->
+    <body name="bedroom" pos="5.6 0.125 0" quat="0.70711 0 0 -0.70711"><geom name="bedroom" type="box" pos="0 0 0.025" size="2.075 1.9 0.025" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <geom name="wall_bedroom_right" type="box" group="3" pos="5.65 -1.9 1.35" size="1.85 0.05 1.3"/>
+    <geom name="wall_bedroom_back" type="box" group="3" pos="7.45 0.15 1.35" size="0.05 2 1.3"/>
+    <geom name="wall_bedroom_left_1" type="box" group="3" pos="6.50325 2.2 1.35" size="0.99675 0.05 1.3"/>
+    <geom name="wall_bedroom_left_2" type="box" group="3" pos="4.24675 2.2 1.35" size="0.44675 0.05 1.3"/>
+    <geom name="wall_bedroom_left_3" type="box" group="3" pos="5.1 2.2 2.366" size="0.4065 0.05 0.284"/>
+
+    <!-- Bathroom, 1.9 x 2.8 m -->
+    <body name="bathroom" pos="5.2 3.225 0" quat="0.70711 0 0 -0.70711"><geom name="bathroom" type="box" pos="0 0 0.025" size="1.025 1.5 0.025" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <geom name="wall_bathroom_left" type="box" group="3" pos="5.25 4.2 1.35" size="1.45 0.05 1.3"/>
+    <geom name="wall_bathroom_back" type="box" group="3" pos="6.65 3.2 1.35" size="0.05 0.95 1.3"/>
+
+    <!-- Doors, and the furniture of the bedroom and the bathroom -->
+    <body name="pantry_door" pos="-0.25 4.221 0.05"><geom name="pantry_door" type="box" pos="0 -0.0035 1.016" size="0.4065 0.0245 1.016" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <body name="bedroom_door" pos="4.26 -0.57 0.05" quat="0.99619 0 0 -0.08716"><geom name="bedroom_door" type="box" pos="0 -0.0035 1.016" size="0.4065 0.0245 1.016" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <body name="bathroom_door" pos="4.588 2.71 0.05" quat="0.64279 0 0 0.76604"><geom name="bathroom_door" type="box" pos="0 -0.0035 1.016" size="0.4065 0.0245 1.016" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <body name="bed" pos="6.27 -0.35 0.05" quat="0.70711 0 0 -0.70711"><geom name="bed" type="box" pos="0 0 0.52" size="0.87 1.12 0.52" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <body name="bed_pillow_1" pos="6.98 0.05 0.6" quat="0.70711 0 0 -0.70711"><geom name="bed_pillow_1" type="box" pos="0 0 0.0715" size="0.35846 0.25228 0.0715" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <body name="bed_pillow_2" pos="6.98 -0.75 0.6" quat="0.70711 0 0 -0.70711"><geom name="bed_pillow_2" type="box" pos="0 0 0.0715" size="0.35846 0.25228 0.0715" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <body name="nightstand_1" pos="7.19 0.85 0.05" quat="0.70711 0 0 -0.70711"><geom name="nightstand_1" type="box" pos="0 -0.0165 0.3" size="0.26 0.2165 0.3" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <body name="nightstand_2" pos="7.16 -1.55 0.05" quat="0.70711 0 0 -0.70711"><geom name="nightstand_2" type="box" pos="0 -0.0165 0.3" size="0.26 0.2165 0.3" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <body name="table_lamp_1" pos="7.2 0.85 0.65" quat="0.70711 0 0 -0.70711"><geom name="table_lamp_1" type="box" pos="0 0 0.32" size="0.18 0.18 0.32" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <body name="table_lamp_2" pos="7.17 -1.55 0.65" quat="0.70711 0 0 -0.70711"><geom name="table_lamp_2" type="box" pos="0 0 0.32" size="0.18 0.18 0.32" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <body name="dresser" pos="4.8 -1.615 0.05" quat="0 0 0 -1"><geom name="dresser" type="box" pos="0 -0.0165 0.57" size="0.45 0.2465 0.57" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <body name="vanity" pos="5.1 3.8595 0.05"><geom name="vanity" type="box" pos="0 -0.00165 0.935" size="0.46 0.29215 0.935" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <body name="toilet" pos="4.22 3.785 0.05"><geom name="toilet" type="box" pos="0 0.0042 0.401" size="0.2015 0.3543 0.401" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <body name="bathtub" pos="6.219 3.388 0.05" quat="0.70711 0 0 -0.70711"><geom name="bathtub" type="box" pos="0 0 0.255" size="0.762 0.381 0.255" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <geom name="mattress" type="box" rgba="0.91373 0.89412 0.84706 1" pos="6.27 -0.35 0.49" size="1.05 0.8 0.11"/>
+  </worldbody>
+</mujoco>
