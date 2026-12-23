@@ -1,17 +1,17 @@
 /**
- * Climb + omnidrive — one gamepad skill for wheels and leg.
+ * Climb + omnidrive — one skill for Monopod's wheels and leg.
  *
  * Sticks:
  *   generic / steam: lx / ly / rx → four 45° omni wheels.
  *   mobile:          -ly forward, lx yaw right → differential drive.
- * Buttons (climb.py 1–4):
- *   a → height 10.4 in   b → forward 10.6 in (+60 rpm wheels if height > 5 in)
- *   y → height 2.05 in   x → forward 1.07 in (−60 rpm wheels if height > 5 in)
+ * Actions (climb.py 1–4), in climbing order:
+ *   Raise    → height 10.4 in   Lunge   → forward 10.6 in (+60 rpm wheels if height > 5 in)
+ *   Lift leg → height 2.05 in   Retract → forward 1.07 in (−60 rpm wheels if height > 5 in)
  *
  * Runs at the 10 Hz (`LIFT_DT = 0.1 s`) motor_control plan rate (matching
  * stair_climber/env.py and hardware transmission). Position targets are
  * linearly ramped between 10 Hz packets at the physics / firmware rate.
- * Pressing a/b/y/x immediately switches the active target (no settle tolerance
+ * An action immediately switches the active target (no settle tolerance
  * or latch wait), holding the other axis at its current commanded value.
  *
  * Height and forward paths use the closed-form inverse Jacobian from
@@ -30,8 +30,8 @@ const KEY2_FORWARD_IN = 10.6;
 const HOME_FORWARD_IN = 1.07;
 const WHEEL_ROLL_MIN_HEIGHT_IN = 5.0;
 
-/** Drive wheels: ±75 rpm → rad/s; B/X roll at ±60 rpm (matching climb.py). */
-const WHEEL_RPM = 75;
+/** Drive wheels: ±112.5 rpm → rad/s; Lunge / Retract roll at ±60 rpm (matching climb.py). */
+const WHEEL_RPM = 112.5;
 const WHEEL_RAD_S = (WHEEL_RPM * 2 * Math.PI) / 60;
 const KEY2_WHEEL = (60 * 2 * Math.PI) / 60;
 const KEY4_WHEEL = (-60 * 2 * Math.PI) / 60;
@@ -143,10 +143,6 @@ function planarJ3Deg(j1Deg, j2Deg) {
 function readNum(map, name, fallback = 0) {
   const v = Number(map?.[name]);
   return Number.isFinite(v) ? v : fallback;
-}
-
-function padPressed(gamepad, name) {
-  return (gamepad?.[name] ?? 0) > 0.5;
 }
 
 /**
@@ -268,11 +264,43 @@ function tankWheels(cmd) {
   };
 }
 
+/** Action icons: the bars' lengths (in) from scene.xml, so they match the robot. */
+const BAR_IN = { body: 6.5, l1: 7.5, l2: 8.5, foot: 7 };
+const VIEW = 24;
+const MARGIN = 2;
+
+/** Joint points (in, +x forward, +z up) for a level body and level foot: foot tip, ankle, knee, hip, body front. */
+function posePoints({ height, forward }) {
+  const [q1] = legJointsRad(height, forward);
+  const knee = [-BAR_IN.l1 * Math.cos(q1), -BAR_IN.l1 * Math.sin(q1)];
+  return [[BAR_IN.foot - forward, -height], [-forward, -height], knee, [0, 0], [BAR_IN.body, 0]];
+}
+
+/** Side views (SVG path data, 24 × 24) of the robot in each pose, forward to the right, all at one scale. */
+function poseIcons(poses) {
+  const drawings = poses.map((pose) => {
+    const points = posePoints(pose);
+    const [x, z] = [0, 1].map((axis) => {
+      const values = points.map((point) => point[axis]);
+      return { min: Math.min(...values), max: Math.max(...values) };
+    });
+    return { points, x, z };
+  });
+  const scale = (VIEW - 2 * MARGIN) / Math.max(...drawings.flatMap(({ x, z }) => [x.max - x.min, z.max - z.min]));
+  const round = (value) => Math.round(value * 100) / 100;
+  return drawings.map(({ points, x, z }) => {
+    const dx = VIEW / 2 - (scale * (x.min + x.max)) / 2;
+    const dy = VIEW / 2 + (scale * (z.min + z.max)) / 2;
+    return points
+      .map(([px, pz], i) => `${i ? 'L' : 'M'} ${round(dx + scale * px)} ${round(dy - scale * pz)}`)
+      .join(' ');
+  });
+}
+
 let mode = 'neutral';
 let targetHeight = null;
 let targetForward = null;
 let previousUi = null;
-let prevPad = { a: false, b: false, y: false, x: false };
 /** Last commanded joints (seeded from sensors; planned open-loop so contact noise doesn't shake the foot). */
 let cmdJ1 = null;
 let cmdJ2 = null;
@@ -297,7 +325,44 @@ function startCommand(nextMode, nextH, nextF, curH, curF) {
   targetForward = clampedF;
 }
 
-export function step(outputs, input, ui, gamepad) {
+/**
+ * The leg's four moves, in climbing order. `target` is the stance (in) each
+ * goes to, holding the axis it leaves out; `pose` is where it leaves the leg
+ * when they run in order, which its icon draws. Height is the ankle's drop
+ * below the hip, forward how far behind it.
+ */
+const ACTIONS = {
+  Raise: {
+    description: 'Push the foot down to lift the body above the step.',
+    target: { height: CLIMB_HEIGHT_IN },
+    pose: { height: CLIMB_HEIGHT_IN, forward: HOME_FORWARD_IN },
+  },
+  Lunge: {
+    description: 'Push off the foot to roll the body forward onto the step.',
+    target: { forward: KEY2_FORWARD_IN },
+    pose: { height: CLIMB_HEIGHT_IN, forward: KEY2_FORWARD_IN },
+    wheels: KEY2_WHEEL,
+  },
+  'Lift leg': {
+    description: 'Pull the foot up off the step below.',
+    target: { height: KEY3_HEIGHT_IN },
+    pose: { height: KEY3_HEIGHT_IN, forward: KEY2_FORWARD_IN },
+  },
+  Retract: {
+    description: 'Bring the leg in under the body, ready for the next step.',
+    target: { forward: HOME_FORWARD_IN },
+    pose: { height: KEY3_HEIGHT_IN, forward: HOME_FORWARD_IN },
+    wheels: KEY4_WHEEL,
+  },
+};
+
+/** The actions the magic wand lists. */
+export function metadata() {
+  const icons = poseIcons(Object.values(ACTIONS).map(({ pose }) => pose));
+  return Object.entries(ACTIONS).map(([name, { description }], i) => ({ name, description, icon: icons[i] }));
+}
+
+export function step(outputs, input, ui, gamepad, action) {
   const readings = Object.hasOwn(input ?? {}, 'J1') ? input : outputs;
   if (![readings?.J1, readings?.J2, readings?.J3].every(Number.isFinite)) return omniWheels(gamepad);
   const sensJ1 = readNum(readings, 'J1', -45.4);
@@ -335,17 +400,9 @@ export function step(outputs, input, ui, gamepad) {
     previousUi = { height: ui.height, forward: ui.forward };
   }
 
-  const a = padPressed(gamepad, 'a');
-  const b = padPressed(gamepad, 'b');
-  const y = padPressed(gamepad, 'y');
-  const x = padPressed(gamepad, 'x');
-
-  // Immediate state switching on button press — no settle tolerance or latch lock.
-  if (a && !prevPad.a) startCommand('a', CLIMB_HEIGHT_IN, curF, curH, curF);
-  else if (b && !prevPad.b) startCommand('b', curH, KEY2_FORWARD_IN, curH, curF);
-  else if (y && !prevPad.y) startCommand('y', KEY3_HEIGHT_IN, curF, curH, curF);
-  else if (x && !prevPad.x) startCommand('x', curH, HOME_FORWARD_IN, curH, curF);
-  prevPad = { a, b, y, x };
+  // Immediate state switching on an action — no settle tolerance or latch lock.
+  const target = ACTIONS[action]?.target;
+  if (target) startCommand(action, target.height ?? curH, target.forward ?? curF, curH, curF);
 
   let legMoving = false;
   if (mode !== 'neutral') {
@@ -373,14 +430,10 @@ export function step(outputs, input, ui, gamepad) {
   const J1 = clamp(cmdJ1, J1_MIN_DEG, J1_MAX_DEG);
   const J2 = clamp(cmdJ2, J2_MIN_DEG, J2_MAX_DEG);
   const { height, forward } = stanceFromJointsDeg(J1, J2);
-  let wheels;
-  if (mode === 'b' && height > WHEEL_ROLL_MIN_HEIGHT_IN + 1e-9 && legMoving && !stickActive) {
-    wheels = tankWheels(KEY2_WHEEL);
-  } else if (mode === 'x' && height > WHEEL_ROLL_MIN_HEIGHT_IN + 1e-9 && legMoving && !stickActive) {
-    wheels = tankWheels(KEY4_WHEEL);
-  } else {
-    wheels = omniWheels(gamepad);
-  }
+  const roll = ACTIONS[mode]?.wheels;
+  const wheels = roll && height > WHEEL_ROLL_MIN_HEIGHT_IN + 1e-9 && legMoving && !stickActive
+    ? tankWheels(roll)
+    : omniWheels(gamepad);
 
   return {
     ...wheels,

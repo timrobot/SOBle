@@ -1,14 +1,15 @@
 <mujoco model="home">
   <!--
-    A furnished home: a kitchen, a bedroom and a bathroom, joined by two open
-    doors. A scene: it holds no robot. A robot starts at the origin, on open
+    A furnished home: a kitchen, a bedroom and a bathroom, joined by two doors
+    that swing both ways. A scene: it holds no robot. A robot starts at the origin, on open
     kitchen floor, and faces +x, toward the bedroom door (docs/selection.md).
 
     Written by scripts/home-scene.py from the home in SimpleSim; change it there.
     Lengths are meters. Each piece is a GLB object, drawn as the file its
     <name>__glb text names and touched as its box (docs/scene-file.md). The geoms
     in group 3 are touched but not drawn: the walls, which their room's GLB draws
-    from the inside only, and the sides of the sink.
+    from the inside only, and the sides of the sink. Every door is on a hinge
+    with damping, so a robot can swing it.
   -->
   <size nuser_geom="5"/>
   <asset>
@@ -19,27 +20,56 @@
   <custom>
     <text name="roble__format" data="roble scene 1"/>
     <text name="kitchen__glb" data="home/kitchen.glb"/>
-    <text name="base_cabinet_left__glb" data="home/base-cabinet-left.glb"/>
-    <text name="base_cabinet_sink__glb" data="home/base-cabinet-sink.glb"/>
-    <text name="base_cabinet_right__glb" data="home/base-cabinet-right.glb"/>
+    <text name="front_door__glb" data="home/front-door.glb"/>
+    <text name="base_cabinet_left__glb" data="home/base-cabinet-left.glb#body"/>
+    <text name="base_cabinet_left_door_1__glb" data="home/base-cabinet-left.glb#door_1"/>
+    <text name="base_cabinet_left_door_2__glb" data="home/base-cabinet-left.glb#door_2"/>
+    <text name="base_cabinet_sink__glb" data="home/base-cabinet-sink.glb#body"/>
+    <text name="base_cabinet_sink_door_1__glb" data="home/base-cabinet-sink.glb#door_1"/>
+    <text name="base_cabinet_sink_door_2__glb" data="home/base-cabinet-sink.glb#door_2"/>
+    <text name="base_cabinet_right__glb" data="home/base-cabinet-right.glb#body"/>
+    <text name="base_cabinet_right_door_1__glb" data="home/base-cabinet-right.glb#door_1"/>
+    <text name="base_cabinet_right_door_2__glb" data="home/base-cabinet-right.glb#door_2"/>
+    <text name="base_cabinet_right_door_3__glb" data="home/base-cabinet-right.glb#door_3"/>
     <text name="countertop__glb" data="home/countertop.glb"/>
     <text name="sink__glb" data="home/undermount-drop-in-kitchen-sink.glb"/>
-    <text name="upper_cabinet_left__glb" data="home/upper-cabinet-left.glb"/>
-    <text name="upper_cabinet_right__glb" data="home/upper-cabinet-right.glb"/>
+    <text name="upper_cabinet_left__glb" data="home/upper-cabinet-left.glb#body"/>
+    <text name="upper_cabinet_left_door_1__glb" data="home/upper-cabinet-left.glb#door_1"/>
+    <text name="upper_cabinet_left_door_2__glb" data="home/upper-cabinet-left.glb#door_2"/>
+    <text name="upper_cabinet_right__glb" data="home/upper-cabinet-right.glb#body"/>
+    <text name="upper_cabinet_right_door_1__glb" data="home/upper-cabinet-right.glb#door_1"/>
+    <text name="upper_cabinet_right_door_2__glb" data="home/upper-cabinet-right.glb#door_2"/>
     <text name="faucet__glb" data="home/single-lever-pull-down-faucet.glb"/>
     <text name="toaster__glb" data="home/two-slice-toaster.glb"/>
     <text name="kettle__glb" data="home/electric-kettle.glb"/>
     <text name="mixing_bowl__glb" data="home/mixing-bowl.glb"/>
     <text name="coffee_mug__glb" data="home/coffee-mug.glb"/>
-    <text name="refrigerator__glb" data="home/refrigerator.glb"/>
-    <text name="dishwasher__glb" data="home/dishwasher.glb"/>
+    <text name="refrigerator__glb" data="home/refrigerator.glb#body"/>
+    <text name="refrigerator_door_1__glb" data="home/refrigerator.glb#door_1"/>
+    <text name="refrigerator_door_2__glb" data="home/refrigerator.glb#door_2"/>
+    <text name="refrigerator_drawer__glb" data="home/refrigerator.glb#drawer"/>
+    <text name="dishwasher__glb" data="home/dishwasher.glb#body"/>
+    <text name="dishwasher_door__glb" data="home/dishwasher.glb#door"/>
     <text name="dining_table__glb" data="home/dining-table.glb"/>
     <text name="dining_chair_1__glb" data="home/dining-chair.glb"/>
     <text name="dining_chair_2__glb" data="home/dining-chair.glb"/>
     <text name="interior_door__glb" data="home/hinged-interior-panel-door.glb"/>
-    <text name="range__glb" data="home/kitchen-range-oven.glb"/>
-    <text name="island_left__glb" data="home/kitchen-island-narrow.glb"/>
-    <text name="island_right__glb" data="home/kitchen-island-narrow.glb"/>
+    <text name="range__glb" data="home/kitchen-range-oven.glb#body"/>
+    <text name="range_door__glb" data="home/kitchen-range-oven.glb#door"/>
+    <text name="range_drawer__glb" data="home/kitchen-range-oven.glb#drawer"/>
+    <text name="range_panel__glb" data="home/kitchen-range-oven.glb#panel"/>
+    <text name="island_left__glb" data="home/kitchen-island.glb#body"/>
+    <text name="island_left_door_1__glb" data="home/kitchen-island.glb#door_1"/>
+    <text name="island_left_door_2__glb" data="home/kitchen-island.glb#door_2"/>
+    <text name="island_left_door_3__glb" data="home/kitchen-island.glb#door_3"/>
+    <text name="island_left_door_4__glb" data="home/kitchen-island.glb#door_4"/>
+    <text name="island_left_top__glb" data="home/kitchen-island.glb#top"/>
+    <text name="island_right__glb" data="home/kitchen-island.glb#body"/>
+    <text name="island_right_door_1__glb" data="home/kitchen-island.glb#door_1"/>
+    <text name="island_right_door_2__glb" data="home/kitchen-island.glb#door_2"/>
+    <text name="island_right_door_3__glb" data="home/kitchen-island.glb#door_3"/>
+    <text name="island_right_door_4__glb" data="home/kitchen-island.glb#door_4"/>
+    <text name="island_right_top__glb" data="home/kitchen-island.glb#top"/>
     <text name="bedroom__glb" data="home/bedroom.glb"/>
     <text name="bathroom__glb" data="home/bathroom.glb"/>
     <text name="pantry_door__glb" data="home/hinged-interior-panel-door.glb"/>
@@ -53,7 +83,10 @@
     <text name="table_lamp_1__glb" data="home/table-lamp.glb"/>
     <text name="table_lamp_2__glb" data="home/table-lamp.glb"/>
     <text name="dresser__glb" data="home/dresser.glb"/>
-    <text name="vanity__glb" data="home/bathroom-vanity-cabinet.glb"/>
+    <text name="vanity__glb" data="home/bathroom-vanity-cabinet.glb#body"/>
+    <text name="vanity_door_1__glb" data="home/bathroom-vanity-cabinet.glb#door_1"/>
+    <text name="vanity_door_2__glb" data="home/bathroom-vanity-cabinet.glb#door_2"/>
+    <text name="vanity_top__glb" data="home/bathroom-vanity-cabinet.glb#top"/>
     <text name="toilet__glb" data="home/two-piece-one-piece-flush-toilet.glb"/>
     <text name="bathtub__glb" data="home/alcove-bathtub.glb"/>
   </custom>
@@ -66,6 +99,8 @@
 
     <!-- Kitchen, 6 x 5 m -->
     <body name="kitchen" pos="1.2 1.15 0" quat="0.70711 0 0 -0.70711"><geom name="kitchen" type="box" pos="0 0 0.025" size="3 2.5 0.025" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <geom name="pantry_back" type="box" group="3" pos="-0.25 4.27 1.066" size="0.4065 0.01 1.016"/>
+    <body name="front_door" pos="-1.33 3.35 0.05" quat="0.70711 0 0 -0.70711"><joint name="front_door_hinge" type="hinge" pos="-0.445 0.0225 0" axis="0 0 1" range="0 90" damping="1"/><geom name="front_door" type="box" pos="0 0.00775 1.0325" size="0.445 0.03025 1.0225" rgba="0.57647 0.38431 0.24706 1" user="1"/></body>
     <geom name="wall_kitchen_left_1" type="box" group="3" pos="3.27825 4.2 1.35" size="0.42175 0.05 1.3"/>
     <geom name="wall_kitchen_left_2" type="box" group="3" pos="1.1 4.2 1.35" size="0.9435 0.05 1.3"/>
     <geom name="wall_kitchen_left_3" type="box" group="3" pos="-0.97825 4.2 1.35" size="0.32175 0.05 1.3"/>
@@ -75,12 +110,21 @@
     <geom name="wall_kitchen_back_2" type="box" group="3" pos="3.75 -1.15325 1.35" size="0.05 0.69675 1.3"/>
     <geom name="wall_kitchen_back_3" type="box" group="3" pos="3.75 -0.05 2.366" size="0.05 0.4065 0.284"/>
     <geom name="wall_kitchen_right" type="box" group="3" pos="1.2 -1.9 1.35" size="2.5 0.05 1.3"/>
-    <geom name="wall_kitchen_front" type="box" group="3" pos="-1.35 1.15 1.35" size="0.05 3 1.3"/>
+    <geom name="wall_kitchen_front_1" type="box" group="3" pos="-1.35 3.975 1.35" size="0.05 0.175 1.3"/>
+    <geom name="wall_kitchen_front_2" type="box" group="3" pos="-1.35 0.525 1.35" size="0.05 2.375 1.3"/>
+    <geom name="wall_kitchen_front_3" type="box" group="3" pos="-1.35 3.35 2.4" size="0.05 0.45 0.25"/>
 
     <!-- Counter: cabinets, granite top and sink -->
-    <body name="base_cabinet_left" pos="-0.99 2.25 0.05" quat="0.70711 0 0 -0.70711"><geom name="base_cabinet_left" type="box" pos="0 0.0195 0.4372" size="0.45 0.3245 0.4372" rgba="0.19216 0.36078 0.34902 1" user="1"/></body>
-    <body name="base_cabinet_sink" pos="-0.99 0.7 0.05" quat="0.70711 0 0 -0.70711"><geom name="base_cabinet_sink" type="box" pos="0 0.0195 0.3272" size="0.5 0.3245 0.3272" rgba="0.19216 0.36078 0.34902 1" user="1"/></body>
-    <body name="base_cabinet_right" pos="-0.99 -0.55 0.05" quat="0.70711 0 0 -0.70711"><geom name="base_cabinet_right" type="box" pos="0 0.0195 0.4372" size="0.75 0.3245 0.4372" rgba="0.19216 0.36078 0.34902 1" user="1"/></body>
+    <body name="base_cabinet_left" pos="-0.99 2.25 0.05" quat="0.70711 0 0 -0.70711"><geom name="base_cabinet_left" type="box" pos="0 0 0.4372" size="0.45 0.305 0.4372" rgba="0.19216 0.36078 0.34902 1" user="1"/></body>
+    <body name="base_cabinet_left_door_1" pos="-0.655 2.475 0.537" quat="0.70711 0 0 -0.70711"><joint name="base_cabinet_left_door_1_hinge" type="hinge" pos="-0.222 0 -0.383" axis="0 0 1" range="0 110" damping="0.3"/><geom name="base_cabinet_left_door_1" type="box" pos="0 -0.0105 0" size="0.222 0.0195 0.383" rgba="0.19216 0.36078 0.34902 1" user="1"/></body>
+    <body name="base_cabinet_left_door_2" pos="-0.655 2.025 0.537" quat="0.70711 0 0 -0.70711"><joint name="base_cabinet_left_door_2_hinge" type="hinge" pos="0.222 0 -0.383" axis="0 0 1" range="-110 0" damping="0.3"/><geom name="base_cabinet_left_door_2" type="box" pos="0 -0.0105 0" size="0.222 0.0195 0.383" rgba="0.19216 0.36078 0.34902 1" user="1"/></body>
+    <body name="base_cabinet_sink" pos="-0.99 0.7 0.05" quat="0.70711 0 0 -0.70711"><geom name="base_cabinet_sink" type="box" pos="0 0 0.3272" size="0.5 0.305 0.3272" rgba="0.19216 0.36078 0.34902 1" user="1"/></body>
+    <body name="base_cabinet_sink_door_1" pos="-0.655 0.95 0.537" quat="0.70711 0 0 -0.70711"><joint name="base_cabinet_sink_door_1_hinge" type="hinge" pos="-0.247 0 -0.383" axis="0 0 1" range="0 110" damping="0.3"/><geom name="base_cabinet_sink_door_1" type="box" pos="0 -0.0105 0" size="0.247 0.0195 0.383" rgba="0.19216 0.36078 0.34902 1" user="1"/></body>
+    <body name="base_cabinet_sink_door_2" pos="-0.655 0.45 0.537" quat="0.70711 0 0 -0.70711"><joint name="base_cabinet_sink_door_2_hinge" type="hinge" pos="0.247 0 -0.383" axis="0 0 1" range="-110 0" damping="0.3"/><geom name="base_cabinet_sink_door_2" type="box" pos="0 -0.0105 0" size="0.247 0.0195 0.383" rgba="0.19216 0.36078 0.34902 1" user="1"/></body>
+    <body name="base_cabinet_right" pos="-0.99 -0.55 0.05" quat="0.70711 0 0 -0.70711"><geom name="base_cabinet_right" type="box" pos="0 0 0.4372" size="0.75 0.305 0.4372" rgba="0.19216 0.36078 0.34902 1" user="1"/></body>
+    <body name="base_cabinet_right_door_1" pos="-0.655 -0.05 0.537" quat="0.70711 0 0 -0.70711"><joint name="base_cabinet_right_door_1_hinge" type="hinge" pos="-0.247 0 -0.383" axis="0 0 1" range="0 110" damping="0.3"/><geom name="base_cabinet_right_door_1" type="box" pos="0 -0.0105 0" size="0.247 0.0195 0.383" rgba="0.19216 0.36078 0.34902 1" user="1"/></body>
+    <body name="base_cabinet_right_door_2" pos="-0.655 -0.55 0.537" quat="0.70711 0 0 -0.70711"><joint name="base_cabinet_right_door_2_hinge" type="hinge" pos="-0.247 0 -0.383" axis="0 0 1" range="0 110" damping="0.3"/><geom name="base_cabinet_right_door_2" type="box" pos="0 -0.0105 0" size="0.247 0.0195 0.383" rgba="0.19216 0.36078 0.34902 1" user="1"/></body>
+    <body name="base_cabinet_right_door_3" pos="-0.655 -1.05 0.537" quat="0.70711 0 0 -0.70711"><joint name="base_cabinet_right_door_3_hinge" type="hinge" pos="0.247 0 -0.383" axis="0 0 1" range="-110 0" damping="0.3"/><geom name="base_cabinet_right_door_3" type="box" pos="0 -0.0105 0" size="0.247 0.0195 0.383" rgba="0.19216 0.36078 0.34902 1" user="1"/></body>
     <geom name="dishwasher_filler" type="box" rgba="0.19216 0.36078 0.34902 1" pos="-0.99 1.5 0.9097" size="0.305 0.3 0.0147"/>
     <body name="countertop" pos="-0.96 0.7 0.9244" quat="0.70711 0 0 -0.70711"><geom name="countertop" type="box" pos="-1.1875 0 0.02" size="0.8125 0.34 0.02" rgba="0.70588 0.68627 0.61961 1" user="1"/></body>
     <geom name="countertop_2" type="box" group="3" pos="-0.96 -0.4875 0.9444" size="0.34 0.8125 0.02"/>
@@ -91,8 +135,12 @@
     <geom name="sink_side_3" type="box" group="3" pos="-0.692 0.7 0.8594" size="0.0045 0.367 0.105"/>
     <geom name="sink_side_2" type="box" group="3" pos="-0.92 0.337 0.8594" size="0.232 0.0045 0.105"/>
     <geom name="sink_side_4" type="box" group="3" pos="-1.148 0.7 0.8594" size="0.0045 0.367 0.105"/>
-    <body name="upper_cabinet_left" pos="-1.3 2.14 1.422" quat="0.70711 0 0 -0.70711"><geom name="upper_cabinet_left" type="box" pos="0 0.1625 0.381" size="0.51 0.1625 0.381" rgba="0.19216 0.36078 0.34902 1" user="1"/></body>
-    <body name="upper_cabinet_right" pos="-1.3 -0.765 1.422" quat="0.70711 0 0 -0.70711"><geom name="upper_cabinet_right" type="box" pos="0 0.1625 0.381" size="0.535 0.1625 0.381" rgba="0.19216 0.36078 0.34902 1" user="1"/></body>
+    <body name="upper_cabinet_left" pos="-1.3 2.14 1.422" quat="0.70711 0 0 -0.70711"><geom name="upper_cabinet_left" type="box" pos="0 0.1525 0.381" size="0.51 0.1525 0.381" rgba="0.19216 0.36078 0.34902 1" user="1"/></body>
+    <body name="upper_cabinet_left_door_1" pos="-0.983 2.395 1.803" quat="0.70711 0 0 -0.70711"><joint name="upper_cabinet_left_door_1_hinge" type="hinge" pos="-0.252 0 -0.378" axis="0 0 1" range="0 110" damping="0.3"/><geom name="upper_cabinet_left_door_1" type="box" pos="0 -0.0015 0" size="0.252 0.0105 0.378" rgba="0.19216 0.36078 0.34902 1" user="1"/></body>
+    <body name="upper_cabinet_left_door_2" pos="-0.983 1.885 1.803" quat="0.70711 0 0 -0.70711"><joint name="upper_cabinet_left_door_2_hinge" type="hinge" pos="0.252 0 -0.378" axis="0 0 1" range="-110 0" damping="0.3"/><geom name="upper_cabinet_left_door_2" type="box" pos="0 -0.0015 0" size="0.252 0.0105 0.378" rgba="0.19216 0.36078 0.34902 1" user="1"/></body>
+    <body name="upper_cabinet_right" pos="-1.3 -0.765 1.422" quat="0.70711 0 0 -0.70711"><geom name="upper_cabinet_right" type="box" pos="0 0.1525 0.381" size="0.535 0.1525 0.381" rgba="0.19216 0.36078 0.34902 1" user="1"/></body>
+    <body name="upper_cabinet_right_door_1" pos="-0.983 -0.4975 1.803" quat="0.70711 0 0 -0.70711"><joint name="upper_cabinet_right_door_1_hinge" type="hinge" pos="-0.2645 0 -0.378" axis="0 0 1" range="0 110" damping="0.3"/><geom name="upper_cabinet_right_door_1" type="box" pos="0 -0.0015 0" size="0.2645 0.0105 0.378" rgba="0.19216 0.36078 0.34902 1" user="1"/></body>
+    <body name="upper_cabinet_right_door_2" pos="-0.983 -1.0325 1.803" quat="0.70711 0 0 -0.70711"><joint name="upper_cabinet_right_door_2_hinge" type="hinge" pos="0.2645 0 -0.378" axis="0 0 1" range="-110 0" damping="0.3"/><geom name="upper_cabinet_right_door_2" type="box" pos="0 -0.0015 0" size="0.2645 0.0105 0.378" rgba="0.19216 0.36078 0.34902 1" user="1"/></body>
 
     <!-- Kitchen appliances and furniture -->
     <body name="faucet" pos="-1.196 0.7 0.9644" quat="0.70711 0 0 0.70711"><geom name="faucet" type="box" pos="0.039 -0.0915 0.2235" size="0.078 0.1305 0.2235" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
@@ -100,17 +148,34 @@
     <body name="kettle" pos="-0.99 1.72 0.9644" quat="0.55253 0 0 -0.83349"><geom name="kettle" type="box" pos="-0.00394 0 0.1025" size="0.13494 0.089 0.1025" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
     <body name="mixing_bowl" pos="-0.84 -0.08 0.9644" quat="0.70711 0 0 -0.70711"><geom name="mixing_bowl" type="box" pos="0 0 0.0532" size="0.14074 0.14074 0.0532" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
     <body name="coffee_mug" pos="-0.74 1.39 0.9644" quat="0.70711 0 0 -0.70711"><freejoint name="coffee_mug__free"/><geom name="coffee_mug" type="box" pos="0.01593 0 0.04745" size="0.05793 0.042 0.04745" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
-    <body name="refrigerator" pos="0.85 3.79 0.05"><geom name="refrigerator" type="box" pos="0 -0.063 0.9" size="0.45 0.403 0.9" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
-    <body name="dishwasher" pos="-1.015 1.5 0.05" quat="0.70711 0 0 0.70711"><geom name="dishwasher" type="box" pos="0 -0.061 0.4225" size="0.3 0.341 0.4225" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <body name="refrigerator" pos="0.85 3.79 0.05"><geom name="refrigerator" type="box" pos="0 0 0.9" size="0.45 0.34 0.9" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <body name="refrigerator_door_1" pos="0.624 3.415 1.243"><joint name="refrigerator_door_1_hinge" type="hinge" pos="-0.223 -0.032 -1.193" axis="0 0 1" range="-110 0" damping="0.3"/><geom name="refrigerator_door_1" type="box" pos="0 0 0" size="0.222 0.032 0.585" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <body name="refrigerator_door_2" pos="1.076 3.415 1.243"><joint name="refrigerator_door_2_hinge" type="hinge" pos="0.223 -0.032 -1.193" axis="0 0 1" range="0 110" damping="0.3"/><geom name="refrigerator_door_2" type="box" pos="0 0 0" size="0.222 0.032 0.585" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <body name="refrigerator_drawer" pos="0.85 3.415 0.366"><geom name="refrigerator_drawer" type="box" pos="0 0 0" size="0.4475 0.032 0.256" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <body name="dishwasher" pos="-1.015 1.5 0.05" quat="0.70711 0 0 0.70711"><geom name="dishwasher" type="box" pos="0 0 0.4225" size="0.3 0.28 0.4225" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <body name="dishwasher_door" pos="-0.701 1.5 0.518" quat="0.70711 0 0 0.70711"><joint name="dishwasher_door_hinge" type="hinge" pos="0 -0.028 -0.364" axis="1 0 0" range="0 90" damping="1"/><geom name="dishwasher_door" type="box" pos="0 0 0" size="0.297 0.0285 0.3635" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
     <body name="dining_table" pos="1.65 -0.9 0.05"><geom name="dining_table" type="box" pos="0 0 0.375" size="0.9 0.46 0.375" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
     <body name="dining_chair_1" pos="2.83 -0.9 0.05" quat="0.70711 0 0 -0.70711"><geom name="dining_chair_1" type="box" pos="0 0 0.45" size="0.235 0.27 0.45" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
     <body name="dining_chair_2" pos="0.47 -0.9 0.05" quat="0.70711 0 0 0.70711"><geom name="dining_chair_2" type="box" pos="0 0 0.45" size="0.235 0.27 0.45" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
-    <body name="interior_door" pos="2.45 4.165 0.05"><geom name="interior_door" type="box" pos="0 -0.0035 1.016" size="0.4065 0.0245 1.016" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <body name="interior_door" pos="2.45 4.165 0.06"><joint name="interior_door_hinge" type="hinge" pos="-0.4065 0 0" axis="0 0 1" range="-90 0" damping="1"/><geom name="interior_door" type="box" pos="0 -0.0035 1.016" size="0.4065 0.0245 1.016" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
 
     <!-- Island: the range between two narrowed island cabinets -->
-    <body name="range" pos="2.45 1.6 0.05" quat="0.70711 0 0 -0.70711"><geom name="range" type="box" pos="0 -0.0615 0.465" size="0.38 0.3765 0.465" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
-    <body name="island_left" pos="2.45 2.3 0.05" quat="0.70711 0 0 -0.70711"><geom name="island_left" type="box" pos="0 0 0.457" size="0.32 0.43 0.457" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
-    <body name="island_right" pos="2.45 0.9 0.05" quat="0.70711 0 0 -0.70711"><geom name="island_right" type="box" pos="0 0 0.457" size="0.32 0.43 0.457" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <body name="range" pos="2.45 1.6 0.05" quat="0.70711 0 0 -0.70711"><geom name="range" type="box" pos="0 0.0055 0.465" size="0.38 0.3095 0.465" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <body name="range_door" pos="2.1106 1.6 0.5058" quat="0.70711 0 0 -0.70711"><joint name="range_door_hinge" type="hinge" pos="0 -0.0346 -0.2658" axis="1 0 0" range="0 90" damping="1"/><geom name="range_door" type="box" pos="0 -0.00005 -0.00005" size="0.377 0.03455 0.28675" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <body name="range_drawer" pos="2.1141 1.6 0.1626" quat="0.70711 0 0 -0.70711"><geom name="range_drawer" type="box" pos="0 -0.00005 -0.00003" size="0.377 0.03105 0.07207" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <body name="range_panel" pos="2.4253 1.6 0.8705" quat="0.70711 0 0 -0.70711"><geom name="range_panel" type="box" pos="0 -0.00005 0" size="0.38 0.33975 0.0725" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <body name="island_left" pos="2.45 2.3 0.05" quat="0.70711 0 0 -0.70711"><geom name="island_left" type="box" pos="0 0.00473 0.434" size="0.28657 0.32465 0.434" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <body name="island_left_door_1" pos="2.12062 2.51499 0.402" quat="0.70711 0 0 -0.70711"><joint name="island_left_door_1_hinge" type="hinge" pos="-0.07126 -0.00946 -0.352" axis="0 0 1" range="-110 0" damping="0.3"/><geom name="island_left_door_1" type="box" pos="-0.00002 0 0" size="0.07108 0.00989 0.339" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <body name="island_left_door_2" pos="2.12062 2.37158 0.402" quat="0.70711 0 0 -0.70711"><joint name="island_left_door_2_hinge" type="hinge" pos="0.07126 -0.00946 -0.352" axis="0 0 1" range="0 110" damping="0.3"/><geom name="island_left_door_2" type="box" pos="0.00002 0 0" size="0.07108 0.00989 0.339" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <body name="island_left_door_3" pos="2.12062 2.22842 0.402" quat="0.70711 0 0 -0.70711"><joint name="island_left_door_3_hinge" type="hinge" pos="-0.07126 -0.00946 -0.352" axis="0 0 1" range="-110 0" damping="0.3"/><geom name="island_left_door_3" type="box" pos="-0.00002 0 0" size="0.07108 0.00989 0.339" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <body name="island_left_door_4" pos="2.12062 2.08501 0.402" quat="0.70711 0 0 -0.70711"><joint name="island_left_door_4_hinge" type="hinge" pos="0.07126 -0.00946 -0.352" axis="0 0 1" range="0 110" damping="0.3"/><geom name="island_left_door_4" type="box" pos="0.00002 0 0" size="0.07108 0.00989 0.339" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <body name="island_left_top" pos="2.45 2.3 0.941" quat="0.70711 0 0 -0.70711"><geom name="island_left_top" type="box" pos="0 0 0" size="0.32 0.43 0.023" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <body name="island_right" pos="2.45 0.9 0.05" quat="0.70711 0 0 -0.70711"><geom name="island_right" type="box" pos="0 0.00473 0.434" size="0.28657 0.32465 0.434" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <body name="island_right_door_1" pos="2.12062 1.11499 0.402" quat="0.70711 0 0 -0.70711"><joint name="island_right_door_1_hinge" type="hinge" pos="-0.07126 -0.00946 -0.352" axis="0 0 1" range="-110 0" damping="0.3"/><geom name="island_right_door_1" type="box" pos="-0.00002 0 0" size="0.07108 0.00989 0.339" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <body name="island_right_door_2" pos="2.12062 0.97158 0.402" quat="0.70711 0 0 -0.70711"><joint name="island_right_door_2_hinge" type="hinge" pos="0.07126 -0.00946 -0.352" axis="0 0 1" range="0 110" damping="0.3"/><geom name="island_right_door_2" type="box" pos="0.00002 0 0" size="0.07108 0.00989 0.339" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <body name="island_right_door_3" pos="2.12062 0.82842 0.402" quat="0.70711 0 0 -0.70711"><joint name="island_right_door_3_hinge" type="hinge" pos="-0.07126 -0.00946 -0.352" axis="0 0 1" range="-110 0" damping="0.3"/><geom name="island_right_door_3" type="box" pos="-0.00002 0 0" size="0.07108 0.00989 0.339" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <body name="island_right_door_4" pos="2.12062 0.68501 0.402" quat="0.70711 0 0 -0.70711"><joint name="island_right_door_4_hinge" type="hinge" pos="0.07126 -0.00946 -0.352" axis="0 0 1" range="0 110" damping="0.3"/><geom name="island_right_door_4" type="box" pos="0.00002 0 0" size="0.07108 0.00989 0.339" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <body name="island_right_top" pos="2.45 0.9 0.941" quat="0.70711 0 0 -0.70711"><geom name="island_right_top" type="box" pos="0 0 0" size="0.32 0.43 0.023" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
     <geom name="range_worktop" type="box" rgba="0.85748 0.84468 0.82277 1" pos="2.8225 1.6 0.9412" size="0.0575 0.38 0.0232"/>
     <geom name="range_back" type="box" rgba="0.57647 0.38431 0.24706 1" pos="2.7985 1.6 0.484" size="0.0335 0.38 0.434"/>
 
@@ -128,9 +193,9 @@
     <geom name="wall_bathroom_back" type="box" group="3" pos="6.65 3.2 1.35" size="0.05 0.95 1.3"/>
 
     <!-- Doors, and the furniture of the bedroom and the bathroom -->
-    <body name="pantry_door" pos="-0.25 4.221 0.05"><geom name="pantry_door" type="box" pos="0 -0.0035 1.016" size="0.4065 0.0245 1.016" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
-    <body name="bedroom_door" pos="4.26 -0.57 0.05" quat="0.99619 0 0 -0.08716"><geom name="bedroom_door" type="box" pos="0 -0.0035 1.016" size="0.4065 0.0245 1.016" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
-    <body name="bathroom_door" pos="4.588 2.71 0.05" quat="0.64279 0 0 0.76604"><geom name="bathroom_door" type="box" pos="0 -0.0035 1.016" size="0.4065 0.0245 1.016" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <body name="pantry_door" pos="-0.25 4.2 0.06"><joint name="pantry_door_hinge" type="hinge" pos="-0.4065 0 0" axis="0 0 1" range="-90 0" damping="1"/><geom name="pantry_door" type="box" pos="0 -0.0035 1.016" size="0.4065 0.0245 1.016" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <body name="bedroom_door" pos="3.75 -0.05 0.06" quat="0.70711 0 0 0.70711"><joint name="bedroom_door_hinge" type="hinge" pos="-0.4065 0 0" axis="0 0 1" range="-90 90" damping="1"/><geom name="bedroom_door" type="box" pos="0 -0.0035 1.016" size="0.4065 0.0245 1.016" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <body name="bathroom_door" pos="5.1 2.2 0.06"><joint name="bathroom_door_hinge" type="hinge" pos="-0.4065 0 0" axis="0 0 1" range="-90 90" damping="1"/><geom name="bathroom_door" type="box" pos="0 -0.0035 1.016" size="0.4065 0.0245 1.016" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
     <body name="bed" pos="6.27 -0.35 0.05" quat="0.70711 0 0 -0.70711"><geom name="bed" type="box" pos="0 0 0.52" size="0.87 1.12 0.52" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
     <body name="bed_pillow_1" pos="6.98 0.05 0.6" quat="0.70711 0 0 -0.70711"><geom name="bed_pillow_1" type="box" pos="0 0 0.0715" size="0.35846 0.25228 0.0715" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
     <body name="bed_pillow_2" pos="6.98 -0.75 0.6" quat="0.70711 0 0 -0.70711"><geom name="bed_pillow_2" type="box" pos="0 0 0.0715" size="0.35846 0.25228 0.0715" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
@@ -139,7 +204,10 @@
     <body name="table_lamp_1" pos="7.2 0.85 0.65" quat="0.70711 0 0 -0.70711"><geom name="table_lamp_1" type="box" pos="0 0 0.32" size="0.18 0.18 0.32" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
     <body name="table_lamp_2" pos="7.17 -1.55 0.65" quat="0.70711 0 0 -0.70711"><geom name="table_lamp_2" type="box" pos="0 0 0.32" size="0.18 0.18 0.32" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
     <body name="dresser" pos="4.8 -1.615 0.05" quat="0 0 0 -1"><geom name="dresser" type="box" pos="0 -0.0165 0.57" size="0.45 0.2465 0.57" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
-    <body name="vanity" pos="5.1 3.8595 0.05"><geom name="vanity" type="box" pos="0 -0.00165 0.935" size="0.46 0.29215 0.935" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <body name="vanity" pos="5.1 3.8595 0.05"><geom name="vanity" type="box" pos="0 0.0235 0.935" size="0.448 0.2665 0.935" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <body name="vanity_door_1" pos="4.8762 3.6035 0.377"><joint name="vanity_door_1_hinge" type="hinge" pos="-0.2232 -0.012 -0.327" axis="0 0 1" range="-110 0" damping="0.3"/><geom name="vanity_door_1" type="box" pos="0.00005 0 0" size="0.22175 0.0115 0.314" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <body name="vanity_door_2" pos="5.3238 3.6035 0.377"><joint name="vanity_door_2_hinge" type="hinge" pos="0.2232 -0.012 -0.327" axis="0 0 1" range="0 110" damping="0.3"/><geom name="vanity_door_2" type="box" pos="-0.00005 0 0" size="0.22175 0.0115 0.314" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
+    <body name="vanity_top" pos="5.1 3.8595 0.893"><geom name="vanity_top" type="box" pos="0 0 0" size="0.46 0.2905 0.027" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
     <body name="toilet" pos="4.22 3.785 0.05"><geom name="toilet" type="box" pos="0 0.0042 0.401" size="0.2015 0.3543 0.401" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
     <body name="bathtub" pos="6.219 3.388 0.05" quat="0.70711 0 0 -0.70711"><geom name="bathtub" type="box" pos="0 0 0.255" size="0.762 0.381 0.255" rgba="0.54902 0.52157 0.47843 1" user="1"/></body>
     <geom name="mattress" type="box" rgba="0.91373 0.89412 0.84706 1" pos="6.27 -0.35 0.49" size="1.05 0.8 0.11"/>

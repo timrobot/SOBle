@@ -1,5 +1,5 @@
 /**
- * Climb's microcontroller (slot 0, device 0): the frames its firmware reads
+ * Monopod's microcontroller (slot 0, device 0): the frames its firmware reads
  * and writes. The app hands over model units (° for J1–J3, rad/s for the
  * wheels, inches for the stance); the encoder calibrations live only here.
  */
@@ -24,7 +24,10 @@ const JOINTS = {
   J3: { degrees: [0.66322512 * DEG, 2.31133953 * DEG], counts: [1066, 2140] },
 }
 const WHEELS = ['front_left_wheel', 'front_right_wheel', 'rear_left_wheel', 'rear_right_wheel']
-/** Wheel speed (rad/s) whose int8 command is ±100. */
+/**
+ * Wheel speed (rad/s, 75 rpm) whose int8 command is ±100, the firmware's full
+ * speed. The simulated wheels go to 112.5 rpm; the robot gets ±100 past 75.
+ */
 const WHEEL_FULL = 7.854
 /** The commanded stance (in) spans the whole int32 range. */
 const STANCE = { height: [2.05, 10.4], forward: [1.07, 10.6] }
