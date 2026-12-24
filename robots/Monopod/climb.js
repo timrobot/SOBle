@@ -4,9 +4,10 @@
  * Sticks:
  *   generic / steam: lx / ly / rx → four 45° omni wheels.
  *   mobile:          -ly forward, lx yaw right → differential drive.
- * Actions (climb.py 1–4), in climbing order:
+ * Moves (climb.py 1–4), in climbing order:
  *   Raise    → height 10.4 in   Lunge   → forward 10.6 in (+60 rpm wheels if height > 5 in)
  *   Lift leg → height 2.05 in   Retract → forward 1.07 in (−60 rpm wheels if height > 5 in)
+ * Step up runs the four in that order; Step down undoes them, last one first.
  *
  * Runs at the 10 Hz (`LIFT_DT = 0.1 s`) motor_control plan rate (matching
  * stair_climber/env.py and hardware transmission). Position targets are
@@ -325,13 +326,20 @@ function startCommand(nextMode, nextH, nextF, curH, curF) {
   targetForward = clampedF;
 }
 
+/** At rest between a stair step's moves: the joints (°) read this close to their command. */
+const ARRIVED_DEG = 3;
+/** A stair step gives up after its leg stands still this many ticks short of its command (disabled, blocked). */
+const STUCK_TICKS = 20;
+/** The stair step running: the moves left, and how many ticks the leg has been stuck. Null for none. */
+let stairStep = null;
+
 /**
  * The leg's four moves, in climbing order. `target` is the stance (in) each
  * goes to, holding the axis it leaves out; `pose` is where it leaves the leg
  * when they run in order, which its icon draws. Height is the ankle's drop
  * below the hip, forward how far behind it.
  */
-const ACTIONS = {
+const MOVES = {
   Raise: {
     description: 'Push the foot down to lift the body above the step.',
     target: { height: CLIMB_HEIGHT_IN },
@@ -356,10 +364,64 @@ const ACTIONS = {
   },
 };
 
+/** Brings the leg in from wherever single moves left it; already there, it takes no time. */
+const TIDY = ['Lift leg', 'Retract'];
+const STAIRS_ICON = 'M 6 21 L 11 21 L 11 15.5 L 16 15.5 L 16 10 L 21 10';
+
+/**
+ * Whole stair steps. Going down backs off the step: each climbing move is
+ * undone by going to the stance it started from, so the leg reaches back
+ * (undoing Retract), the foot goes down to the step below (Lift leg), the
+ * body rolls back over it (Lunge) and comes down (Raise).
+ */
+const STAIR_STEPS = {
+  'Step up': {
+    description: 'Climb one step. Stop within 2 in of it first.',
+    moves: [...TIDY, 'Raise', 'Lunge', 'Lift leg', 'Retract'],
+    icon: `${STAIRS_ICON} M 6 14 L 6 4 M 2.5 7.5 L 6 4 L 9.5 7.5`,
+  },
+  'Step down': {
+    description: 'Back down one step. Line the rear wheels up with its edge first.',
+    moves: [...TIDY, 'Lunge', 'Raise', 'Retract', 'Lift leg'],
+    icon: `${STAIRS_ICON} M 6 4 L 6 14 M 2.5 10.5 L 6 14 L 9.5 10.5`,
+  },
+};
+
 /** The actions the magic wand lists. */
 export function metadata() {
-  const icons = poseIcons(Object.values(ACTIONS).map(({ pose }) => pose));
-  return Object.entries(ACTIONS).map(([name, { description }], i) => ({ name, description, icon: icons[i] }));
+  const icons = poseIcons(Object.values(MOVES).map(({ pose }) => pose));
+  return [
+    ...Object.entries(STAIR_STEPS).map(([name, { description, icon }]) => ({ name, description, icon })),
+    ...Object.entries(MOVES).map(([name, { description }], i) => ({ name, description, icon: icons[i] })),
+  ];
+}
+
+function startMove(name, curH, curF) {
+  const { height = curH, forward = curF } = MOVES[name].target;
+  startCommand(name, height, forward, curH, curF);
+}
+
+/**
+ * Starts a stair step's next move once the last one is done: commanded, and
+ * the measured leg there and still (`moved`: ° since the last tick, `behind`:
+ * ° from the command). A leg that cannot follow ends the step where it is,
+ * so enabling the motors again does not carry on with it.
+ */
+function advanceStairStep({ behind, moved, curH, curF }) {
+  const still = moved <= SETTLED_DEG;
+  if (behind <= ARRIVED_DEG) {
+    stairStep.stuck = 0;
+    if (!still || !pathArrived(cmdJ1, cmdJ2, targetHeight, targetForward)) return;
+    const next = stairStep.moves.shift();
+    if (next) startMove(next, curH, curF);
+    else stairStep = null;
+    return;
+  }
+  stairStep.stuck = still ? stairStep.stuck + 1 : 0;
+  if (stairStep.stuck > STUCK_TICKS) {
+    stairStep = null;
+    mode = 'neutral';
+  }
 }
 
 export function step(outputs, input, ui, gamepad, action) {
@@ -386,6 +448,7 @@ export function step(outputs, input, ui, gamepad, action) {
       if (!moving && !away) adopting = false;
     }
   }
+  const moved = Math.max(Math.abs(sensJ1 - (lastSensJ1 ?? sensJ1)), Math.abs(sensJ2 - (lastSensJ2 ?? sensJ2)));
   lastSensJ1 = sensJ1;
   lastSensJ2 = sensJ2;
 
@@ -394,6 +457,7 @@ export function step(outputs, input, ui, gamepad, action) {
     const heightChanged = previousUi && ui.height !== previousUi.height;
     const forwardChanged = previousUi && ui.forward !== previousUi.forward;
     if (heightChanged || forwardChanged) {
+      stairStep = null;
       startCommand('ui', heightChanged ? ui.height : (targetHeight ?? curH),
         forwardChanged ? ui.forward : (targetForward ?? curF), curH, curF);
     }
@@ -401,8 +465,18 @@ export function step(outputs, input, ui, gamepad, action) {
   }
 
   // Immediate state switching on an action — no settle tolerance or latch lock.
-  const target = ACTIONS[action]?.target;
-  if (target) startCommand(action, target.height ?? curH, target.forward ?? curF, curH, curF);
+  // A new one, or a Skill Variable, replaces a stair step under way.
+  if (Object.hasOwn(STAIR_STEPS, action ?? '')) {
+    const [first, ...moves] = STAIR_STEPS[action].moves;
+    stairStep = { moves, stuck: 0 };
+    startMove(first, curH, curF);
+  } else if (Object.hasOwn(MOVES, action ?? '')) {
+    stairStep = null;
+    startMove(action, curH, curF);
+  } else if (stairStep) {
+    const behind = Math.max(Math.abs(sensJ1 - cmdJ1), Math.abs(sensJ2 - cmdJ2));
+    advanceStairStep({ behind, moved, curH, curF });
+  }
 
   let legMoving = false;
   if (mode !== 'neutral') {
@@ -430,10 +504,10 @@ export function step(outputs, input, ui, gamepad, action) {
   const J1 = clamp(cmdJ1, J1_MIN_DEG, J1_MAX_DEG);
   const J2 = clamp(cmdJ2, J2_MIN_DEG, J2_MAX_DEG);
   const { height, forward } = stanceFromJointsDeg(J1, J2);
-  const roll = ACTIONS[mode]?.wheels;
-  const wheels = roll && height > WHEEL_ROLL_MIN_HEIGHT_IN + 1e-9 && legMoving && !stickActive
-    ? tankWheels(roll)
-    : omniWheels(gamepad);
+  const roll = MOVES[mode]?.wheels;
+  const rolling = roll && height > WHEEL_ROLL_MIN_HEIGHT_IN + 1e-9 && legMoving;
+  // A stair step has the wheels to itself: driving off its foot midway would tip the robot.
+  const wheels = rolling && (stairStep || !stickActive) ? tankWheels(roll) : omniWheels(stairStep ? null : gamepad);
 
   return {
     ...wheels,
