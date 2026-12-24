@@ -1,7 +1,9 @@
 <mujoco model="stairs">
   <!--
-    Nine wooden stairs up to a landing with a goal pad, in the corner of a
-    room. A scene: it holds no robot. A robot starts at the origin, facing
+    Nine wooden stairs with guardrails, up to a landing with a goal pad, in a
+    room with two windows. A dresser stands at the bottom and a nightstand at
+    the end of the landing, both with flowers, and a loose can of cola stands
+    on the goal pad. A scene: it holds no robot. A robot starts at the origin, facing
     +x, on the wooden ground block, so nothing else stands within 0.2 m of
     it (docs/selection.md). Touching the goal pad shows the message in
     <custom> (docs/events.md).
@@ -15,7 +17,8 @@
       first riser       = 9.25 in = 0.23495 m (4 in ahead of the Monopod robot's front wheels)
       sensor pad        = 1 mm thick, 5 in deep (center half of the 10 in tread)
       ground block      = 2 in   = 0.0508 m thick, 144 in = 3.6576 m wide
-      walls             = 2 in thick, 96 in = 2.4384 m high, standing on the block
+      walls             = 2 in thick, 168 in = 4.2672 m high, 96 in over the landing
+      guardrails        = 36 in = 0.9144 m over the step fronts and the landing
 
     Stairs run in +x and are open underneath. The underside is a slope
     parallel to the flight, then flat under the landing, 2 in = 0.0508 m
@@ -27,7 +30,13 @@
     ends at the far wall. It is boxes, not a MuJoCo plane: plane geoms are
     infinite half-spaces, so a plane at landing height would solid-fill
     everything below it and bury the stairs.
+
+    The walls, guardrails and furniture are GLB objects: bodies touched as
+    their box or cylinder and drawn as the file their <name>__glb text names
+    (docs/scene-file.md). scripts/stairs-models.py draws the walls, from the
+    inside only, so the near ones never hide the robot, and the guardrails.
   -->
+  <size nuser_geom="5"/>
   <asset>
     <!-- The sky is CSS skyblue. The wood is drawn by scripts/wood-textures.py. -->
     <texture type="skybox" builtin="flat" rgb1="0.529 0.808 0.922" rgb2="0.529 0.808 0.922" width="64" height="384"/>
@@ -36,10 +45,8 @@
     <!-- Repeats per meter: 48 in of 6 in floor boards, and 24 × 48 in of solid wood with its grain across the stairs. -->
     <material name="ground" texture="wood_planks" texuniform="true" texrepeat="0.8202 0.8202" rgba="1 1 1 1" reflectance="0.05"/>
     <material name="stair" texture="wood_grain" texuniform="true" texrepeat="1.6404 0.8202" rgba="1 1 1 1" reflectance="0.05"/>
-    <!-- The light only grazes the walls; the emission keeps them off-white, not gray. -->
-    <material name="wall" rgba="0.98 0.96 0.9 1" emission="0.5"/>
     <material name="pad" rgba="0.15 0.65 0.35 1" reflectance="0.1"/>
-    <material name="goal" rgba="0.85 0.2 0.15 1" reflectance="0.1"/>
+    <material name="goal" rgba="1 0.71 0.76 1" reflectance="0.1"/>
     <!--
       One step, its origin at the middle of the tread top: flat on top,
       upright in front and behind, sloped below. The first step's slope is cut
@@ -47,27 +54,66 @@
     -->
     <mesh name="first_step" vertex="-0.127 -0.6096 -0.001  -0.127 0.6096 -0.001  0.127 -0.6096 -0.001  0.127 0.6096 -0.001  0.127 -0.6096 -0.0508  0.127 0.6096 -0.0508  -0.0635 -0.6096 -0.2032  -0.0635 0.6096 -0.2032  -0.127 -0.6096 -0.2032  -0.127 0.6096 -0.2032"/>
     <mesh name="step" vertex="-0.127 -0.6096 -0.001  -0.127 0.6096 -0.001  0.127 -0.6096 -0.001  0.127 0.6096 -0.001  0.127 -0.6096 -0.0508  0.127 0.6096 -0.0508  -0.127 -0.6096 -0.254  -0.127 0.6096 -0.254"/>
+    <!-- Touched as a guardrail along the stairs: from the slope through the treads' backs up to the rail. -->
+    <mesh name="stair_guard" vertex="0.23495 -0.03 0.0508  0.23495 0.03 0.0508  2.26695 -0.03 1.6764  2.26695 0.03 1.6764  2.26695 -0.03 2.794  2.26695 0.03 2.794  0.23495 -0.03 1.1684  0.23495 0.03 1.1684"/>
   </asset>
 
   <custom>
     <text name="goal_pad__event" data="**Good job!** You made it to the top of the stairs."/>
+    <text name="roble__format" data="roble scene 1"/>
+    <text name="wall_left__glb" data="stairs/walls.glb#left"/>
+    <text name="wall_far__glb" data="stairs/walls.glb#far"/>
+    <text name="wall_right__glb" data="stairs/walls.glb#right"/>
+    <text name="wall_near__glb" data="stairs/walls.glb#near"/>
+    <text name="guardrail_left__glb" data="stairs/guardrails.glb#left"/>
+    <text name="guardrail_right__glb" data="stairs/guardrails.glb#right"/>
+    <text name="dresser__glb" data="stairs/dresser.glb"/>
+    <text name="dresser_vase__glb" data="stairs/flower-vase.glb"/>
+    <text name="dresser_flowers__glb" data="stairs/cut-flower-bouquet-stem-cluster.glb"/>
+    <text name="nightstand__glb" data="stairs/nightstand.glb"/>
+    <text name="nightstand_vase__glb" data="stairs/flower-vase.glb"/>
+    <text name="nightstand_flowers__glb" data="stairs/cut-flower-bouquet-stem-cluster.glb"/>
+    <text name="can_of_cola__glb" data="stairs/carbonated-soda.glb"/>
   </custom>
 
   <worldbody>
     <light pos="0 0 4" dir="0 0 -1" directional="true"/>
     <camera name="side" pos="-0.16505 -3.2 1.4" xyaxes="1 0 0 0 0.35 0.94"/>
 
-    <!-- Not drawn: catches a robot that drives off the open sides of the block. -->
+    <!-- Not drawn: catches anything that leaves the room. -->
     <geom name="floor" type="plane" size="6 4 0.1"/>
 
-    <!--
-      The ground block's top is at z = 0.0508. Walls stand on its left (+y)
-      and far (+x) edges; the near and right sides stay open, for the view
-      and for driving around the stairs.
-    -->
+    <!-- The ground block's top is at z = 0.0508. -->
     <geom name="ground" type="box" material="ground" pos="1.895475 0 0.0254" size="3.724275 1.8288 0.0254"/>
-    <geom name="wall_left" type="box" material="wall" pos="1.870075 1.8034 1.27" size="3.698875 0.0254 1.2192"/>
-    <geom name="wall_far" type="box" material="wall" pos="5.59435 0 1.27" size="0.0254 1.8288 1.2192"/>
+
+    <!-- Walls on the block's edges: left (+y), far (+x), right and near. -->
+    <body name="wall_left"><geom name="wall_left" type="box" pos="1.895475 1.8034 2.1844" size="3.724275 0.0254 2.1336" rgba="0.98 0.96 0.9 1" user="1"/></body>
+    <body name="wall_far"><geom name="wall_far" type="box" pos="5.59435 0 2.1844" size="0.0254 1.778 2.1336" rgba="0.98 0.96 0.9 1" user="1"/></body>
+    <body name="wall_right"><geom name="wall_right" type="box" pos="1.895475 -1.8034 2.1844" size="3.724275 0.0254 2.1336" rgba="0.98 0.96 0.9 1" user="1"/></body>
+    <body name="wall_near"><geom name="wall_near" type="box" pos="-1.8034 0 2.1844" size="0.0254 1.778 2.1336" rgba="0.98 0.96 0.9 1" user="1"/></body>
+
+    <!--
+      Guardrails, flush with the sides of the stairs: 43 in are free between
+      them. Each is drawn whole; its box is the part along the landing, and
+      the geom in group 3, which is never drawn, the part along the stairs.
+    -->
+    <body name="guardrail_left"><geom name="guardrail_left" type="box" pos="3.91795 0.5796 2.3368" size="1.651 0.03 0.4572" rgba="0.66 0.44 0.25 1" user="1"/></body>
+    <body name="guardrail_right"><geom name="guardrail_right" type="box" pos="3.91795 -0.5796 2.3368" size="1.651 0.03 0.4572" rgba="0.66 0.44 0.25 1" user="1"/></body>
+    <geom name="stair_guard_left" type="mesh" mesh="stair_guard" group="3" pos="0 0.5796 0"/>
+    <geom name="stair_guard_right" type="mesh" mesh="stair_guard" group="3" pos="0 -0.5796 0"/>
+
+    <!-- At the bottom, under the window beside the stairs. -->
+    <body name="dresser" pos="0.2 1.545 0.0508"><geom name="dresser" type="box" pos="0 -0.0165 0.57" size="0.45 0.2465 0.57" rgba="0.55 0.38 0.29 1" user="1"/></body>
+    <body name="dresser_vase" pos="-0.08 1.545 1.1908"><geom name="dresser_vase" type="cylinder" pos="0 0 0.135" size="0.072 0.135" rgba="0.36 0.56 0.58 1" user="1"/></body>
+    <body name="dresser_flowers" pos="-0.08 1.545 1.2608"><geom name="dresser_flowers" type="cylinder" pos="0 0 0.33" size="0.1275 0.1306" rgba="0.95 0.7 0.78 1" user="1"/></body>
+
+    <!-- At the end of the landing, under the window there, on the robot's left. -->
+    <body name="nightstand" pos="5.366 0.28 1.8796" quat="0.70710678 0 0 -0.70710678"><geom name="nightstand" type="box" pos="0 -0.0165 0.3" size="0.26 0.2165 0.3" rgba="0.55 0.38 0.29 1" user="1"/></body>
+    <body name="nightstand_vase" pos="5.366 0.28 2.4796"><geom name="nightstand_vase" type="cylinder" pos="0 0 0.135" size="0.072 0.135" rgba="0.36 0.56 0.58 1" user="1"/></body>
+    <body name="nightstand_flowers" pos="5.366 0.28 2.5496"><geom name="nightstand_flowers" type="cylinder" pos="0 0 0.33" size="0.1275 0.1306" rgba="0.95 0.7 0.78 1" user="1"/></body>
+
+    <!-- Loose: the damping on its free joint lets the robot push it (docs/scene-file.md). Only the robot sets off the goal pad. -->
+    <body name="can_of_cola" pos="2.90195 0 1.8796"><joint name="can_of_cola__free" type="free" damping="0.0005"/><geom name="can_of_cola" type="cylinder" pos="0 0 0.06145" size="0.033035 0.06145" rgba="0.8 0.15 0.12 1" user="1"/></body>
 
     <!--
       Nine stairs. Step i starts at x = 0.23495 + (i-1)*tread, top at

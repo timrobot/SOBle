@@ -44,7 +44,7 @@ function meetsGapMinimums({ sx, sz } = {}) {
 export function init() {
   completedControls.clear()
   return {
-    message: '## Welcome to Plug the Wall\nLet’s start with the basic controls.',
+    message: '## Plug the Wall\nThis time you’re the builder: there’s a gap in this wall, and you’ll make a block to plug it. First, let’s get a good look around.',
     options: { next: 'showOrbit' },
   }
 }
@@ -52,8 +52,8 @@ export function init() {
 export function showOrbit() {
   return {
     message: {
-      desktop: 'The **viewport** shows the 3D scene. Hold the **right mouse button** and drag to **orbit** the camera around it.',
-      mobile: 'The **viewport** shows the 3D scene. Drag the background with **one finger** to **orbit** the camera around it.',
+      desktop: 'Hold the **right mouse button** and drag to **orbit** the camera around the scene.',
+      mobile: 'Drag the background with **one finger** to **orbit** the camera around the scene.',
     },
     options: {
       next: 'showPan',
@@ -138,7 +138,7 @@ export function showZoom() {
 
 export function showGap() {
   return {
-    message: 'There’s a gap between the two walls. Let’s put a block in the middle of it.',
+    message: 'Now for the gap between the two walls. Let’s put a block in the middle of it.',
     options: { next: 'showPlacement' },
   }
 }
