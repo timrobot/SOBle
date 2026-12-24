@@ -32,10 +32,10 @@ const KEY2_FORWARD_IN = 10.6;
 const HOME_FORWARD_IN = 1.07;
 const WHEEL_ROLL_MIN_HEIGHT_IN = 5.0;
 
-/** Drive wheels: ±112.5 rpm → rad/s, and ±150 rpm turning on the spot; Lunge / Retract roll at ±60 rpm (matching climb.py). */
+/** Drive wheels: ±112.5 rpm → rad/s, and ±80 rpm turning on the spot; Lunge / Retract roll at ±60 rpm (matching climb.py). */
 const WHEEL_RPM = 112.5;
 const WHEEL_RAD_S = (WHEEL_RPM * 2 * Math.PI) / 60;
-const TURN_RPM = 150;
+const TURN_RPM = 80;
 const TURN_RAD_S = (TURN_RPM * 2 * Math.PI) / 60;
 /** Most a driven wheel's speed changes per tick: full speed in 0.3 s, and to a stop in 0.2 s. */
 const SPEED_UP = WHEEL_RAD_S / 2.5;
@@ -228,15 +228,16 @@ function pathArrived(j1Deg, j2Deg, targetH, targetF) {
   return Math.abs(x - xGoal) < 1e-4 && Math.abs(z - zGoal) < 1e-4;
 }
 
-/** Wheel speeds (rad/s) for a mix of -1 to 1 per wheel: its turning part has its own top speed. */
+/** Wheel speeds (rad/s) for a mix of -1 to 1 per wheel: its turning part has its own, lower top speed. */
 function wheelSpeeds(frontLeft, frontRight, rearLeft, rearRight) {
   const turn = (frontLeft - frontRight + rearLeft - rearRight) / 4;
   const extra = turn * (TURN_RAD_S - WHEEL_RAD_S);
+  const speed = (mix, side) => clamp(mix * WHEEL_RAD_S + side * extra, -WHEEL_RAD_S, WHEEL_RAD_S);
   return {
-    front_left_wheel: frontLeft * WHEEL_RAD_S + extra,
-    front_right_wheel: frontRight * WHEEL_RAD_S - extra,
-    rear_left_wheel: rearLeft * WHEEL_RAD_S + extra,
-    rear_right_wheel: rearRight * WHEEL_RAD_S - extra,
+    front_left_wheel: speed(frontLeft, 1),
+    front_right_wheel: speed(frontRight, -1),
+    rear_left_wheel: speed(rearLeft, 1),
+    rear_right_wheel: speed(rearRight, -1),
   };
 }
 

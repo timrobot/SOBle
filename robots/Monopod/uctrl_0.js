@@ -26,7 +26,7 @@ const JOINTS = {
 const WHEELS = ['front_left_wheel', 'front_right_wheel', 'rear_left_wheel', 'rear_right_wheel']
 /**
  * Wheel speed (rad/s, 75 rpm) whose int8 command is ±100, the firmware's full
- * speed. The simulated wheels go to 150 rpm; past 75 all four are scaled down
+ * speed. The simulated wheels go to 112.5 rpm; past 75 all four are scaled down
  * together, so the robot still turns the way the stick asks.
  */
 const WHEEL_FULL = 7.854
