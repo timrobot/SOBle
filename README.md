@@ -4,11 +4,11 @@
 
 *Image and Design attributed to @BIO-SS*
 
-The SO101 Platform is a BLE-controlled four-wheeled differential drive with two powered wheels. It reports heading, pitch, roll, and wheel encoder positions. It is designed to work with the SO-101 robot arm, and supports an optional gripper-mounted camera for AprilTag detection or live video streaming over WiFi.
+The SO101 Platform is a BLE-controlled four-wheeled differential drive with two powered wheels. It reports heading, pitch, roll, and wheel encoder positions. It is designed to work with the SO-101 robot arm, and supports an optional gripper-mounted camera for AprilTag detection.
 
 ### Documentation 📖
 
-For the full documention, check out the [wiki](https://github.com/timrobot/SOBle/wiki/Home) which contains both the [assembly guide](https://github.com/timrobot/SOBle/wiki/Assembly-Guide) and [tutorials](https://github.com/timrobot/SOBle/wiki/Home#Tutorials) for some classical algorithms involving Apriltags.
+The BLE wire format is in [`comms.md`](comms.md). For the full documention, check out the [wiki](https://github.com/timrobot/SOBle/wiki/Home) which contains both the [assembly guide](https://github.com/timrobot/SOBle/wiki/Assembly-Guide) and [tutorials](https://github.com/timrobot/SOBle/wiki/Home#Tutorials) for some classical algorithms involving Apriltags.
 
 ### Building the SO-101 Platform
 
@@ -53,8 +53,8 @@ platform.drive(0, 0)
 
 # if you have a raspi+camera attached, you can also detect apriltags
 detections = platform.detectApriltags(estimate_tag_pose=True)
-for tag_id, corners, R, t in detections:
-    print(f"[{tag_id}]: {corners} {R} {t}")
+for tag_family, tag_id, corners, R, t in detections:
+    print(f"[{tag_family}:{tag_id}]: {corners} {R} {t}")
 ```
 
 ---
@@ -151,12 +151,10 @@ platform = SO101Platform("Capybara") # or whatever the name appears on the LCD
 
 | Method                            | Returns                             | Notes                                                                                         |
 | --------------------------------- | ----------------------------------- | --------------------------------------------------------------------------------------------- |
-| `drive(left, right, left2=0, right2=0)` | —                             | Each **−125 … 125** (clamped). Optional `left2`/`right2` for the second wheel pair.           |
-| `wheelEncoders()`                   | `tuple[int, int, int, int]`         | `(left, right, left2, right2)`, each **0 … 4095** (four 12-bit values packed in **6** bytes). |
+| `drive(left, right)` | —                                   | Each **−125 … 125** (clamped).                                                                |
+| `wheelEncoders()`                   | `tuple[int, int]`                   | `(left, right)`, each **0 … 4095**.                                                           |
 | `setArmPositions(joints)`         | —                                   | **6** values, each **0 … 4095** (12-bit). Order **J1 … J6**. Pass **`[]`** to disengage arm. |
 | `getArmPositions()`               | `list[int]`                         | **6** raw encoder values **J1 … J6** from follower arm; **`[]`** if no state yet.             |
-| `setLegPositions(joints)`         | —                                   | **8** values, each **0 … 4095** (12-bit). Order **J11 … J18**. Pass **`[]`** to disengage legs. |
-| `getLegPositions()`               | `list[int]`                         | **8** raw encoder values **J11 … J18**; **`[]`** if no state yet.                              |
 | `imuRotation()`                     | `tuple[float, float, float]`        | IMU roll, pitch, heading in **degrees**.                                                          |
 | `imuQuaternion()`              | `tuple[float, float, float, float]` | IMU unit quaternion **(w, x, y, z)**.                                                             |
 
@@ -167,8 +165,7 @@ platform = SO101Platform("Capybara") # or whatever the name appears on the LCD
 | Method                                                             | Returns                                       | Notes                                                                                                           |
 | ------------------------------------------------------------------ | --------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
 | `raspiAlive()`                                                  | `bool`                                        | Pi serial seen recently.                                                                                        |
-| `detectApriltags(estimate_tag_pose=False, camera_params=..., tag_size=3)` | `list` | Tag id plus four corner `(x, y)` pairs (**lb, rb, rt, lt**). Returns **`[]`** if no state yet or no tags in view. Pass `estimate_tag_pose=True` for `(tag_id, corners, R, tvec)` per tag. `tag_size` is the physical outer edge length in your chosen unit (e.g. inches); `tvec` uses the same unit. |
-| `setTagFamily(family)`                                             | —                                             | `'tag16h5'`, `'tag25h9'`, or `'tag36h11'`. |
+| `detectApriltags(estimate_tag_pose=False, camera_params=..., tag_size=3)` | `list` | Tag family, tag id, and four corner `(x, y)` pairs (**lb, rb, rt, lt**). Returns **`[]`** if no state yet or no tags in view. Pass `estimate_tag_pose=True` for `(tag_family, tag_id, corners, R, tvec)` per tag. `tag_size` is the physical outer edge length in your chosen unit (e.g. inches); `tvec` uses the same unit. |
 
 
 #### AprilTags — corners and image
@@ -178,11 +175,11 @@ platform = SO101Platform("Capybara") # or whatever the name appears on the LCD
 | Item         | Value                                                                               |
 | ------------ | ----------------------------------------------------------------------------------- |
 | Image size   | **1280 × 720** pixels                                                               |
-| Tag family   | **tag16h5** by default; use `setTagFamily()` for **tag25h9** or **tag36h11**        |
+| Tag family   | Stamped on each record. The Pi detects **tag16h5**, **tag25h9**, **tag36h11**, **tagStandard41h12**, and **tagStandard52h13**. |
 | Corner order | **lb, rb, rt, lt** — each corner `(x, y)` float pixels                              |
 | `x` range    | **0 … 1280**                                                                        |
 | `y` range    | **0 … 720**                                                                         |
-| Max tags     | **10**                                                                              |
+| Max tags     | **8**                                                                               |
 | `R`          | **3 × 3** rotation matrix (`np.ndarray`, `float64`)                                 |
 | `t`          | **3 × 1** translation vector (`np.ndarray`, `float64`); same unit as `tag_size` when pose is estimated |
 
@@ -192,13 +189,13 @@ platform = SO101Platform("Capybara") # or whatever the name appears on the LCD
 ```python
 >>> platform.detectApriltags()
 [
-    (0, [
+    (0, 0, [
         (612.4, 388.2),   # lb
         (667.8, 388.2),   # rb
         (667.8, 331.6),   # rt
         (612.4, 331.6),   # lt
     ]),
-    (3, [
+    (0, 3, [
         (118.4, 142.3),
         (182.0, 140.0),
         (180.2, 198.1),
@@ -207,4 +204,4 @@ platform = SO101Platform("Capybara") # or whatever the name appears on the LCD
 ]
 ```
 
-Each list entry is `(tag_id, corners_px)` with **four** `(x, y)` pixel pairs in **lb → rb → rt → lt** order.
+Each list entry is `(tag_family, tag_id, corners_px)` with **four** `(x, y)` pixel pairs in **lb → rb → rt → lt** order.

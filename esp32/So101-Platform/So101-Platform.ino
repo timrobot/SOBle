@@ -6,6 +6,7 @@
 #include <BLEServer.h>
 #include <BLE2902.h>
 #include <math.h>
+#include <stddef.h>
 #include <string.h>
 #include <vector>
 
@@ -37,8 +38,9 @@ Arduino_GFX *gfx = new Arduino_ST7789(bus, 42 /* RST */, 1 /* rotation: 90° CW 
 static const char *kBleAdj[] = {"Soft", "Tiny", "Wee", "Warm", "Chub", "Calm", "Big"};
 static const char *kBleNoun[] = {"Capybara", "Pika", "Panda", "Seal", "Koala", "Hedgehog"};
 static char bleName[32];
-static const char *kService = "4fafc201-1fb5-459e-8fcc-c5c9c331d914";
-static const char *kChar = "beb5483e-36e1-4688-b7f2-e6a6a6d74324";
+static const char *kService = "6e400001-b5a3-f393-e0a9-e50e24dcca9e";
+static const char *kCommandChar = "6e400002-b5a3-f393-e0a9-e50e24dcca9e";
+static const char *kSensorChar = "6e400003-b5a3-f393-e0a9-e50e24dcca9e";
 
 static void chooseBleName() {
   const size_t nAdj = sizeof(kBleAdj) / sizeof(kBleAdj[0]);
@@ -48,8 +50,10 @@ static void chooseBleName() {
   snprintf(bleName, sizeof(bleName), "%s%s", adj, noun);
 }
 
-BLECharacteristic *bleCh;
+BLECharacteristic *bleCommandCh;
+BLECharacteristic *bleSensorCh;
 static bool bleClientConnected = false;
+static bool imuPoseReady = false;
 
 unsigned long prevBleTxMs = 0;
 unsigned long prevBleRxMs = 0;
@@ -62,42 +66,42 @@ const long BLE_TX_INTERVAL = 40;
 
 #pragma pack(push, 1)
 struct RobotCommand {
-  uint8_t cmd;
-  int8_t left1; // J7
-  int8_t right1; // J8
-  int8_t left2; // J9 just in case for omniwheel
-  int8_t right2; // J10 just in case for omniwheel
-  uint8_t arm[9]; // 6 motors packed
-  uint8_t leg[12]; // 8 motors packed
-  uint8_t arm_enabled; // bit0=J1, bit1=J2, ...
-  uint8_t leg_enabled; // bit0=J11, bit1=J12, ...
+  uint8_t msgid;
+  uint8_t enabled; // bit0=left wheel, bit1=right wheel, bit2=J1 ... bit7=J6
+  int8_t left;
+  int8_t right;
+  uint8_t arm[9];
 };
 
 struct AprilTagInfo {
+  uint8_t tag_family;
   uint16_t tag_id;
   int16_t tag_corners[8];
 };
 
 struct RobotState {
-  uint8_t wheelEnc[6];
+  uint8_t msgid;
+  uint8_t error;
+  uint8_t wheelEnc[3];
   uint8_t armPos[9];
-  uint8_t legPos[12];
   int16_t quat[4];
   uint8_t ntags;
-  AprilTagInfo tags[10];
+  AprilTagInfo tags[8];
 };
 #pragma pack(pop)
 
-static_assert(sizeof(RobotCommand) == 28, "RobotCommand layout must match BLE host");
-static_assert(sizeof(RobotState) == 216, "RobotState layout must match BLE host");
-static constexpr uint8_t kArmEnableMask = 0x3F; // bit0=J1 .. bit5=J6
-static constexpr uint8_t kLegEnableMask = 0xFF; // bit0=J11 .. bit7=J18
+static constexpr uint8_t kLeftWheelEnable = 1u << 0;
+static constexpr uint8_t kRightWheelEnable = 1u << 1;
+static constexpr uint8_t kArmEnableMask = 0xFC; // bits 2..7 = J1..J6
+static constexpr size_t kSensorHeaderLen = 23;
+static constexpr uint8_t kMaxTags = 8;
+static constexpr size_t kSensorMaxLen = 23 + kMaxTags * sizeof(AprilTagInfo);
+static_assert(sizeof(RobotCommand) == 13, "RobotCommand layout must match BLE host");
+static_assert(sizeof(AprilTagInfo) == 19, "AprilTag record must be 19 bytes");
+static_assert(offsetof(RobotState, tags) == 23, "sensor_data header must be 23 bytes");
+static_assert(sizeof(RobotState) == kSensorMaxLen, "sensor_data max notify is 175 bytes");
 
-static constexpr uint8_t CMD_ACTUATORS = '0';
-static constexpr uint8_t CMD_TAG16H5 = '1';
-static constexpr uint8_t CMD_TAG25H9 = '2';
-static constexpr uint8_t CMD_TAG36H11 = '3';
-static constexpr size_t RASPI_CMD_PAYLOAD_LEN = 7;
+static constexpr uint8_t CMD_ACTUATORS = 0;
 
 RobotCommand targets;
 RobotState st;
@@ -106,7 +110,7 @@ HardwareSerial RaspiSerial(0);
 HostSerial hostSerial(RaspiSerial, 1);
 static uint8_t raspi_alive = 0;
 static uint8_t disp_raspi_alive = 0xFF;
-static uint32_t disp_sts_online_mask = 0xFFFFFFFFu;
+static uint8_t disp_sts_online_mask = 0xFF;
 
 static constexpr int16_t kDispStatusPiY = 100;
 static constexpr int16_t kDispStatusStsY = 124;
@@ -116,27 +120,21 @@ STSDriver sts(2, ARM_RX, ARM_TX, ARM_BAUD);
 static bool stsHaltSent = false;
 static bool wheelVelocityPrimed = false;
 static uint8_t s_armTorqueMask = 0; // which arm joints currently have torque enabled
-static uint8_t s_legTorqueMask = 0; // which leg joints currently have torque enabled
 
 /** Sketch-level STS topology (may change at runtime). */
-static constexpr uint8_t kMaxServos = 18;
+static constexpr uint8_t kMaxServos = 8;
 static constexpr uint8_t kArmJointCount = 6;
-static constexpr uint8_t kLegJointCount = 8;
-static constexpr uint8_t kWheelCount = 4;
-static std::vector<uint8_t> gAllServoIds = {
-  1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18
-};
+static constexpr uint8_t kWheelCount = 2;
+static std::vector<uint8_t> gAllServoIds = {1, 2, 3, 4, 5, 6, 7, 8};
 static std::vector<uint8_t> gArmIds = {1, 2, 3, 4, 5, 6};
-static std::vector<uint8_t> gWheelIds = {7, 8, 9, 10};
-static std::vector<uint8_t> gLegIds = {11, 12, 13, 14, 15, 16, 17, 18};
+static std::vector<uint8_t> gWheelIds = {7, 8};
 /** IDs that currently answer SYNC_READ (subset of gAllServoIds). */
 static std::vector<uint8_t> gOnlineIds;
-/** bit0 = ID1 … bit17 = ID18 */
-static uint32_t gOnlineMask = 0;
+/** bit0 = ID1 … bit7 = ID8 */
+static uint8_t gOnlineMask = 0;
 
 static uint16_t gArmRawPos[kArmJointCount];
-static uint16_t gLegRawPos[kLegJointCount];
-static uint16_t gWheelRawPos[kWheelCount] = {0, 0, 0, 0};
+static uint16_t gWheelRawPos[kWheelCount] = {0, 0};
 
 static constexpr float MADGWICK_BETA = 0.06f;
 Madgwick imuFilter(MADGWICK_BETA);
@@ -172,31 +170,20 @@ struct CbChar : BLECharacteristicCallbacks {
 
     switch (buf[0]) {
       case CMD_ACTUATORS:
-        if (n >= sizeof(RobotCommand)) {
-          memcpy(&targets, buf, sizeof(RobotCommand));
-        } else if (n >= 3) {
-          targets.cmd = CMD_ACTUATORS;
-          targets.left1 = (int8_t)buf[1];
-          targets.right1 = (int8_t)buf[2];
-          targets.left2 = 0;
-          targets.right2 = 0;
-        } else {
+        if (n < sizeof(RobotCommand)) {
           break;
         }
-        // Host teleop is symmetric; left wheel STS mounts are reversed vs right.
-        targets.left1 = (int8_t)constrain(-(int)targets.left1, -125, 125);
-        targets.right1 = (int8_t)constrain((int)targets.right1, -125, 125);
-        targets.left2 = (int8_t)constrain(-(int)targets.left2, -125, 125);
-        targets.right2 = (int8_t)constrain((int)targets.right2, -125, 125);
-        prevBleRxMs = millis();
-        break;
-
-      case CMD_TAG16H5:
-      case CMD_TAG25H9:
-      case CMD_TAG36H11:
-        if (n >= RASPI_CMD_PAYLOAD_LEN) {
-          hostSerial.writeBytes((void *)buf, RASPI_CMD_PAYLOAD_LEN);
+        memcpy(&targets, buf, sizeof(RobotCommand));
+        // Host teleop is symmetric; left wheel STS mount is reversed vs right.
+        targets.left = (int8_t)constrain(-(int)targets.left, -125, 125);
+        targets.right = (int8_t)constrain((int)targets.right, -125, 125);
+        if ((targets.enabled & kLeftWheelEnable) == 0) {
+          targets.left = 0;
         }
+        if ((targets.enabled & kRightWheelEnable) == 0) {
+          targets.right = 0;
+        }
+        prevBleRxMs = millis();
         break;
 
       default:
@@ -225,11 +212,11 @@ static void setServoOnline(uint8_t id, bool online) {
   if (id < 1 || id > kMaxServos) {
     return;
   }
-  const uint32_t bit = 1u << (id - 1);
+  const uint8_t bit = (uint8_t)(1u << (id - 1));
   if (online) {
-    gOnlineMask |= bit;
+    gOnlineMask = (uint8_t)(gOnlineMask | bit);
   } else {
-    gOnlineMask &= ~bit;
+    gOnlineMask = (uint8_t)(gOnlineMask & ~bit);
   }
 }
 
@@ -251,42 +238,35 @@ static void applyReadPositions(const std::vector<uint8_t> &ids, const std::vecto
     const uint16_t raw = (uint16_t)(pos[i] & 0x0FFF);
     if (id >= 1 && id <= kArmJointCount) {
       gArmRawPos[id - 1] = raw;
-    } else if (id >= 7 && id <= 10) {
-      gWheelRawPos[id - 7] = raw;
-    } else if (id >= 11 && id <= 18) {
-      gLegRawPos[id - 11] = raw;
+    } else if (id == 7) {
+      gWheelRawPos[0] = raw;
+    } else if (id == 8) {
+      gWheelRawPos[1] = raw;
     }
   }
 }
 
-static void packU12(const uint16_t *in, int count, uint8_t *packed, int packedLen) {
-  memset(packed, 0, packedLen);
+static void packArm12(const uint16_t *in, uint8_t packed[9]) {
+  memset(packed, 0, 9);
   int byteidx = 0;
   bool insert2 = true;
-  for (int i = 0; i < count; i++) {
-    const uint16_t v = in[i] & 0x0FFF;
+  for (int i = 0; i < kArmJointCount; i++) {
+    const uint16_t v = in[i];
     if (insert2) {
       packed[byteidx++] = (uint8_t)(v & 0xFF);
       packed[byteidx] = (uint8_t)((v >> 8) & 0x0F);
     } else {
-      packed[byteidx] = (uint8_t)(((v & 0x0F) << 4) | packed[byteidx]);
-      byteidx++;
+      packed[byteidx++] = (uint8_t)((v & 0x0F) << 4) | packed[byteidx];
       packed[byteidx++] = (uint8_t)((v >> 4) & 0xFF);
     }
     insert2 = !insert2;
   }
 }
 
-static void packArm12(const uint16_t *in, uint8_t packed[9]) {
-  packU12(in, kArmJointCount, packed, 9);
-}
-
-static void packLeg12(const uint16_t *in, uint8_t packed[12]) {
-  packU12(in, kLegJointCount, packed, 12);
-}
-
-static void packWheelEnc12(const uint16_t in[4], uint8_t out[6]) {
-  packU12(in, 4, out, 6);
+static void packWheelEnc12(uint16_t left, uint16_t right, uint8_t out[3]) {
+  out[0] = (uint8_t)left;
+  out[1] = (uint8_t)(((left >> 8) & 0x0F) | ((right & 0x0F) << 4));
+  out[2] = (uint8_t)(right >> 4);
 }
 
 /** Refresh online mask + packed encoders from a bus-wide SYNC_READ scan. */
@@ -304,15 +284,14 @@ static void refreshServoPresenceAndEncoders() {
   rebuildOnlineIdsFromMask();
   applyReadPositions(foundIds, foundPos);
   packArm12(gArmRawPos, st.armPos);
-  packLeg12(gLegRawPos, st.legPos);
-  packWheelEnc12(gWheelRawPos, st.wheelEnc);
+  packWheelEnc12(gWheelRawPos[0], gWheelRawPos[1], st.wheelEnc);
 }
 
-static void unpackU12(const uint8_t *packed, int count, uint16_t *out) {
+static void unpackArm12(const uint8_t packed[9], uint16_t *out) {
   int byteidx = 0;
   bool extract2 = true;
   uint16_t a, b = 0;
-  for (int i = 0; i < count; i++) {
+  for (int i = 0; i < kArmJointCount; i++) {
     a = packed[byteidx++];
     if (extract2) {
       b = packed[byteidx++];
@@ -325,18 +304,10 @@ static void unpackU12(const uint8_t *packed, int count, uint16_t *out) {
   }
 }
 
-static void unpackArm12(const uint8_t packed[9], uint16_t *out) {
-  unpackU12(packed, kArmJointCount, out);
-}
-
-static void unpackLeg12(const uint8_t packed[12], uint16_t *out) {
-  unpackU12(packed, kLegJointCount, out);
-}
-
 static void driveArmJointsFromTargets() {
   unpackArm12(targets.arm, gArmRawPos);
 
-  const uint8_t wantMask = targets.arm_enabled & kArmEnableMask;
+  const uint8_t wantMask = (uint8_t)((targets.enabled & kArmEnableMask) >> 2);
   const uint8_t engageMask = (uint8_t)(wantMask & ~s_armTorqueMask);
 
   std::vector<uint8_t> releaseIds;
@@ -378,51 +349,6 @@ static void driveArmJointsFromTargets() {
   s_armTorqueMask = wantMask;
 }
 
-static void driveLegJointsFromTargets() {
-  unpackLeg12(targets.leg, gLegRawPos);
-
-  const uint8_t wantMask = targets.leg_enabled & kLegEnableMask;
-  const uint8_t engageMask = (uint8_t)(wantMask & ~s_legTorqueMask);
-
-  std::vector<uint8_t> releaseIds;
-  std::vector<uint8_t> engageIds;
-  std::vector<uint8_t> driveIds;
-  std::vector<int16_t> drivePos;
-  releaseIds.reserve(kLegJointCount);
-  engageIds.reserve(kLegJointCount);
-  driveIds.reserve(kLegJointCount);
-  drivePos.reserve(kLegJointCount);
-
-  for (uint8_t i = 0; i < kLegJointCount; i++) {
-    const uint8_t bit = (uint8_t)(1u << i);
-    const uint8_t id = (uint8_t)(i + 11);
-    if (!isServoOnline(id)) {
-      continue;
-    }
-    if (engageMask & bit) {
-      engageIds.push_back(id);
-    }
-    if (wantMask & bit) {
-      driveIds.push_back(id);
-      drivePos.push_back((int16_t)gLegRawPos[i]);
-    } else {
-      releaseIds.push_back(id);
-    }
-  }
-
-  if (!releaseIds.empty()) {
-    sts.releaseTorque(releaseIds);
-  }
-  if (!engageIds.empty()) {
-    sts.engageTorque(engageIds);
-  }
-  if (!driveIds.empty()) {
-    sts.setAngles(driveIds, drivePos);
-  }
-
-  s_legTorqueMask = wantMask;
-}
-
 static int16_t wheelSpeedToSts(int8_t speed) {
   // static constexpr int16_t kStsMaxWheelSpeed = 3400;
   // static constexpr int8_t kWheelCmdScale = 27; // ±125 BLE cmd → ±3375 STS (~±3400 max)
@@ -436,9 +362,7 @@ static void driveWheelVelocityFromTargets() {
   if (onlineWheels.empty()) {
     return;
   }
-  const bool anyCmd =
-    targets.left1 != 0 || targets.right1 != 0 || targets.left2 != 0 || targets.right2 != 0;
-  if (!wheelVelocityPrimed && anyCmd) {
+  if (!wheelVelocityPrimed && (targets.left != 0 || targets.right != 0)) {
     // setup() may run before servo power is up; re-enter velocity mode on first drive.
     sts.enableVelocityMode(onlineWheels);
     wheelVelocityPrimed = true;
@@ -447,13 +371,9 @@ static void driveWheelVelocityFromTargets() {
   wheelSpeed.reserve(onlineWheels.size());
   for (uint8_t id : onlineWheels) {
     if (id == 7) {
-      wheelSpeed.push_back(wheelSpeedToSts(targets.left1));
+      wheelSpeed.push_back(wheelSpeedToSts(targets.left));
     } else if (id == 8) {
-      wheelSpeed.push_back(wheelSpeedToSts(targets.right1));
-    } else if (id == 9) {
-      wheelSpeed.push_back(wheelSpeedToSts(targets.left2));
-    } else if (id == 10) {
-      wheelSpeed.push_back(wheelSpeedToSts(targets.right2));
+      wheelSpeed.push_back(wheelSpeedToSts(targets.right));
     }
   }
   if (wheelSpeed.size() == onlineWheels.size()) {
@@ -502,6 +422,7 @@ static void calibrateIMUZero() {
     gQuat0[0] = 1.f;
     gQuat0[1] = gQuat0[2] = gQuat0[3] = 0.f;
   }
+  imuPoseReady = true;
 }
 
 static void drawStatusLine(int16_t y, const char *label, bool ok) {
@@ -519,7 +440,7 @@ static void drawStatusLine(int16_t y, const char *label, bool ok) {
   }
 }
 
-static void drawStsStatusLine(int16_t y, uint32_t onlineMask) {
+static void drawStsStatusLine(int16_t y, uint8_t onlineMask) {
   gfx->fillRect(8, y, 224, kDispStatusLineH * 2, RGB565_BLACK);
   gfx->setTextSize(2);
   gfx->setCursor(8, y);
@@ -592,7 +513,9 @@ void setup() {
   QMI8658_Init();
   imuMicrosPrev = micros();
   calibrateIMUZero();
-  st.quat[0] = 1000;
+  st.msgid = CMD_ACTUATORS;
+  st.error = 0;
+  st.quat[0] = 16384;
   st.quat[1] = st.quat[2] = st.quat[3] = 0;
 
   BLEDevice::init(bleName);
@@ -602,14 +525,12 @@ void setup() {
   srv->setCallbacks(&cbServer);
 
   BLEService *svc = srv->createService(kService);
-  bleCh = svc->createCharacteristic(kChar,
-    BLECharacteristic::PROPERTY_READ |
-    BLECharacteristic::PROPERTY_WRITE |
-    BLECharacteristic::PROPERTY_WRITE_NR |
-    BLECharacteristic::PROPERTY_NOTIFY);
-  bleCh->addDescriptor(new BLE2902());
-  bleCh->setCallbacks(&cbChar);
-  bleCh->setValue("ok");
+  bleCommandCh = svc->createCharacteristic(
+    kCommandChar,
+    BLECharacteristic::PROPERTY_WRITE | BLECharacteristic::PROPERTY_WRITE_NR);
+  bleSensorCh = svc->createCharacteristic(kSensorChar, BLECharacteristic::PROPERTY_NOTIFY);
+  bleSensorCh->addDescriptor(new BLE2902());
+  bleCommandCh->setCallbacks(&cbChar);
 
   svc->start();
 
@@ -639,7 +560,7 @@ void loop() {
   }
 
   const unsigned long currentMs = millis();
-  if (bleClientConnected && currentMs - prevBleTxMs >= BLE_TX_INTERVAL) {
+  if (bleClientConnected && imuPoseReady && currentMs - prevBleTxMs >= BLE_TX_INTERVAL) {
     prevBleTxMs = currentMs;
     float qBle[4];
     if (!imuCal.weightedAverageQuat(qBle)) {
@@ -650,24 +571,31 @@ void loop() {
     }
     float qRel[4];
     quat_diff(gQuat0, qBle, qRel);
-    st.quat[0] = quat_unit_to_milli(qRel[0]);
-    st.quat[1] = quat_unit_to_milli(qRel[1]);
-    st.quat[2] = quat_unit_to_milli(qRel[2]);
-    st.quat[3] = quat_unit_to_milli(qRel[3]);
-    bleCh->setValue((uint8_t *)&st, sizeof(st));
-    bleCh->notify();
+    st.msgid = CMD_ACTUATORS;
+    st.error = 0;
+    st.quat[0] = quat_unit_to_q14(qRel[0]);
+    st.quat[1] = quat_unit_to_q14(qRel[1]);
+    st.quat[2] = quat_unit_to_q14(qRel[2]);
+    st.quat[3] = quat_unit_to_q14(qRel[3]);
+    uint8_t tagCount = (uint8_t)(st.ntags & 0x1F);
+    if (tagCount > kMaxTags) {
+      tagCount = kMaxTags;
+    }
+    const size_t notifyLen = kSensorHeaderLen + (size_t)tagCount * sizeof(AprilTagInfo);
+    bleSensorCh->setValue((uint8_t *)&st, notifyLen);
+    bleSensorCh->notify();
   }
 
   message_t *msg = hostSerial.readMessage();
   if (msg == STIMEOUT) {
     st.ntags = 0;
-    memset(st.tags, 0, 10 * sizeof(AprilTagInfo));
+    memset(st.tags, 0, kMaxTags * sizeof(AprilTagInfo));
     raspi_alive = 0;
   } else if (msg != nullptr && msg->length >= 1) {
     raspi_alive = 1;
     st.ntags = msg->data[0] & 0x1F; // low 5 bits are the ntags count
-    if (st.ntags > 10) {
-      st.ntags = 10;
+    if (st.ntags > kMaxTags) {
+      st.ntags = kMaxTags;
     }
     const size_t need = 1 + (size_t)st.ntags * sizeof(AprilTagInfo);
     if (msg->length >= (int)need && st.ntags > 0) {
@@ -675,8 +603,8 @@ void loop() {
     } else if (st.ntags > 0) {
       st.ntags = 0;
     }
-    if (st.ntags < 10) {
-      memset(&st.tags[st.ntags], 0, (10 - st.ntags) * sizeof(AprilTagInfo));
+    if (st.ntags < kMaxTags) {
+      memset(&st.tags[st.ntags], 0, (kMaxTags - st.ntags) * sizeof(AprilTagInfo));
     }
     st.ntags = st.ntags | (raspi_alive << 7); // bit7 = raspi alive for BLE hosts
   }
@@ -687,7 +615,6 @@ void loop() {
     if (currentMs - prevSTSWriteMs >= STS_TX_INTERVAL) {
       prevSTSWriteMs = currentMs;
       driveArmJointsFromTargets();
-      driveLegJointsFromTargets();
       driveWheelVelocityFromTargets();
     }
   } else if (prevBleRxMs != 0 && !stsHaltSent) {
@@ -701,13 +628,6 @@ void loop() {
         sts.releaseTorque(onlineArms);
       }
       s_armTorqueMask = 0;
-    }
-    if (s_legTorqueMask != 0) {
-      const std::vector<uint8_t> onlineLegs = filterOnline(gLegIds);
-      if (!onlineLegs.empty()) {
-        sts.releaseTorque(onlineLegs);
-      }
-      s_legTorqueMask = 0;
     }
     stsHaltSent = true;
   }

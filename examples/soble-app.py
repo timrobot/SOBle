@@ -70,11 +70,13 @@ class Tag16h5Bitmaps:
 
 def draw_reconstructed_tags(
     surface: pygame.Surface,
-    tags: list[tuple[int, list[tuple[float, float]]]],
+    tags: list[tuple[int, int, list[tuple[float, float]]]],
 ) -> None:
     bg = (16, 16, 20)
     bitmaps = Tag16h5Bitmaps.instance()
-    for tag_id, pixels in tags:
+    for tag_family, tag_id, pixels in tags:
+        if tag_family != 0:
+            continue
         bitmap = bitmaps.bitmap_for_id(tag_id)
         if bitmap is None:
             continue

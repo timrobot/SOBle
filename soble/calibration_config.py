@@ -13,6 +13,8 @@ from soble.sts_protocol import ARM_JOINT_COUNT, ARM_JOINT_NAMES
 
 MotorId = Literal[1, 2, 3, 4, 5, 6]
 WRAP_OFFSET = 4096
+# zero_offset is the signed correction from this count to the middle of the travel.
+CENTER_RAW = 2048
 
 
 @dataclass
@@ -30,7 +32,7 @@ class JointConfig:
         hi_i = int(hi)
         return cls(
             id=motor_id,  # type: ignore[arg-type]
-            zero_offset=(lo_i + hi_i) // 2,
+            zero_offset=(lo_i + hi_i) // 2 - CENTER_RAW,
             min_limit=lo_i,
             max_limit=hi_i,
             direction=1,
@@ -52,7 +54,7 @@ class JointConfig:
         hi_i = int(hi)
         self.min_limit = lo_i
         self.max_limit = hi_i
-        self.zero_offset = (lo_i + hi_i) // 2
+        self.zero_offset = (lo_i + hi_i) // 2 - CENTER_RAW
         self.direction = 1
 
     def _to_json(self) -> dict:

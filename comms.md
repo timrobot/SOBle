@@ -1,0 +1,131 @@
+# SOBle BLE communication
+
+This is the wire format for the SO101 Platform. Firmware, `uctrl_0.js`, and `soble/so101_platform.py` all follow this file.
+
+## GATT
+
+Nordic UART:
+
+- Service: `6e400001-b5a3-f393-e0a9-e50e24dcca9e` (advertised)
+- Command characteristic: `6e400002-b5a3-f393-e0a9-e50e24dcca9e` (write, write-without-response)
+- Sensor characteristic: `6e400003-b5a3-f393-e0a9-e50e24dcca9e` (notify)
+
+RX frames have no device-id byte. The longest notify is 175 bytes, so ATT MTU must be at least 178. Firmware requests 247. Roble requests 220.
+
+All multi-byte integers are little-endian.
+
+## Message ids
+
+`msgid` is an `int8` / `uint8` integer.
+
+| `msgid` | Direction | Frame |
+| ---: | --- | --- |
+| 0 | host → robot | `motor_control`, 13 bytes |
+| 0 | robot → host | `sensor_data`, 23 + `ntags * 19` bytes |
+
+There are no tag-family select commands. Each tag record carries `tag_family`. The Pi runs one AprilTag C detector with `tag16h5`, `tag25h9`, `tag36h11`, `tagStandard41h12`, and `tagStandard52h13`, and stamps each detection with that family.
+
+## `motor_control` (`msgid` 0, 13 bytes)
+
+`[msgid][enabled u8][left int8][right int8][arm packed 9]`
+
+| Offset | Field |
+| ---: | --- |
+| 0 | `msgid` = 0 |
+| 1 | enable mask |
+| 2 | left wheel speed, `±125` full scale |
+| 3 | right wheel speed, `±125` full scale |
+| 4–12 | six arm joints as STS ticks, 12 bits each |
+
+Enable bits:
+
+| Bit | Field |
+| ---: | --- |
+| 0 | left wheel |
+| 1 | right wheel |
+| 2 | shoulder pan |
+| 3 | shoulder lift |
+| 4 | elbow flex |
+| 5 | wrist flex |
+| 6 | wrist roll |
+| 7 | gripper |
+
+A cleared wheel bit stops that wheel. A cleared arm bit releases that joint. Firmware clamps each wheel command to `±125`, then maps `speed * 27` onto the STS velocity command. The left wheel command is negated on receive because that STS mount is reversed.
+
+`uctrl_0.js` converts arm degrees to ticks with the joint calibrations, then packs those ticks. The wire carries ticks.
+
+## 12-bit packing
+
+Each value uses 12 bits. Values are packed in joint order, alternating the nibble placement.
+
+Arm, six values into 9 bytes:
+
+- Even index `i`: low 8 bits in the next byte; high 4 bits in the low nibble of the following byte.
+- Odd index `i`: low 4 bits in the high nibble of the current byte; high 8 bits in the next byte.
+
+Wheel encoders, two values into 3 bytes:
+
+```
+out[0] = left & 0xFF
+out[1] = ((left >> 8) & 0x0F) | ((right & 0x0F) << 4)
+out[2] = (right >> 4) & 0xFF
+```
+
+`uctrl_0.js`, firmware, and the Python host use this same packing.
+
+## `sensor_data` (`msgid` 0)
+
+`[msgid][error u8][wheelEnc 3][arm 9][quat 8][ntags][tags 0..152]`
+
+| Offset | Field |
+| ---: | --- |
+| 0 | `msgid` = 0 |
+| 1 | error |
+| 2–4 | left and right wheel encoders, 12-bit packed |
+| 5–13 | six arm joints, 12-bit packed ticks |
+| 14–21 | IMU quaternion, `w x y z`, four `int16`, `1.0 = 16384` |
+| 22 | `ntags` |
+| 23… | `ntags` AprilTag records, 19 bytes each |
+
+Minimum length is 23. Maximum length is 175 with 8 tags. `ntags` bits 0–4 are the tag count, at most 8. Bit 7 is the Pi-alive flag.
+
+Each tag record is:
+
+| Offset | Field | Type |
+| ---: | --- | --- |
+| 0 | `tag_family` | `uint8` |
+| 1–2 | `tag_id` | `uint16` |
+| 3–18 | eight corner `int16`s in `lb, rb, rt, lt` order | `int16` × 8 |
+
+`tag_family` is:
+
+| Value | Family | Valid ID range |
+| ---: | --- | --- |
+| 0 | `tag16h5` | 0–29 |
+| 1 | `tag25h7` | 0–241 |
+| 2 | `tag25h9` | 0–34 |
+| 3 | `tag36h10` | 0–2319 |
+| 4 | `tag36h11` | 0–586 |
+| 5 | `tagCircle21h7` | 0–37 |
+| 6 | `tagCircle49h12` | 0–65697 |
+| 7 | `tagStandard41h12` | 0–2114 |
+| 8 | `tagStandard52h13` | 0–48713 |
+| 9 | `tagCustom48h12` | 0–42210 |
+
+`tag_id` is always `uint16`. When the selected family is `tagCircle49h12`, the Pi rejects any detection whose ID is outside `0…65535`.
+
+The Pi sends corners. Tag pose is a host-side estimate from those corners.
+
+A receiver accepts the frame only when `msgid` is 0, length is at least 23, `ntags <= 8`, and `length == 23 + ntags * 19`.
+
+## IMU quaternion
+
+The QMI8658 path is 6-DOF Madgwick: accelerometer gravity fixes pitch and roll. Yaw has no magnetometer reference.
+
+Firmware waits until gravity has been observed and a startup pose is captured. After that, notifies carry the orientation relative to that startup pose, packed as `×16384`. Before that capture, the quaternion is not yet a valid pose for the host.
+
+## Hosts
+
+`uctrl_0.js` encodes and decodes these frames. Model units stay in the app: arm degrees, wheel rad/s, unit quaternion. Wheel rad/s maps onto `±125`.
+
+`soble/so101_platform.py` uses the same GATT, message ids, packing, `±125` wheels, and `×16384` quaternion.

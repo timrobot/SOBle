@@ -18,6 +18,6 @@ void quat_diff(const float q0[4], const float q1[4], float out[4]) {
   out[3] = w1 * z2 + x1 * y2 - y1 * x2 + z1 * w2;
 }
 
-int16_t quat_unit_to_milli(float q) {
-  return constrain((long)lroundf(q * 1000.0f), -32768, 32767);
+int16_t quat_unit_to_q14(float q) {
+  return constrain((long)lroundf(q * 16384.0f), -32768, 32767);
 }
