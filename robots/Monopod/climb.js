@@ -32,12 +32,14 @@ const KEY2_FORWARD_IN = 10.6;
 const HOME_FORWARD_IN = 1.07;
 const WHEEL_ROLL_MIN_HEIGHT_IN = 5.0;
 
-/** Drive wheels: ±225 rpm → rad/s; Lunge / Retract roll at ±60 rpm (matching climb.py). */
-const WHEEL_RPM = 225;
+/** Drive wheels: ±112.5 rpm → rad/s, and ±150 rpm turning on the spot; Lunge / Retract roll at ±60 rpm (matching climb.py). */
+const WHEEL_RPM = 112.5;
 const WHEEL_RAD_S = (WHEEL_RPM * 2 * Math.PI) / 60;
-/** Most a driven wheel's speed changes per tick: full speed in 0.5 s, and to a stop in 0.3 s. */
-const SPEED_UP = WHEEL_RAD_S / 5;
-const SLOW_DOWN = WHEEL_RAD_S / 3;
+const TURN_RPM = 150;
+const TURN_RAD_S = (TURN_RPM * 2 * Math.PI) / 60;
+/** Most a driven wheel's speed changes per tick: full speed in 0.3 s, and to a stop in 0.2 s. */
+const SPEED_UP = WHEEL_RAD_S / 2.5;
+const SLOW_DOWN = WHEEL_RAD_S / 1.5;
 const KEY2_WHEEL = (60 * 2 * Math.PI) / 60;
 const KEY4_WHEEL = (-60 * 2 * Math.PI) / 60;
 
@@ -226,37 +228,37 @@ function pathArrived(j1Deg, j2Deg, targetH, targetF) {
   return Math.abs(x - xGoal) < 1e-4 && Math.abs(z - zGoal) < 1e-4;
 }
 
+/** Wheel speeds (rad/s) for a mix of -1 to 1 per wheel: its turning part has its own top speed. */
+function wheelSpeeds(frontLeft, frontRight, rearLeft, rearRight) {
+  const turn = (frontLeft - frontRight + rearLeft - rearRight) / 4;
+  const extra = turn * (TURN_RAD_S - WHEEL_RAD_S);
+  return {
+    front_left_wheel: frontLeft * WHEEL_RAD_S + extra,
+    front_right_wheel: frontRight * WHEEL_RAD_S - extra,
+    rear_left_wheel: rearLeft * WHEEL_RAD_S + extra,
+    rear_right_wheel: rearRight * WHEEL_RAD_S - extra,
+  };
+}
+
 function omniWheels(gamepad) {
-  if (!gamepad) {
-    return {
-      front_left_wheel: 0,
-      front_right_wheel: 0,
-      rear_left_wheel: 0,
-      rear_right_wheel: 0,
-    };
-  }
+  if (!gamepad) return wheelSpeeds(0, 0, 0, 0);
   const lx = clamp(gamepad.lx ?? 0, -1, 1);
   const fwd = clamp(-(gamepad.ly ?? 0), -1, 1);
   // Virtual mobile gamepad (no right stick): -ly = forward, lx = yaw turn (right = CW).
   // The stick is a square limit, so each mixed side clips to [-1, 1] before scaling:
-  // full forward + full right gives left = 1, right = 0 (pivot about the right side).
+  // full forward + full right gives left = 1, right = 0.
   if ('screenx' in gamepad && !('rx' in gamepad)) {
-    const leftSide = clamp(fwd + lx, -1, 1) * WHEEL_RAD_S;
-    const rightSide = clamp(fwd - lx, -1, 1) * WHEEL_RAD_S;
-    return {
-      front_left_wheel: leftSide,
-      front_right_wheel: rightSide,
-      rear_left_wheel: leftSide,
-      rear_right_wheel: rightSide,
-    };
+    const leftSide = clamp(fwd + lx, -1, 1);
+    const rightSide = clamp(fwd - lx, -1, 1);
+    return wheelSpeeds(leftSide, rightSide, leftSide, rightSide);
   }
   const rx = clamp(gamepad.rx ?? 0, -1, 1);
-  return {
-    front_left_wheel: clamp(lx + fwd + rx, -1, 1) * WHEEL_RAD_S,
-    front_right_wheel: clamp(-lx + fwd - rx, -1, 1) * WHEEL_RAD_S,
-    rear_left_wheel: clamp(-lx + fwd + rx, -1, 1) * WHEEL_RAD_S,
-    rear_right_wheel: clamp(lx + fwd - rx, -1, 1) * WHEEL_RAD_S,
-  };
+  return wheelSpeeds(
+    clamp(lx + fwd + rx, -1, 1),
+    clamp(-lx + fwd - rx, -1, 1),
+    clamp(-lx + fwd + rx, -1, 1),
+    clamp(lx + fwd - rx, -1, 1),
+  );
 }
 
 /** Drive wheel speeds (rad/s) last commanded by the stick. */

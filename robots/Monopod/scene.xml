@@ -308,16 +308,16 @@
   <!--
     Each half of an axle has its own velocity actuator. Both halves are
     commanded at the same speed. Positive command rolls that wheel toward the stairs.
-    Control is wheel speed in rad/s, limited to ±225 rpm. Torque is limited to ±5 Nm.
+    Control is wheel speed in rad/s, limited to ±150 rpm. Torque is limited to ±5 Nm.
     J1, J2, and J3 are position servos limited to ±40 Nm and 15 rpm. The gain is
     high because the hardware PID holds the commanded angle. J3 is set from the
     current J1 and J2 so the foot stays parallel to the body.
   -->
   <actuator>
-    <velocity name="front_left_wheel" joint="front_left_axle" kv="1" ctrlrange="-23.5619449 23.5619449" forcerange="-5 5"/>
-    <velocity name="front_right_wheel" joint="front_right_axle" kv="1" ctrlrange="-23.5619449 23.5619449" forcerange="-5 5"/>
-    <velocity name="rear_left_wheel" joint="rear_left_axle" kv="1" ctrlrange="-23.5619449 23.5619449" forcerange="-5 5"/>
-    <velocity name="rear_right_wheel" joint="rear_right_axle" kv="1" ctrlrange="-23.5619449 23.5619449" forcerange="-5 5"/>
+    <velocity name="front_left_wheel" joint="front_left_axle" kv="1" ctrlrange="-15.70796327 15.70796327" forcerange="-5 5"/>
+    <velocity name="front_right_wheel" joint="front_right_axle" kv="1" ctrlrange="-15.70796327 15.70796327" forcerange="-5 5"/>
+    <velocity name="rear_left_wheel" joint="rear_left_axle" kv="1" ctrlrange="-15.70796327 15.70796327" forcerange="-5 5"/>
+    <velocity name="rear_right_wheel" joint="rear_right_axle" kv="1" ctrlrange="-15.70796327 15.70796327" forcerange="-5 5"/>
     <position name="J1" joint="J1" kp="2000" dampratio="1" ctrlrange="-1.5707963 0.58517399" forcerange="-40 40"/>
     <position name="J2" joint="J2" kp="2000" dampratio="1" ctrlrange="0.43633231 2.88283014" forcerange="-40 40"/>
     <position name="J3" joint="J3" kp="2000" dampratio="1" ctrlrange="0.66322512 2.31133953" forcerange="-40 40"/>
