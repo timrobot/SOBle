@@ -1,0 +1,14 @@
+<mujoco model="catch_me_if_you_can">
+  <!--
+    What this tutorial adds to SO101 BLE in the Study (objects/Scenes/study.xml):
+    the claw starts open, turned 90 deg. The rest is the robot as it always
+    starts, on the table: its base, the five arm joints, the gripper, two wheels
+    and two omni wheels. Lengths are meters, angles radians.
+  -->
+  <custom>
+    <text name="roble__format" data="roble scene 1"/>
+  </custom>
+  <keyframe>
+    <key name="home" qpos="0 0 0.8596 1 0 0 0  0 0 0 0 0  1.570796  0 0  1 0 0 0  1 0 0 0"/>
+  </keyframe>
+</mujoco>

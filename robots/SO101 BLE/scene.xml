@@ -14,7 +14,8 @@
 <mujoco model="so101_platform">
   <compiler angle="radian" meshdir="assets" autolimits="true"/>
 
-  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast"/>
+  <!-- Elliptic cones, impratio and noslip: without them what the claw holds creeps out of it. -->
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast" cone="elliptic" impratio="10" noslip_iterations="10"/>
 
   <default>
     <default class="platform">
@@ -48,6 +49,10 @@
       </default>
       <default class="so101_collision">
         <geom group="3"/>
+      </default>
+      <!-- What touches a held part; condim 4 keeps it from spinning between the jaws. -->
+      <default class="jaw_collision">
+        <geom group="3" condim="4" friction="1 0.02 0.0001"/>
       </default>
     </default>
   </default>
@@ -146,9 +151,18 @@
                   <geom type="mesh" class="so101_collision" pos="0.0077 0.0001 -0.0234" quat="0.707107 -0.707107 1.66015e-15 6.45094e-15" mesh="sts3215_03a_v1" material="sts3215_03a_v1_material"/>
                   <!-- Part wrist_roll_follower_so101_v1 -->
                   <geom type="mesh" class="so101_visual" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="wrist_roll_follower_so101_v1" material="wrist_roll_follower_so101_v1_material"/>
-                  <geom type="mesh" class="so101_collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="wrist_roll_follower_so101_v1" material="wrist_roll_follower_so101_v1_material"/>
+                  <!-- The fixed jaw and the palm as boxes: the mesh would collide as its convex hull, which fills the hollow a held part goes in. -->
+                  <geom name="fixed_jaw_palm_back" type="box" class="jaw_collision" pos="-0.0025 -0.002 -0.0055" size="0.0325 0.026 0.0055"/>
+                  <geom name="fixed_jaw_palm_side" type="box" class="jaw_collision" pos="-0.0251 0 -0.0245" size="0.0101 0.02 0.0135"/>
+                  <geom name="fixed_jaw_finger_1" type="box" class="jaw_collision" pos="-0.024 0 -0.044" size="0.01 0.012 0.006"/>
+                  <geom name="fixed_jaw_finger_2" type="box" class="jaw_collision" pos="-0.02165 -0.00025 -0.058" size="0.00835 0.00925 0.008"/>
+                  <geom name="fixed_jaw_finger_3" type="box" class="jaw_collision" pos="-0.0173 -0.00025 -0.075" size="0.0057 0.00775 0.009"/>
+                  <geom name="fixed_jaw_finger_4" type="box" class="jaw_collision" pos="-0.01365 -0.00025 -0.089" size="0.00375 0.00675 0.005"/>
+                  <geom name="fixed_jaw_finger_5" type="box" class="jaw_collision" pos="-0.0112 -0.00025 -0.099" size="0.0033 0.00425 0.005"/>
                   <!-- Frame gripperframe -->
                   <site group="3" name="gripperframe" pos="-0.0079 -0.000218121 -0.0981274" quat="0.707107 -0 0.707107 -2.37788e-17"/>
+                  <!-- Between the jaws when they are open: 35 mm from the fixed one, for something as wide as a can -->
+                  <site group="3" name="between_jaws" pos="0.0271 -0.000218121 -0.0981274" quat="0.707107 -0 0.707107 -2.37788e-17"/>
 
                   <!-- Link moving_jaw_so101_v1 -->
                   <body name="moving_jaw_so101_v1" pos="0.0202 0.0188 -0.0234" quat="0.707107 0.707107 -1.85362e-08 1.85362e-08">
@@ -157,7 +171,7 @@
                     <inertial pos="-0.00157495 -0.0300244 0.0192755" mass="0.012" fullinertia="6.61427e-06 1.89032e-06 5.28738e-06 -3.19807e-07 -5.90717e-09 -1.09945e-07"/>
                     <!-- Part moving_jaw_so101_v1 -->
                     <geom type="mesh" class="so101_visual" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_so101_v1" material="moving_jaw_so101_v1_material"/>
-                    <geom type="mesh" class="so101_collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_so101_v1" material="moving_jaw_so101_v1_material"/>
+                    <geom type="mesh" class="jaw_collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_so101_v1" material="moving_jaw_so101_v1_material"/>
                   </body>
                 </body>
               </body>

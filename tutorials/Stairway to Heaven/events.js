@@ -73,7 +73,7 @@ export function fromTheSide(camera) {
 const inView = (camera, point, reach) => camera.at(point).every((v) => Math.abs(v) <= reach)
 
 /** Monopod lies on its back or side. Riding up a step it tilts about 60°, and driving back frees it. */
-export function tipped(scene) {
+function tipped(scene) {
   return scene?.follower?.tilt('robot') > 80
 }
 
@@ -91,15 +91,15 @@ function atRest(condition) {
 
 /**
  * The `on` and `next` of a step that ends where the first true condition
- * says: `[condition, next step]` pairs. A tipped robot always gets help, and
- * Reset goes to `restart`, not back to the welcome.
+ * says: `[condition, next step]` pairs. It never moves on while the robot lies
+ * tipped over, and Reset goes to `restart`, not back to the welcome.
  */
 function whichever(restart, ...outcomes) {
   let reached
   return {
     reset: restart,
     on: (scene) => {
-      reached = [[tipped, () => tippedOver(restart)], ...outcomes].find(([condition]) => condition(scene))?.[1]
+      reached = tipped(scene) ? null : outcomes.find(([condition]) => condition(scene))?.[1]
       return Boolean(reached)
     },
     next: () => reached(),
@@ -237,16 +237,6 @@ export function driveToCan() {
       highlight_outline: onGoalPad,
       on: { type: 'sensorTouched', where: ({ sensor }) => sensor === 'goal_pad' },
     },
-  }
-}
-
-export function tippedOver(restart = 'lineUp') {
-  return {
-    message: {
-      desktop: 'Monopod tipped over. Click **Reset** in the top bar to stand it back at the start, and try again.',
-      mobile: 'Monopod tipped over. Tap **Reset** (the two round arrows in the top bar) to stand it back at the start, and try again.',
-    },
-    options: { next: restart, reset: restart, on: (scene) => scene?.follower?.tilt('robot') < 10 },
   }
 }
 

@@ -108,6 +108,27 @@
       ],
       "gamepad": "mobile",
       "script": "drive.js"
+    },
+    "target_grab": {
+      "enabled": true,
+      "input": [],
+      "output": [
+        "shoulder_pan:control",
+        "shoulder_lift:control",
+        "elbow_flex:control",
+        "wrist_flex:control",
+        "wrist_roll:control",
+        "gripper:control"
+      ],
+      "script": "target_grab.js",
+      "ui": {
+        "arm_speed": {
+          "min_limit": 1,
+          "max_limit": 50,
+          "zero_offset": 15,
+          "unit": "rpm"
+        }
+      }
     }
   }
 }

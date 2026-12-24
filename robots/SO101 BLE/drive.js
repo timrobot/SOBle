@@ -23,6 +23,4 @@ function wheelsFromPad(gamepad) {
   return { wheel_left: left, wheel_right: right }
 }
 
-export function step(_outputs, _input, _variables, gamepad) {
-  return wheelsFromPad(gamepad)
-}
+export default { drive: ({ gamepad }) => wheelsFromPad(gamepad) }

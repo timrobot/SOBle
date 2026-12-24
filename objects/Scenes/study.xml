@@ -1,0 +1,93 @@
+<mujoco model="study">
+  <!--
+    A study for a robot arm on a table: a dining table with a loose can of
+    cola on it, an office chair behind it, a Christmas rug under it, a bookshelf,
+    a door, and three windows with trees outside. A scene: it holds no robot.
+    A robot starts at the origin, facing +x: on the left side of the table as
+    the camera starts (from the -y side), so nothing else stands on the table
+    within 0.2 m of it (docs/selection.md).
+
+    Lengths are meters. The parts are GLB objects: bodies touched as their
+    box or cylinder and drawn as the file their <name>__glb text names
+    (docs/scene-file.md). scripts/study-models.py draws the walls, from the
+    inside only, so the near ones never hide the robot, the books and the
+    rug; the rest are the object library's.
+      ground block  = 2 in = 0.0508 thick
+      lawn          = 1.5 in = 0.0381 thick, around the room
+      walls         = 2 in thick, 96 in = 2.4384 high
+      rug           = 0.008 thick; the table stands on it, its top at z = 0.8088
+      can           = 0.44 straight ahead of the robot: far enough for the
+                      SO101's claw to come in flat, which it must to lift it
+  -->
+  <size nuser_geom="5"/>
+  <asset>
+    <!-- The sky is CSS skyblue, as in Home. The wood and the grass are drawn by scripts/stairs-textures.py. -->
+    <texture type="skybox" builtin="flat" rgb1="0.529 0.808 0.922" rgb2="0.529 0.808 0.922" width="64" height="384"/>
+    <texture name="grass" type="2d" file="grass.png"/>
+    <texture name="wood_planks" type="2d" file="wood-planks.png"/>
+    <texture name="rug" type="2d" file="study/rug.png"/>
+    <material name="lawn" texture="grass" texuniform="true" texrepeat="0.6562 0.6562" rgba="1 1 1 1"/>
+    <material name="ground" texture="wood_planks" texuniform="true" texrepeat="0.8202 0.8202" rgba="1 1 1 1" reflectance="0.05"/>
+    <material name="rug" texture="rug" rgba="1 1 1 1"/>
+  </asset>
+
+  <custom>
+    <text name="roble__format" data="roble scene 1"/>
+    <text name="wall_back__glb" data="study/walls.glb#back"/>
+    <text name="wall_right__glb" data="study/walls.glb#right"/>
+    <text name="wall_front__glb" data="study/walls.glb#front"/>
+    <text name="wall_left__glb" data="study/walls.glb#left"/>
+    <text name="table__glb" data="study/dining-table.glb"/>
+    <text name="can_of_cola__glb" data="study/carbonated-soda.glb"/>
+    <text name="office_chair__glb" data="study/ergonomic-office-chair.glb"/>
+    <text name="bookshelf__glb" data="study/bookshelf.glb"/>
+    <text name="books__glb" data="study/books.glb"/>
+    <text name="door__glb" data="study/hinged-interior-panel-door.glb"/>
+    <text name="pine_1__glb" data="study/needle-leaf-evergreen-conifer-pine.glb"/>
+    <text name="pine_2__glb" data="study/needle-leaf-evergreen-conifer-pine.glb"/>
+    <text name="pine_3__glb" data="study/needle-leaf-evergreen-conifer-pine.glb"/>
+    <text name="apple_tree_1__glb" data="study/fruiting-orchard-tree.glb"/>
+    <text name="apple_tree_2__glb" data="study/fruiting-orchard-tree.glb"/>
+  </custom>
+
+  <worldbody>
+    <light pos="0 0 4" dir="0 0 -1" directional="true"/>
+
+    <!-- Not drawn: catches anything that leaves the room. -->
+    <geom name="floor" type="plane" size="8 8 0.1"/>
+
+    <!-- Around the room, half an inch below its floor. -->
+    <geom name="lawn" type="box" material="lawn" pos="0.6 0.15 0.01905" size="7.5 7.5 0.01905"/>
+
+    <!-- The room: its floor's top is at z = 0.0508. -->
+    <geom name="ground" type="box" material="ground" pos="0.6 0.15 0.0254" size="2.3508 1.8008 0.0254"/>
+    <geom name="rug" type="box" material="rug" pos="0.55 0.1 0.0548" size="1.31 1.01 0.004"/>
+
+    <!-- Walls on the block's edges: behind the table (+y), right (+x), front and left. -->
+    <body name="wall_back"><geom name="wall_back" type="box" pos="0.6 1.9254 1.27" size="2.3508 0.0254 1.2192" rgba="0.98 0.96 0.9 1" user="1"/></body>
+    <body name="wall_front"><geom name="wall_front" type="box" pos="0.6 -1.6254 1.27" size="2.3508 0.0254 1.2192" rgba="0.98 0.96 0.9 1" user="1"/></body>
+    <body name="wall_left"><geom name="wall_left" type="box" pos="-1.7254 0.15 1.27" size="0.0254 1.75 1.2192" rgba="0.98 0.96 0.9 1" user="1"/></body>
+    <!-- Drawn whole; its box is the part with the window, and the geoms in group 3, which are never drawn, the parts around the doorway. -->
+    <body name="wall_right"><geom name="wall_right" type="box" pos="2.9254 0.72825 1.27" size="0.0254 1.17175 1.2192" rgba="0.98 0.96 0.9 1" user="1"/></body>
+    <geom name="wall_right_front" type="box" group="3" pos="2.9254 -1.42825 1.27" size="0.0254 0.17175 1.2192"/>
+    <geom name="wall_right_over_door" type="box" group="3" pos="2.9254 -0.85 2.29" size="0.0254 0.4065 0.1992"/>
+
+    <!-- Shut; its hinge's damping lets a robot push it open, outward (docs/scene-file.md). -->
+    <body name="door" pos="2.93 -0.85 0.0558" quat="0.70710678 0 0 0.70710678"><joint name="door_hinge" type="hinge" pos="-0.4065 0 0" axis="0 0 1" range="-90 0" damping="1"/><geom name="door" type="box" pos="0 -0.0035 1.016" size="0.4065 0.0245 1.016" rgba="0.95 0.92 0.86 1" user="1"/></body>
+
+    <body name="table" pos="0.55 0 0.0588"><geom name="table" type="box" pos="0 0 0.375" size="0.9 0.46 0.375" rgba="0.55 0.36 0.22 1" user="1"/></body>
+    <body name="office_chair" pos="0.55 0.8 0.0588"><geom name="office_chair" type="box" pos="0 0.03008 0.585" size="0.321583 0.31492 0.585" rgba="0.06 0.14 0.24 1" user="1"/></body>
+    <body name="bookshelf" pos="2.42 1.735 0.0508"><geom name="bookshelf" type="box" pos="0 0 0.95" size="0.45 0.16 0.95" rgba="0.55 0.36 0.22 1" user="1"/></body>
+    <body name="books" pos="2.42 1.735 0.0508"><geom name="books" type="box" pos="0 -0.03 0.97" size="0.405 0.09 0.87" rgba="0.7 0.13 0.16 1" user="1"/></body>
+
+    <!-- Loose: the damping on its free joint lets the robot push and lift it (docs/scene-file.md). -->
+    <body name="can_of_cola" pos="0.44 0 0.8088"><joint name="can_of_cola__free" type="free" damping="0.0005"/><geom name="can_of_cola" type="cylinder" pos="0 0 0.06145" size="0.033035 0.06145" rgba="0.8 0.15 0.12 1" user="1"/></body>
+
+    <!-- A pine outside each window, the apple trees to the side, so that the arm is in view from behind and from the right too. -->
+    <body name="pine_1" pos="-0.6 3.2 0.0381"><geom name="pine_1" type="cylinder" pos="0 0 1.8579" size="0.83985 1.8579" rgba="0.22 0.48 0.22 1" user="0.33"/></body>
+    <body name="pine_2" pos="1.75 3.3 0.0381"><geom name="pine_2" type="cylinder" pos="0 0 1.5764" size="0.7126 1.5764" rgba="0.22 0.48 0.22 1" user="0.28"/></body>
+    <body name="pine_3" pos="4.3 1.1 0.0381"><geom name="pine_3" type="cylinder" pos="0 0 1.689" size="0.7635 1.689" rgba="0.22 0.48 0.22 1" user="0.3"/></body>
+    <body name="apple_tree_1" pos="-2.4 3.9 0.0381"><geom name="apple_tree_1" type="cylinder" pos="0 0 1.6532" size="0.9 1.6532" rgba="0.22 0.48 0.22 1" user="0.8"/></body>
+    <body name="apple_tree_2" pos="4.6 -2.6 0.0381"><geom name="apple_tree_2" type="cylinder" pos="0 0 1.4466" size="0.8 1.4466" rgba="0.22 0.48 0.22 1" user="0.7"/></body>
+  </worldbody>
+</mujoco>
