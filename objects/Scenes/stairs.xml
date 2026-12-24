@@ -118,7 +118,7 @@
     <body name="nightstand_flowers" pos="5.366 0.28 2.5496"><geom name="nightstand_flowers" type="cylinder" pos="0 0 0.33" size="0.1275 0.1306" rgba="0.95 0.7 0.78 1" user="1"/></body>
 
     <!-- Loose: the damping on its free joint lets the robot push it (docs/scene-file.md). Only the robot sets off the goal pad. -->
-    <body name="can_of_cola" pos="2.90195 0 1.8796"><joint name="can_of_cola__free" type="free" damping="0.0005"/><geom name="can_of_cola" type="cylinder" pos="0 0 0.06145" size="0.033035 0.06145" rgba="0.8 0.15 0.12 1" user="1"/></body>
+    <body name="can_of_cola" pos="4.42595 0 1.8796"><joint name="can_of_cola__free" type="free" damping="0.0005"/><geom name="can_of_cola" type="cylinder" pos="0 0 0.06145" size="0.033035 0.06145" rgba="0.8 0.15 0.12 1" user="1"/></body>
 
     <!--
       Nine stairs. Step i starts at x = 0.23495 + (i-1)*tread, top at
@@ -165,14 +165,14 @@
 
     <!--
       Landing floor, top flush with step 9 and starting where step 9 ends.
-      The goal pad is centered 20 in past the step 9 pad, and it is the top
+      The goal pad is centered 80 in past the step 9 pad, 28 in short of the nightstand, and it is the top
       slice of the landing there so the walking surface stays flush.
     -->
-    <geom name="landing_before" type="box" material="stair" pos="2.64795 0 1.8542" size="0.127 0.6096 0.0254"/>
-    <geom name="landing_under_goal" type="box" material="stair" pos="2.90195 0 1.84785" size="0.127 0.6096 0.01905"/>
-    <geom name="goal_pad" type="box" material="goal" pos="2.90195 0 1.87325" size="0.127 0.6096 0.00635"/>
-    <site name="goal_pad" type="box" group="3" pos="2.90195 0 1.87325" size="0.127 0.6096 0.00635"/>
-    <geom name="landing_after" type="box" material="stair" pos="4.29895 0 1.8542" size="1.27 0.6096 0.0254"/>
+    <geom name="landing_before" type="box" material="stair" pos="3.40995 0 1.8542" size="0.889 0.6096 0.0254"/>
+    <geom name="landing_under_goal" type="box" material="stair" pos="4.42595 0 1.84785" size="0.127 0.6096 0.01905"/>
+    <geom name="goal_pad" type="box" material="goal" pos="4.42595 0 1.87325" size="0.127 0.6096 0.00635"/>
+    <site name="goal_pad" type="box" group="3" pos="4.42595 0 1.87325" size="0.127 0.6096 0.00635"/>
+    <geom name="landing_after" type="box" material="stair" pos="5.06095 0 1.8542" size="0.508 0.6096 0.0254"/>
   </worldbody>
 
   <sensor>

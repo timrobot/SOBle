@@ -16,7 +16,7 @@ const WHEELS = [...FRONT_WHEELS, 'rear_left_wheel', 'rear_right_wheel']
 const STILL_FRAMES = 30
 
 /** The cans: on the pink pad at the top, and on the round beige pad on the floor. */
-const TOP_CAN = [2.90195, 0, GROUND + STEPS * RISE + 0.06]
+const TOP_CAN = [4.42595, 0, GROUND + STEPS * RISE + 0.06]
 const TOP_STEP = [2.39395, 0, GROUND + STEPS * RISE]
 const FLOOR_PAD = { x: 2, y: 0 }
 /** Monopod's middle is this near the middle of the beige pad when it gets to the can. */
@@ -28,7 +28,7 @@ const overFloorPad = { shape: 'cylinder', x: FLOOR_PAD.x, y: FLOOR_PAD.y, z: GRO
 const monopod = { sx: 0.267, sy: 0.457, sz: 0.14 }
 const atFirstStep = { ...monopod, x: 0.076, y: 0, z: GROUND + monopod.sz / 2 }
 const atFoot = { ...atFirstStep, x: -0.3 }
-const onGoalPad = { ...monopod, x: 2.9, y: 0, z: GROUND + STEPS * RISE + monopod.sz / 2 }
+const onGoalPad = { ...monopod, x: TOP_CAN[0], y: 0, z: GROUND + STEPS * RISE + monopod.sz / 2 }
 
 const positions = (scene, names) => {
   const all = names.map((name) => scene?.follower?.position(name))
@@ -228,8 +228,8 @@ export function keepClimbing() {
 export function driveToCan() {
   return {
     message: {
-      desktop: 'You’re at the top! Drive forward with the **joystick** or **W**, onto the **pink pad** with the can of coke.',
-      mobile: 'You’re at the top! Drive forward with the **joystick**, onto the **pink pad** with the can of coke.',
+      desktop: 'You’re at the top! Drive down the hallway with the **joystick** or **W**, onto the **pink pad** with the can of coke.',
+      mobile: 'You’re at the top! Drive down the hallway with the **joystick**, onto the **pink pad** with the can of coke.',
     },
     options: {
       next: 'finished',
