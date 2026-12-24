@@ -10,7 +10,7 @@ Nordic UART:
 - Command characteristic: `6e400002-b5a3-f393-e0a9-e50e24dcca9e` (write, write-without-response)
 - Sensor characteristic: `6e400003-b5a3-f393-e0a9-e50e24dcca9e` (notify)
 
-RX frames have no device-id byte. The longest notify is 175 bytes, so ATT MTU must be at least 178. Firmware requests 247. Roble requests 220.
+RX frames have no device-id byte. The longest notify is 181 bytes, so ATT MTU must be at least 184. Firmware requests 247. Roble requests 220.
 
 All multi-byte integers are little-endian.
 
@@ -21,7 +21,7 @@ All multi-byte integers are little-endian.
 | `msgid` | Direction | Frame |
 | ---: | --- | --- |
 | 0 | host → robot | `motor_control`, 13 bytes |
-| 0 | robot → host | `sensor_data`, 23 + `ntags * 19` bytes |
+| 0 | robot → host | `sensor_data`, 29 + `ntags * 19` bytes |
 
 There are no tag-family select commands. Each tag record carries `tag_family`. The Pi runs one AprilTag C detector with `tag16h5`, `tag25h9`, `tag36h11`, `tagStandard41h12`, and `tagStandard52h13`, and stamps each detection with that family.
 
@@ -75,7 +75,7 @@ out[2] = (right >> 4) & 0xFF
 
 ## `sensor_data` (`msgid` 0)
 
-`[msgid][error u8][wheelEnc 3][arm 9][quat 8][ntags][tags 0..152]`
+`[msgid][error u8][wheelEnc 3][arm 9][quat 8][accel 6][ntags][tags 0..152]`
 
 | Offset | Field |
 | ---: | --- |
@@ -83,11 +83,12 @@ out[2] = (right >> 4) & 0xFF
 | 1 | error |
 | 2–4 | left and right wheel encoders, 12-bit packed |
 | 5–13 | six arm joints, 12-bit packed ticks |
-| 14–21 | IMU quaternion, `w x y z`, four `int16`, `1.0 = 16384` |
-| 22 | `ntags` |
-| 23… | `ntags` AprilTag records, 19 bytes each |
+| 14–21 | IMU quaternion in `w x y z` order (scalar first), four `int16`, `1.0 = 16384` |
+| 22–27 | IMU acceleration, `x y z`, three `int16`, 0.01 m/s² per count |
+| 28 | `ntags` |
+| 29… | `ntags` AprilTag records, 19 bytes each |
 
-Minimum length is 23. Maximum length is 175 with 8 tags. `ntags` bits 0–4 are the tag count, at most 8. Bit 7 is the Pi-alive flag.
+Minimum length is 29. Maximum length is 181 with 8 tags. `ntags` bits 0–4 are the tag count, at most 8. Bit 7 is the Pi-alive flag.
 
 Each tag record is:
 
@@ -116,7 +117,7 @@ Each tag record is:
 
 The Pi sends corners. Tag pose is a host-side estimate from those corners.
 
-A receiver accepts the frame only when `msgid` is 0, length is at least 23, `ntags <= 8`, and `length == 23 + ntags * 19`.
+A receiver accepts the frame only when `msgid` is 0, length is at least 29, `ntags <= 8`, and `length == 29 + ntags * 19`.
 
 ## IMU quaternion
 
@@ -124,8 +125,25 @@ The QMI8658 path is 6-DOF Madgwick: accelerometer gravity fixes pitch and roll. 
 
 Firmware waits until gravity has been observed and a startup pose is captured. After that, notifies carry the orientation relative to that startup pose, packed as `×16384`. Before that capture, the quaternion is not yet a valid pose for the host.
 
+The order on the wire is `w x y z`, scalar first, not `x y z w`:
+
+| Offset | Component |
+| ---: | --- |
+| 14–15 | `w` |
+| 16–17 | `x` |
+| 18–19 | `y` |
+| 20–21 | `z` |
+
+No rotation is `16384 0 0 0`. A library that expects `x y z w` (SciPy, ROS, three.js) needs the components reordered.
+
+## IMU acceleration
+
+The latest QMI8658 accelerometer sample, gravity included: a level robot at rest reads about `0 0 +981` counts (+9.81 m/s² up). The sensor's range is ±4 g, so a component stops at about ±3923 counts.
+
+The axes are the IMU's own, now: the frame the quaternion turns into the startup frame. Rotating the acceleration by the quaternion gives it in the startup frame. Gravity is `+z` there only if the robot started level, because the startup tilt is not sent.
+
 ## Hosts
 
-`uctrl_0.js` encodes and decodes these frames. Model units stay in the app: arm degrees, wheel rad/s, unit quaternion. Wheel rad/s maps onto `±125`.
+`uctrl_0.js` encodes and decodes these frames. Model units stay in the app: arm degrees, wheel rad/s, unit quaternion, m/s². Wheel rad/s maps onto `±125`.
 
-`soble/so101_platform.py` uses the same GATT, message ids, packing, `±125` wheels, and `×16384` quaternion.
+`soble/so101_platform.py` uses the same GATT, message ids, packing, `±125` wheels, `×16384` quaternion, and 0.01 m/s² acceleration.

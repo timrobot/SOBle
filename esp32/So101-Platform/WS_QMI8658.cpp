@@ -22,8 +22,9 @@ void QMI8658_Init() {
 
   QMI.configAccelerometer(
       SensorQMI8658::ACC_RANGE_4G, SensorQMI8658::ACC_ODR_1000Hz, SensorQMI8658::LPF_MODE_0);
+  // ±64 dps clips: full-speed spin is ~131 dps. ±512 dps covers driving and handling.
   QMI.configGyroscope(
-      SensorQMI8658::GYR_RANGE_64DPS, SensorQMI8658::GYR_ODR_896_8Hz, SensorQMI8658::LPF_MODE_3);
+      SensorQMI8658::GYR_RANGE_512DPS, SensorQMI8658::GYR_ODR_896_8Hz, SensorQMI8658::LPF_MODE_3);
 
   QMI.enableGyroscope();
   QMI.enableAccelerometer();

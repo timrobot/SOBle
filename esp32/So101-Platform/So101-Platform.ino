@@ -85,6 +85,7 @@ struct RobotState {
   uint8_t wheelEnc[3];
   uint8_t armPos[9];
   int16_t quat[4];
+  int16_t accel[3]; // x y z, 0.01 m/s² per count, gravity included
   uint8_t ntags;
   AprilTagInfo tags[8];
 };
@@ -93,13 +94,13 @@ struct RobotState {
 static constexpr uint8_t kLeftWheelEnable = 1u << 0;
 static constexpr uint8_t kRightWheelEnable = 1u << 1;
 static constexpr uint8_t kArmEnableMask = 0xFC; // bits 2..7 = J1..J6
-static constexpr size_t kSensorHeaderLen = 23;
+static constexpr size_t kSensorHeaderLen = 29;
 static constexpr uint8_t kMaxTags = 8;
-static constexpr size_t kSensorMaxLen = 23 + kMaxTags * sizeof(AprilTagInfo);
+static constexpr size_t kSensorMaxLen = kSensorHeaderLen + kMaxTags * sizeof(AprilTagInfo);
 static_assert(sizeof(RobotCommand) == 13, "RobotCommand layout must match BLE host");
 static_assert(sizeof(AprilTagInfo) == 19, "AprilTag record must be 19 bytes");
-static_assert(offsetof(RobotState, tags) == 23, "sensor_data header must be 23 bytes");
-static_assert(sizeof(RobotState) == kSensorMaxLen, "sensor_data max notify is 175 bytes");
+static_assert(offsetof(RobotState, tags) == kSensorHeaderLen, "sensor_data header must be 29 bytes");
+static_assert(sizeof(RobotState) == kSensorMaxLen, "sensor_data max notify is 181 bytes");
 
 static constexpr uint8_t CMD_ACTUATORS = 0;
 
@@ -142,6 +143,8 @@ static uint32_t imuMicrosPrev = 0;
 
 static IMUCircleQueue imuCal;
 static float gQuat0[4] = {1.f, 0.f, 0.f, 0.f};
+/** Latest accelerometer sample in g, IMU axes. */
+static float gAccelG[3] = {0.f, 0.f, 0.f};
 
 struct CbServer : BLEServerCallbacks {
   void onConnect(BLEServer *) {
@@ -393,6 +396,9 @@ static bool sampleIMU(float q[4]) {
   if (!QMI8658_read(ax, ay, az, gx, gy, gz, tempC)) {
     return false;
   }
+  gAccelG[0] = ax;
+  gAccelG[1] = ay;
+  gAccelG[2] = az;
 
   const uint32_t nowUs = micros();
   float dt = (nowUs - imuMicrosPrev) * 1e-6f;
@@ -407,6 +413,11 @@ static bool sampleIMU(float q[4]) {
   q[2] = imuFilter.q2();
   q[3] = imuFilter.q3();
   return true;
+}
+
+/** g → 0.01 m/s² counts for sensor_data. */
+static int16_t accelToWire(float g) {
+  return (int16_t)constrain(lroundf(g * 980.665f), -32768L, 32767L);
 }
 
 static void calibrateIMUZero() {
@@ -577,6 +588,9 @@ void loop() {
     st.quat[1] = quat_unit_to_q14(qRel[1]);
     st.quat[2] = quat_unit_to_q14(qRel[2]);
     st.quat[3] = quat_unit_to_q14(qRel[3]);
+    for (int i = 0; i < 3; i++) {
+      st.accel[i] = accelToWire(gAccelG[i]);
+    }
     uint8_t tagCount = (uint8_t)(st.ntags & 0x1F);
     if (tagCount > kMaxTags) {
       tagCount = kMaxTags;
