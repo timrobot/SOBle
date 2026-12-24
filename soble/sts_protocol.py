@@ -29,9 +29,12 @@ STS_BAUDRATE = 1_000_000
 STS_BROADCAST_ID = 0xFE  # 254 — single motor on bus
 STS_REG_ID = 5
 STS_REG_LOCK = 55
+STS_REG_MODE = 33
 STS_REG_TORQUE_ENABLE = 40
 STS_REG_GOAL_POSITION = 0x2A
 STS_REG_PRESENT_POSITION = 0x38
+STS_MODE_POSITION = 0
+STS_INST_READ = 0x02
 STS_INST_SYNC_READ = 0x82
 STS_INST_SYNC_WRITE = 0x83
 STS_STATUS_FRAME_LEN = 8
@@ -40,6 +43,7 @@ STS_CENTER_RAW = 2048
 STS_MIN_MOTOR_ID = 1
 STS_MAX_MOTOR_ID = 253
 STS_WRITE_DATA = 3
+STS_MAX_IDS_PER_PACKET = 20
 
 
 def parse_arm_joints(
@@ -175,15 +179,84 @@ def sts_sync_read_positions(
     return {motor_id: _find_sts_position(rx, motor_id) for motor_id in ids}
 
 
+def sts_read_present_position(ser: serial.Serial, motor_id: int) -> int | None:
+    """READ present position from one motor. ``None`` if that ID does not answer."""
+    packet = [
+        0xFF,
+        0xFF,
+        motor_id,
+        4,
+        STS_INST_READ,
+        STS_REG_PRESENT_POSITION,
+        STS_PRESENT_POSITION_DATA_LEN,
+    ]
+    packet.append(_sts_checksum(packet))
+    ser.reset_input_buffer()
+    ser.write(bytes(packet))
+    ser.flush()
+    rx = ser.read(32)
+    return _find_sts_position(rx, motor_id)
+
+
+def scan_sts_motor_ids(
+    ser: serial.Serial,
+    *,
+    min_id: int = STS_MIN_MOTOR_ID,
+    max_id: int = STS_MAX_MOTOR_ID,
+) -> dict[int, int]:
+    """Return ``{id: present_position}`` for every ID in range that answers a READ."""
+    found: dict[int, int] = {}
+    for motor_id in range(min_id, max_id + 1):
+        position = sts_read_present_position(ser, motor_id)
+        if position is not None:
+            found[motor_id] = position
+    return found
+
+
+def _id_chunks(ids: list[int], size: int = STS_MAX_IDS_PER_PACKET) -> list[list[int]]:
+    return [ids[i : i + size] for i in range(0, len(ids), size)]
+
+
+def sts_set_position_mode(ser: serial.Serial, ids: list[int]) -> None:
+    """Put each ID into position mode so a later goal-position write can move it."""
+    for motor_id in ids:
+        _sts_write_reg_byte(ser, motor_id, STS_REG_LOCK, 0)
+    sts_sync_enable_torque(ser, ids, False)
+    time.sleep(0.02)
+    for chunk in _id_chunks(ids):
+        _sts_sync_write(
+            ser,
+            _build_sync_write_byte(
+                chunk, STS_REG_MODE, [STS_MODE_POSITION] * len(chunk)
+            ),
+        )
+    time.sleep(0.02)
+    for motor_id in ids:
+        _sts_write_reg_byte(ser, motor_id, STS_REG_LOCK, 1)
+
+
+def sts_sync_write_positions(
+    ser: serial.Serial, ids: list[int], positions: list[int]
+) -> None:
+    """SYNC_WRITE goal position for each motor ID."""
+    for chunk_ids, chunk_pos in zip(
+        _id_chunks(ids), _id_chunks(positions), strict=True
+    ):
+        _sts_sync_write(ser, _build_sync_write_position(chunk_ids, chunk_pos))
+
+
 def sts_sync_enable_torque(
     ser: serial.Serial, ids: list[int], enabled: bool
 ) -> None:
     """SYNC_WRITE Torque_Enable (1 = holding, 0 = backdrivable) for each motor ID."""
     value = 1 if enabled else 0
-    _sts_sync_write(
-        ser,
-        _build_sync_write_byte(ids, STS_REG_TORQUE_ENABLE, [value] * len(ids)),
-    )
+    for chunk in _id_chunks(ids):
+        _sts_sync_write(
+            ser,
+            _build_sync_write_byte(
+                chunk, STS_REG_TORQUE_ENABLE, [value] * len(chunk)
+            ),
+        )
 
 
 def _build_sync_write_u16(ids: list[int], reg: int, values: list[int]) -> bytes:
@@ -209,7 +282,7 @@ build_sts_sync_write_u16 = _build_sync_write_u16
 
 
 def _sts_write_reg_byte(
-    ser: serial.Serial, motor_id: int, register: int, value: int
+    ser: "serial.Serial", motor_id: int, register: int, value: int
 ) -> None:
     """Write a 1-byte value to an STS register."""
     length = 4  # instruction + register + 1 data byte
