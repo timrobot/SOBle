@@ -1,6 +1,6 @@
 #include "Arduino.h"
 #include "HostSerial.h"
-#include "Base64.h"
+#include "Base64_bot.h"
 #if defined(ESP32) || defined(ARDUINO_ARCH_ESP32) || __AVR__
 #include <HardwareSerial.h>
 #endif
