@@ -4,6 +4,7 @@
  * Sticks:
  *   generic / steam: lx / ly / rx → four 45° omni wheels.
  *   mobile:          -ly forward, lx yaw right → differential drive.
+ *   The wheels ease up to speed and to a stop.
  * Moves (climb.py 1–4), in climbing order:
  *   Raise    → height 10.4 in   Lunge   → forward 10.6 in (+60 rpm wheels if height > 5 in)
  *   Lift leg → height 2.05 in   Retract → forward 1.07 in (−60 rpm wheels if height > 5 in)
@@ -31,9 +32,12 @@ const KEY2_FORWARD_IN = 10.6;
 const HOME_FORWARD_IN = 1.07;
 const WHEEL_ROLL_MIN_HEIGHT_IN = 5.0;
 
-/** Drive wheels: ±112.5 rpm → rad/s; Lunge / Retract roll at ±60 rpm (matching climb.py). */
-const WHEEL_RPM = 112.5;
+/** Drive wheels: ±225 rpm → rad/s; Lunge / Retract roll at ±60 rpm (matching climb.py). */
+const WHEEL_RPM = 225;
 const WHEEL_RAD_S = (WHEEL_RPM * 2 * Math.PI) / 60;
+/** Most a driven wheel's speed changes per tick: full speed in 0.5 s, and to a stop in 0.3 s. */
+const SPEED_UP = WHEEL_RAD_S / 5;
+const SLOW_DOWN = WHEEL_RAD_S / 3;
 const KEY2_WHEEL = (60 * 2 * Math.PI) / 60;
 const KEY4_WHEEL = (-60 * 2 * Math.PI) / 60;
 
@@ -255,6 +259,25 @@ function omniWheels(gamepad) {
   };
 }
 
+/** Drive wheel speeds (rad/s) last commanded by the stick. */
+let driven = {};
+
+/**
+ * The wheels a tick closer to what the stick asks for. Jumping to full speed
+ * would rear the robot up, most of all from full reverse. A wheel changing
+ * direction stops first.
+ */
+function driveWheels(gamepad) {
+  driven = Object.fromEntries(Object.entries(omniWheels(gamepad)).map(([name, wanted]) => {
+    const from = driven[name] ?? 0;
+    const goal = from * wanted < 0 ? 0 : wanted;
+    const limit = Math.abs(goal) > Math.abs(from) ? SPEED_UP : SLOW_DOWN;
+    const change = goal - from;
+    return [name, Math.abs(change) <= limit + 1e-9 ? goal : from + Math.sign(change) * limit];
+  }));
+  return driven;
+}
+
 function tankWheels(cmd) {
   const v = clamp(cmd, -WHEEL_RAD_S, WHEEL_RAD_S);
   return {
@@ -426,7 +449,7 @@ function advanceStairStep({ behind, moved, curH, curF }) {
 
 export function step(outputs, input, ui, gamepad, action) {
   const readings = Object.hasOwn(input ?? {}, 'J1') ? input : outputs;
-  if (![readings?.J1, readings?.J2, readings?.J3].every(Number.isFinite)) return omniWheels(gamepad);
+  if (![readings?.J1, readings?.J2, readings?.J3].every(Number.isFinite)) return driveWheels(gamepad);
   const sensJ1 = readNum(readings, 'J1', -45.4);
   const sensJ2 = readNum(readings, 'J2', 165);
   const sensJ3 = readNum(readings, 'J3', 60.5);
@@ -507,7 +530,9 @@ export function step(outputs, input, ui, gamepad, action) {
   const roll = MOVES[mode]?.wheels;
   const rolling = roll && height > WHEEL_ROLL_MIN_HEIGHT_IN + 1e-9 && legMoving;
   // A stair step has the wheels to itself: driving off its foot midway would tip the robot.
-  const wheels = rolling && (stairStep || !stickActive) ? tankWheels(roll) : omniWheels(stairStep ? null : gamepad);
+  const legRolls = rolling && (stairStep || !stickActive);
+  if (legRolls) driven = {};
+  const wheels = legRolls ? tankWheels(roll) : driveWheels(stairStep ? null : gamepad);
 
   return {
     ...wheels,

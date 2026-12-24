@@ -1,7 +1,7 @@
 <mujoco model="stairs">
   <!--
     Nine wooden stairs with guardrails, up to a landing with a goal pad, in a
-    room with two windows. A dresser stands at the bottom and a nightstand at
+    room with two windows, on a lawn. A dresser stands at the bottom and a nightstand at
     the end of the landing, both with flowers, and a loose can of cola stands
     on the goal pad. A scene: it holds no robot. A robot starts at the origin, facing
     +x, on the wooden ground block, so nothing else stands within 0.2 m of
@@ -17,6 +17,7 @@
       first riser       = 9.25 in = 0.23495 m (4 in ahead of the Monopod robot's front wheels)
       sensor pad        = 1 mm thick, 5 in deep (center half of the 10 in tread)
       ground block      = 2 in   = 0.0508 m thick, 144 in = 3.6576 m wide
+      lawn              = 1.5 in = 0.0381 m thick, 20 ft = 6.096 m past the block on each side
       walls             = 2 in thick, 168 in = 4.2672 m high, 96 in over the landing
       guardrails        = 36 in = 0.9144 m over the step fronts and the landing
 
@@ -38,11 +39,12 @@
   -->
   <size nuser_geom="5"/>
   <asset>
-    <!-- The sky is CSS skyblue. The wood is drawn by scripts/wood-textures.py. -->
-    <texture type="skybox" builtin="flat" rgb1="0.529 0.808 0.922" rgb2="0.529 0.808 0.922" width="64" height="384"/>
+    <!-- The wood and the grass are drawn by scripts/stairs-textures.py. -->
+    <texture name="grass" type="2d" file="grass.png"/>
     <texture name="wood_planks" type="2d" file="wood-planks.png"/>
     <texture name="wood_grain" type="2d" file="wood-grain.png"/>
-    <!-- Repeats per meter: 48 in of 6 in floor boards, and 24 × 48 in of solid wood with its grain across the stairs. -->
+    <!-- Repeats per meter: 48 in of 6 in floor boards, 24 × 48 in of solid wood with its grain across the stairs, and 60 in of grass. -->
+    <material name="lawn" texture="grass" texuniform="true" texrepeat="0.6562 0.6562" rgba="1 1 1 1"/>
     <material name="ground" texture="wood_planks" texuniform="true" texrepeat="0.8202 0.8202" rgba="1 1 1 1" reflectance="0.05"/>
     <material name="stair" texture="wood_grain" texuniform="true" texrepeat="1.6404 0.8202" rgba="1 1 1 1" reflectance="0.05"/>
     <material name="pad" rgba="0.15 0.65 0.35 1" reflectance="0.1"/>
@@ -82,6 +84,9 @@
 
     <!-- Not drawn: catches anything that leaves the room. -->
     <geom name="floor" type="plane" size="6 4 0.1"/>
+
+    <!-- Around the room, half an inch below its floor. -->
+    <geom name="lawn" type="box" material="lawn" pos="1.895475 0 0.01905" size="9.820275 7.9248 0.01905"/>
 
     <!-- The ground block's top is at z = 0.0508. -->
     <geom name="ground" type="box" material="ground" pos="1.895475 0 0.0254" size="3.724275 1.8288 0.0254"/>

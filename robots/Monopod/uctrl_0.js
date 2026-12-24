@@ -26,7 +26,8 @@ const JOINTS = {
 const WHEELS = ['front_left_wheel', 'front_right_wheel', 'rear_left_wheel', 'rear_right_wheel']
 /**
  * Wheel speed (rad/s, 75 rpm) whose int8 command is ±100, the firmware's full
- * speed. The simulated wheels go to 112.5 rpm; the robot gets ±100 past 75.
+ * speed. The simulated wheels go to 225 rpm; past 75 all four are scaled down
+ * together, so the robot still turns the way the stick asks.
  */
 const WHEEL_FULL = 7.854
 /** The commanded stance (in) spans the whole int32 range. */
@@ -50,7 +51,8 @@ export function motor_control(c, { msgid, bytes, enabled }) {
   const view = new DataView(out.buffer)
   out[0] = msgid
   view.setUint16(1, FIELDS.reduce((bits, name, i) => (enabled[name] ? bits | (1 << i) : bits), 0), true)
-  WHEELS.forEach((name, i) => view.setInt8(3 + i, clamp(Math.round((num(c[name]) / WHEEL_FULL) * 100), -100, 100)))
+  const fastest = Math.max(WHEEL_FULL, ...WHEELS.map((name) => Math.abs(num(c[name]))))
+  WHEELS.forEach((name, i) => view.setInt8(3 + i, Math.round((num(c[name]) / fastest) * 100)))
   view.setUint16(7, counts('J1', num(c.J1)), true)
   view.setUint16(9, counts('J2', num(c.J2)), true)
   view.setUint16(11, counts('J3', num(c.J3)), true)
