@@ -1,0 +1,20 @@
+<mujoco model="stairway_to_heaven">
+  <!--
+    What this tutorial adds to the Stairs scene (objects/Scenes/stairs.xml,
+    whose models it uses): a round beige pad on the floor under the stairs,
+    10 in in radius, with a loose can of cola on it. Lengths are meters; the
+    ground block's top is at z = 0.0508.
+  -->
+  <size nuser_geom="5"/>
+  <custom>
+    <text name="roble__format" data="roble scene 1"/>
+    <text name="floor_can__glb" data="stairs/carbonated-soda.glb"/>
+  </custom>
+  <asset>
+    <material name="floor_pad" rgba="0.9 0.76 0.56 1" reflectance="0.1"/>
+  </asset>
+  <worldbody>
+    <geom name="floor_pad" type="cylinder" material="floor_pad" pos="2 0 0.0518" size="0.254 0.001"/>
+    <body name="floor_can" pos="2 0 0.0528"><joint name="floor_can__free" type="free" damping="0.0005"/><geom name="floor_can" type="cylinder" pos="0 0 0.06145" size="0.033035 0.06145" rgba="0.8 0.15 0.12 1" user="1"/></body>
+  </worldbody>
+</mujoco>

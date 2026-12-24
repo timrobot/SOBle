@@ -7,7 +7,6 @@ const minimumHeightInches = 28
 const minimumWidth = minimumWidthInches * INCH
 const minimumHeight = minimumHeightInches * INCH
 const sizeMargin = 0.0005 // meters: rounding room for sizes typed or dragged in inches
-const completedControls = new Set()
 // The outline: a fresh 12 in block (the Box tool's default) at the gap center
 // while the player places theirs, then the size that plugs the gap, standing on
 // the ground. Its center stays within `target`, so a block matching it passes.
@@ -23,12 +22,6 @@ function feetInches(inches) {
   return inches < 0 ? `-${text}` : text
 }
 
-function completeControl(control) {
-  if (completedControls.has(control)) return false
-  completedControls.add(control)
-  return true
-}
-
 function centerInGap([x, y, z]) {
   return Math.hypot(x - target.x, y - target.y, z - target.z) <= target.radius
 }
@@ -42,42 +35,9 @@ function meetsGapMinimums({ sx, sz } = {}) {
 }
 
 export function init() {
-  completedControls.clear()
   return {
-    message: '## Plug the Wall\nThis time you’re the builder: there’s a gap in this wall, and you’ll make a block to plug it. First, let’s get a good look around.',
-    options: { next: 'showOrbit' },
-  }
-}
-
-export function showOrbit() {
-  return {
-    message: {
-      desktop: 'Hold the **right mouse button** and drag to **orbit** the camera around the scene.',
-      mobile: 'Drag the background with **one finger** to **orbit** the camera around the scene.',
-    },
-    options: {
-      next: 'showPan',
-      on: {
-        type: 'cameraChanged',
-        where: ({ control }) => control === 'orbit' && completeControl('orbit'),
-      },
-    },
-  }
-}
-
-export function showPan() {
-  return {
-    message: {
-      desktop: 'Hold the **middle mouse button** (the scroll wheel) and drag to **pan** the view.',
-      mobile: 'Drag with **two fingers** together to **pan** the view.',
-    },
-    options: {
-      next: 'showPracticeBox',
-      on: {
-        type: 'cameraChanged',
-        where: ({ control }) => control === 'pan' && completeControl('pan'),
-      },
-    },
+    message: '## Plug the Wall\nThis time you’re the builder: there’s a gap in this wall, and you’ll make a block to plug it.',
+    options: { next: 'showPracticeBox' },
   }
 }
 
@@ -105,32 +65,10 @@ export function showMove() {
       mobile: 'Drag the block with **one finger** to move it.',
     },
     options: {
-      next: 'showZoom',
-      on: {
-        type: 'entityChanged',
-        where: ({ source, entity }) =>
-          source === 'drag' && entity.type === 'box' && completeControl('move'),
-      },
-    },
-  }
-}
-
-export function showZoom() {
-  const directions = new Set()
-  return {
-    message: {
-      desktop: 'Scroll **up** to zoom in and **down** to zoom out. Try both directions.',
-      mobile: 'Spread **two fingers** to zoom in and pinch to zoom out. Try both directions.',
-    },
-    options: {
       next: 'showGap',
       on: {
-        type: 'cameraChanged',
-        where: ({ control, direction }) => {
-          if (control !== 'zoom' || (direction !== 'in' && direction !== 'out') || directions.has(direction)) return false
-          directions.add(direction)
-          return directions.size === 2
-        },
+        type: 'entityChanged',
+        where: ({ source, entity }) => source === 'drag' && entity.type === 'box',
       },
     },
   }
@@ -144,10 +82,13 @@ export function showGap() {
 }
 
 export function showPlacement() {
-  const instruction = 'Drag the block until its center is over the center of the gap. If it looks like the block is centered but the tutorial doesn’t move on, try rotating the scene. You might find that the block is not actually in the correct position.'
+  const instruction = (rotate) => `Drag the block until its center is over the center of the gap. If it looks centered but the tutorial doesn’t move on, rotate the view (${rotate}). You might find that the block is not actually in the correct position.`
   let alreadySized = false
   return {
-    message: instruction,
+    message: {
+      desktop: instruction('drag with the **right mouse button**'),
+      mobile: instruction('drag the background with **one finger**'),
+    },
     options: {
       next: () => alreadySized ? showSuccess() : showResize(),
       highlight_outline: placementOutline,
