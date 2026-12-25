@@ -10,7 +10,7 @@ from apriltag_c import AprilTagDetector, ENABLED_FAMILIES
 
 
 SERIAL_BAUD = 460800  # RASPI_BAUD in So101-Platform.ino
-MAX_TAGS = 8
+MAX_TAGS = 7
 UINT16_MAX = 65535
 # tag_family byte values from comms.md
 FAMILY_INDEX = {
@@ -99,7 +99,7 @@ def atag_detect(camera: picamera2.Picamera2, detector: AprilTagDetector, ser: se
   # first sort detections by decision margin, making sure the highest margin tag is first
   detections.sort(key=lambda x: x["margin"], reverse=True)
 
-  # Keep the top tags by margin, at most 8, margin greater than 30.
+  # Keep the top tags by margin, at most 7, margin greater than 30.
   for tag in detections:
     if ntags >= MAX_TAGS:
       break

@@ -85,22 +85,23 @@ struct RobotState {
   uint8_t wheelEnc[3];
   uint8_t armPos[9];
   int16_t quat[4];
+  int16_t gyro[3];  // x y z, raw QMI8658 counts, ±512 dps
   int16_t accel[3]; // x y z, 0.01 m/s² per count, gravity included
   uint8_t ntags;
-  AprilTagInfo tags[8];
+  AprilTagInfo tags[7];
 };
 #pragma pack(pop)
 
 static constexpr uint8_t kLeftWheelEnable = 1u << 0;
 static constexpr uint8_t kRightWheelEnable = 1u << 1;
 static constexpr uint8_t kArmEnableMask = 0xFC; // bits 2..7 = J1..J6
-static constexpr size_t kSensorHeaderLen = 29;
-static constexpr uint8_t kMaxTags = 8;
+static constexpr size_t kSensorHeaderLen = 35;
+static constexpr uint8_t kMaxTags = 7;
 static constexpr size_t kSensorMaxLen = kSensorHeaderLen + kMaxTags * sizeof(AprilTagInfo);
 static_assert(sizeof(RobotCommand) == 13, "RobotCommand layout must match BLE host");
 static_assert(sizeof(AprilTagInfo) == 19, "AprilTag record must be 19 bytes");
-static_assert(offsetof(RobotState, tags) == kSensorHeaderLen, "sensor_data header must be 29 bytes");
-static_assert(sizeof(RobotState) == kSensorMaxLen, "sensor_data max notify is 181 bytes");
+static_assert(offsetof(RobotState, tags) == kSensorHeaderLen, "sensor_data header must be 35 bytes");
+static_assert(sizeof(RobotState) == kSensorMaxLen, "sensor_data max notify is 168 bytes");
 
 static constexpr uint8_t CMD_ACTUATORS = 0;
 
@@ -145,6 +146,8 @@ static IMUCircleQueue imuCal;
 static float gQuat0[4] = {1.f, 0.f, 0.f, 0.f};
 /** Latest accelerometer sample in g, IMU axes. */
 static float gAccelG[3] = {0.f, 0.f, 0.f};
+/** Latest gyro sample in dps, IMU axes. */
+static float gGyroDps[3] = {0.f, 0.f, 0.f};
 
 struct CbServer : BLEServerCallbacks {
   void onConnect(BLEServer *) {
@@ -209,6 +212,11 @@ static void rebuildOnlineIdsFromMask() {
 
 static bool isServoOnline(uint8_t id) {
   return id >= 1 && id <= kMaxServos && (gOnlineMask & (1u << (id - 1))) != 0;
+}
+
+/** Bit id-1 is 1 when that servo did not answer the last scan. */
+static uint8_t offlineServoErrorBits() {
+  return (uint8_t)~gOnlineMask;
 }
 
 static void setServoOnline(uint8_t id, bool online) {
@@ -279,6 +287,7 @@ static void refreshServoPresenceAndEncoders() {
   gOnlineMask = 0;
   gOnlineIds.clear();
   if (!sts.scanAllServosOnline(gAllServoIds, foundIds, foundPos)) {
+    st.error = offlineServoErrorBits();
     return;
   }
   for (uint8_t id : foundIds) {
@@ -288,6 +297,7 @@ static void refreshServoPresenceAndEncoders() {
   applyReadPositions(foundIds, foundPos);
   packArm12(gArmRawPos, st.armPos);
   packWheelEnc12(gWheelRawPos[0], gWheelRawPos[1], st.wheelEnc);
+  st.error = offlineServoErrorBits();
 }
 
 static void unpackArm12(const uint8_t packed[9], uint16_t *out) {
@@ -399,6 +409,9 @@ static bool sampleIMU(float q[4]) {
   gAccelG[0] = ax;
   gAccelG[1] = ay;
   gAccelG[2] = az;
+  gGyroDps[0] = gx;
+  gGyroDps[1] = gy;
+  gGyroDps[2] = gz;
 
   const uint32_t nowUs = micros();
   float dt = (nowUs - imuMicrosPrev) * 1e-6f;
@@ -418,6 +431,11 @@ static bool sampleIMU(float q[4]) {
 /** g → 0.01 m/s² counts for sensor_data. */
 static int16_t accelToWire(float g) {
   return (int16_t)constrain(lroundf(g * 980.665f), -32768L, 32767L);
+}
+
+/** dps → raw QMI8658 counts at ±512 dps (1 count = 1/64 dps). */
+static int16_t gyroToWire(float dps) {
+  return (int16_t)constrain(lroundf(dps * 64.0f), -32768L, 32767L);
 }
 
 static void calibrateIMUZero() {
@@ -525,7 +543,7 @@ void setup() {
   imuMicrosPrev = micros();
   calibrateIMUZero();
   st.msgid = CMD_ACTUATORS;
-  st.error = 0;
+  st.error = offlineServoErrorBits();
   st.quat[0] = 16384;
   st.quat[1] = st.quat[2] = st.quat[3] = 0;
 
@@ -583,12 +601,13 @@ void loop() {
     float qRel[4];
     quat_diff(gQuat0, qBle, qRel);
     st.msgid = CMD_ACTUATORS;
-    st.error = 0;
+    st.error = offlineServoErrorBits();
     st.quat[0] = quat_unit_to_q14(qRel[0]);
     st.quat[1] = quat_unit_to_q14(qRel[1]);
     st.quat[2] = quat_unit_to_q14(qRel[2]);
     st.quat[3] = quat_unit_to_q14(qRel[3]);
     for (int i = 0; i < 3; i++) {
+      st.gyro[i] = gyroToWire(gGyroDps[i]);
       st.accel[i] = accelToWire(gAccelG[i]);
     }
     uint8_t tagCount = (uint8_t)(st.ntags & 0x1F);

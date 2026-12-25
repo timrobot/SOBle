@@ -30,8 +30,8 @@ ARM_ENABLE_MASK = 0xFC  # bit2=J1 .. bit7=J6
 ARM_CENTER_RAW = 2048  # mid of 0..4095 — default when leader not connected
 QUAT_ONE = 16384
 ACCEL_SCALE = 0.01  # m/s² per count
-STATE_MIN_LEN = 29
-STATE_MAX_LEN = STATE_MIN_LEN + 8 * 19
+STATE_MIN_LEN = 35
+STATE_MAX_LEN = STATE_MIN_LEN + 7 * 19
 
 
 async def _prepare_ble_link(
@@ -70,7 +70,7 @@ async def _prepare_ble_link(
             flush=True,
         )
 TAG_INFO_LEN = 19
-MAX_TAGS = 8
+MAX_TAGS = 7
 TAG_BLOB_LEN = MAX_TAGS * TAG_INFO_LEN
 
 TX_INTERVAL = 0.04  # 25 Hz — matches BLE_TX_INTERVAL on ESP32
@@ -149,14 +149,15 @@ def _pack_robot_command(
 def _unpack_robot_state(data: bytes) -> dict | None:
     if len(data) < STATE_MIN_LEN or data[0] != CMD_ACTUATORS:
         return None
-    ntags = data[28] & 0x1F
+    ntags = data[34] & 0x1F
     if ntags > MAX_TAGS or len(data) != STATE_MIN_LEN + ntags * TAG_INFO_LEN:
         return None
     enc_l, enc_r = _unpack_enc12(data[2:5])
     arm = _unpack_arm12(data[5:14])
     quat = struct.unpack("<hhhh", data[14:22])
-    accel = tuple(v * ACCEL_SCALE for v in struct.unpack("<hhh", data[22:28]))
-    raspi_alive = (data[28] & 0x80) != 0
+    gyro = struct.unpack("<hhh", data[22:28])
+    accel = tuple(v * ACCEL_SCALE for v in struct.unpack("<hhh", data[28:34]))
+    raspi_alive = (data[34] & 0x80) != 0
     tags: AprilTagList = []
     off = STATE_MIN_LEN
     for _ in range(ntags):
@@ -170,6 +171,7 @@ def _unpack_robot_state(data: bytes) -> dict | None:
         "enc": (enc_l, enc_r),
         "arm": arm,
         "quat": quat,
+        "gyro": gyro,
         "accel": accel,
         "ntags": ntags,
         "tags": tags,
