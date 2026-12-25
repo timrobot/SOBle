@@ -165,7 +165,7 @@ platform = SO101Platform("Capybara") # or whatever the name appears on the LCD
 | Method                                                             | Returns                                       | Notes                                                                                                           |
 | ------------------------------------------------------------------ | --------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
 | `raspiAlive()`                                                  | `bool`                                        | Pi serial seen recently.                                                                                        |
-| `detectApriltags(estimate_tag_pose=False, camera_params=..., tag_size=3)` | `list` | Tag family, tag id, and four corner `(x, y)` pairs (**lb, rb, rt, lt**). Returns **`[]`** if no state yet or no tags in view. Pass `estimate_tag_pose=True` for `(tag_family, tag_id, corners, R, tvec)` per tag. `tag_size` is the physical outer edge length in your chosen unit (e.g. inches); `tvec` uses the same unit. |
+| `detectApriltags(estimate_tag_pose=False, camera_params=..., tag_size=3)` | `list` | Tag family, tag id, and four corner `(x, y)` pairs (**lb, rb, rt, lt**). At most **7** tags. Returns **`[]`** if no state yet or no tags in view. Pass `estimate_tag_pose=True` for `(tag_family, tag_id, corners, R, tvec)` per tag. `tag_size` is the physical outer edge length in your chosen unit (e.g. inches); `tvec` uses the same unit. |
 
 
 #### AprilTags — corners and image
@@ -179,7 +179,7 @@ platform = SO101Platform("Capybara") # or whatever the name appears on the LCD
 | Corner order | **lb, rb, rt, lt** — each corner `(x, y)` float pixels                              |
 | `x` range    | **0 … 1280**                                                                        |
 | `y` range    | **0 … 720**                                                                         |
-| Max tags     | **8**                                                                               |
+| Max tags     | **7**                                                                               |
 | `R`          | **3 × 3** rotation matrix (`np.ndarray`, `float64`)                                 |
 | `t`          | **3 × 1** translation vector (`np.ndarray`, `float64`); same unit as `tag_size` when pose is estimated |
 
