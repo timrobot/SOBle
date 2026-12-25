@@ -26,7 +26,7 @@ const JOINTS = {
 const WHEELS = ['front_left_wheel', 'front_right_wheel', 'rear_left_wheel', 'rear_right_wheel']
 /**
  * Wheel speed (rad/s, 75 rpm) whose int8 command is ±100, the firmware's full
- * speed. The simulated wheels go to 112.5 rpm; past 75 all four are scaled down
+ * speed. The simulated wheels go to 145 rpm; past 75 all four are scaled down
  * together, so the robot still turns the way the stick asks.
  */
 const WHEEL_FULL = 7.854
@@ -46,8 +46,8 @@ function stance(name, inches) {
 }
 
 /** [msgid][enabled u16][4 × wheel int8][J1 J2 J3 uint16, 12 bits used][height int32][forward int32], little-endian. */
-export function motor_control(c, { msgid, bytes, enabled }) {
-  const out = new Uint8Array(bytes)
+export function motor_control(c, { msgid, msgbytes, enabled }) {
+  const out = new Uint8Array(msgbytes)
   const view = new DataView(out.buffer)
   out[0] = msgid
   view.setUint16(1, FIELDS.reduce((bits, name, i) => (enabled[name] ? bits | (1 << i) : bits), 0), true)

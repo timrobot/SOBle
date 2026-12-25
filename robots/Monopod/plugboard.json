@@ -8,13 +8,15 @@
           {
             "name": "motor_control",
             "type": "tx",
-            "bytes": 21,
+            "enable_bytes": 2,
+            "msgbytes": 21,
             "msgid": 0
           },
           {
             "name": "joint_feedback",
             "type": "rx",
-            "bytes": 24,
+            "error_bytes": 4,
+            "msgbytes": 24,
             "msgid": 0
           }
         ]

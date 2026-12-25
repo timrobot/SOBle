@@ -31,10 +31,10 @@ const KEY2_FORWARD_IN = 10.6;
 const HOME_FORWARD_IN = 1.07;
 const WHEEL_ROLL_MIN_HEIGHT_IN = 5.0;
 
-/** Drive wheels: ±112.5 rpm → rad/s, and ±80 rpm turning on the spot; Lunge / Retract roll at ±60 rpm (matching climb.py). */
-const WHEEL_RPM = 112.5;
+/** Drive wheels: ±145 rpm → rad/s, and ±62 rpm turning on the spot; Lunge / Retract roll at ±60 rpm (matching climb.py). */
+const WHEEL_RPM = 145;
 const WHEEL_RAD_S = (WHEEL_RPM * 2 * Math.PI) / 60;
-const TURN_RPM = 80;
+const TURN_RPM = 62;
 const TURN_RAD_S = (TURN_RPM * 2 * Math.PI) / 60;
 /** Most a driven wheel's speed changes per tick: full speed in 0.3 s, and to a stop in 0.2 s. */
 const SPEED_UP = WHEEL_RAD_S / 2.5;

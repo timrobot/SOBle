@@ -14,8 +14,8 @@ const WHEEL_FULL = 12.566
 const QUAT_ONE = 16384
 
 /** [msgid][enabled u16, bit i = wheel i][left int8][right int8]. */
-export function motor_control(c, { msgid, bytes, enabled }) {
-  const out = new Uint8Array(bytes)
+export function motor_control(c, { msgid, msgbytes, enabled }) {
+  const out = new Uint8Array(msgbytes)
   const view = new DataView(out.buffer)
   out[0] = msgid
   view.setUint16(1, WHEELS.reduce((bits, name, i) => (enabled[name] ? bits | (1 << i) : bits), 0), true)

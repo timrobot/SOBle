@@ -8,13 +8,15 @@
           {
             "name": "motor_control",
             "type": "tx",
-            "bytes": 5,
+            "enable_bytes": 2,
+            "msgbytes": 5,
             "msgid": 0
           },
           {
             "name": "imu_feedback",
             "type": "rx",
-            "bytes": 14,
+            "error_bytes": 4,
+            "msgbytes": 14,
             "msgid": 0
           }
         ]

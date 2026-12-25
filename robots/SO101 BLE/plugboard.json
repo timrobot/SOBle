@@ -4,17 +4,20 @@
     "microcontrollers": {
       "0": {
         "device_id": 0,
+        "hasDeviceId": false,
         "formats": [
           {
             "name": "motor_control",
             "type": "tx",
-            "bytes": 17,
+            "enable_bytes": 1,
+            "msgbytes": 13,
             "msgid": 0
           },
           {
             "name": "sensor_data",
             "type": "rx",
-            "bytes": 30,
+            "error_bytes": 1,
+            "msgbytes": 29,
             "msgid": 0
           }
         ]
@@ -28,11 +31,11 @@
           "actuator": "shoulder_pan",
           "from": {
             "tick": 675,
-            "angle": -180
+            "angle": -114.038
           },
           "to": {
             "tick": 3270,
-            "angle": 180
+            "angle": 114.038
           }
         },
         "shoulder_lift": {
@@ -40,11 +43,11 @@
           "actuator": "shoulder_lift",
           "from": {
             "tick": 1801,
-            "angle": -180
+            "angle": -63.765
           },
           "to": {
             "tick": 350,
-            "angle": 180
+            "angle": 63.765
           }
         },
         "elbow_flex": {
@@ -52,11 +55,11 @@
           "actuator": "elbow_flex",
           "from": {
             "tick": 553,
-            "angle": -180
+            "angle": -87.495
           },
           "to": {
             "tick": 2544,
-            "angle": 180
+            "angle": 87.495
           }
         },
         "wrist_flex": {
@@ -64,11 +67,11 @@
           "actuator": "wrist_flex",
           "from": {
             "tick": 105,
-            "angle": -180
+            "angle": -101.206
           },
           "to": {
             "tick": 2408,
-            "angle": 180
+            "angle": 101.206
           }
         },
         "wrist_roll": {
@@ -76,11 +79,11 @@
           "actuator": "wrist_roll",
           "from": {
             "tick": 2330,
-            "angle": -180
+            "angle": -167.607
           },
           "to": {
             "tick": 6144,
-            "angle": 180
+            "angle": 167.607
           }
         },
         "gripper": {
@@ -88,11 +91,11 @@
           "actuator": "gripper",
           "from": {
             "tick": 2046,
-            "angle": -180
+            "angle": -10
           },
           "to": {
             "tick": 3261,
-            "angle": 180
+            "angle": 96.787
           }
         }
       }
