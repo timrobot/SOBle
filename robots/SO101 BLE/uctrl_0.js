@@ -1,9 +1,9 @@
 /**
  * SO101 BLE's microcontroller (slot 0): the frames its firmware reads and
  * writes, as SOBle's comms.md defines them. The app hands over model units (°
- * for the arm and the wheel encoders, rad/s for the wheels, a unit quaternion
- * and m/s² for the IMU, pixels for AprilTags); the servo calibrations live
- * only here.
+ * for the arm and the wheel encoders, rad/s for the wheels, a unit quaternion,
+ * rad/s and m/s² for the IMU, pixels for AprilTags); the servo calibrations
+ * live only here.
  */
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v))
@@ -34,14 +34,18 @@ const WHEEL_FULL = 5.236
 const WHEEL_WIRE_FULL = 125
 /** Enable bit i of the header is field i, in packet order. */
 const FIELDS = [...WHEELS, ...Object.keys(ARM)]
+/** Bit i of the error byte is servo ID i + 1, set while the servo does not answer. */
+const SERVOS = [...Object.keys(ARM), ...WHEELS]
 /** 1.0 of a quaternion component on the wire. */
 const QUAT_ONE = 16384
+/** Gyro counts per rad/s on the wire: raw counts of 1/64 °/s. */
+const GYRO_ONE = 11520 / Math.PI
 /** Acceleration counts per m/s² on the wire. */
 const ACCEL_ONE = 100
 /** Bytes of sensor_data before its AprilTag records, and of one record. */
-const SENSOR_HEADER = 29
+const SENSOR_HEADER = 35
 const TAG_RECORD = 19
-const MAX_TAGS = 8
+const MAX_TAGS = 7
 /** AprilTag families by their number on the wire. */
 const TAG_FAMILIES = [
   'tag16h5', 'tag25h7', 'tag25h9', 'tag36h10', 'tag36h11',
@@ -107,12 +111,14 @@ function tag(view, i) {
 
 /**
  * [msgid][error u8][2 × wheel encoder][6 × arm ticks] (12 bits each)
- * [IMU 4 × int16, w x y z][acceleration 3 × int16, x y z][ntags]
- * [ntags × AprilTag record]: the arm and the wheel encoders in degrees, the
- * platform IMU as a quaternion and an acceleration with gravity in it, and the
- * tags the claw camera sees now, corners in its image's pixels. Bits 0–4 of
- * `ntags` count the tags; bit 7 says the Pi is alive. A tag of an unknown
- * family is left out; a frame of another length has no readings.
+ * [IMU 4 × int16, w x y z][gyro 3 × int16, x y z][acceleration 3 × int16,
+ * x y z][ntags][ntags × AprilTag record]: the arm and the wheel encoders in
+ * degrees, the platform IMU as a quaternion, a turning speed and an
+ * acceleration with gravity in it, and the tags the claw camera sees now,
+ * corners in its image's pixels. Bits 0–4 of `ntags` count the tags; bit 7
+ * says the Pi is alive. A tag of an unknown family is left out; a frame of
+ * another length has no readings. The error byte names the servos that do not
+ * answer.
  */
 export function sensor_data(bytes) {
   const tags = bytes[SENSOR_HEADER - 1] & 0x1f
@@ -121,8 +127,10 @@ export function sensor_data(bytes) {
   const readings = {}
   WHEELS.forEach((name, i) => { readings[`${name}_pos`] = degrees(unpack12(bytes, 2, i), WHEEL_ZERO) })
   Object.keys(ARM).forEach((name, i) => { readings[name] = degrees(unpack12(bytes, 5, i), ZERO[name]) })
+  readings.offline_servos = SERVOS.map((name, i) => ({ id: i + 1, name })).filter((_, i) => bytes[1] & (1 << i))
   readings.platform_quat = [0, 1, 2, 3].map((i) => view.getInt16(14 + 2 * i, true) / QUAT_ONE)
-  readings.platform_accel = [0, 1, 2].map((i) => view.getInt16(22 + 2 * i, true) / ACCEL_ONE)
+  readings.platform_gyro = [0, 1, 2].map((i) => view.getInt16(22 + 2 * i, true) / GYRO_ONE)
+  readings.platform_accel = [0, 1, 2].map((i) => view.getInt16(28 + 2 * i, true) / ACCEL_ONE)
   readings.claw_camera = Array.from({ length: tags }, (_, i) => tag(view, i)).filter(({ family }) => family)
   return readings
 }

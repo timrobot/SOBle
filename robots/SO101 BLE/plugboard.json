@@ -17,7 +17,7 @@
             "name": "sensor_data",
             "type": "rx",
             "error_bytes": 1,
-            "msgbytes": 29,
+            "msgbytes": 35,
             "msgid": 0
           }
         ]

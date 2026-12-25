@@ -292,6 +292,7 @@
     <jointvel name="wheel_right_vel" joint="wheel_right"/>
     <framepos name="platform_pos" objtype="body" objname="robot"/>
     <framequat name="platform_quat" objtype="xbody" objname="robot"/>
+    <gyro name="platform_gyro" site="platform_center"/>
     <accelerometer name="platform_accel" site="platform_center"/>
   </sensor>
 
