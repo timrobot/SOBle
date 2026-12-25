@@ -142,6 +142,22 @@ The latest QMI8658 accelerometer sample, gravity included: a level robot at rest
 
 The axes are the IMU's own, now: the frame the quaternion turns into the startup frame. Rotating the acceleration by the quaternion gives it in the startup frame. Gravity is `+z` there only if the robot started level, because the startup tilt is not sent.
 
+## Raspberry Pi serial link
+
+The Pi sends its AprilTags to the ESP32 over USB serial (`raspi/detect_atags.py` to `HostSerial.cpp`) at 460800 baud, 8N1. BLE does not use this framing.
+
+`COBS([message][crc u16])[0x00]`
+
+- `message`: `ntags`, then `ntags` tag records, as in `sensor_data` from offset 28. The Pi leaves bit 7 of `ntags` 0; the firmware sets it.
+- `crc`: CRC-16/CCITT-FALSE of `message` (polynomial `0x1021`, initial value `0xFFFF`), little-endian.
+- COBS takes every zero byte out of the frame, so `0x00` only ever ends one.
+
+The ESP32 drops a frame that is not COBS, fails its CRC, or holds a message over 256 bytes, and reads on after the next `0x00`. The Pi sends a frame for every image, also without tags. After 1 s without a valid one, the firmware reports no tags and clears the Pi-alive flag. An empty message only says the Pi is alive.
+
+`HostSerial::writeBytes` frames messages to the Pi the same way, with the device id as the message's first byte. Nothing sends any yet.
+
+The Pi and the ESP32 must be updated together: an older one reads nothing from a newer one.
+
 ## Hosts
 
 `uctrl_0.js` encodes and decodes these frames. Model units stay in the app: arm degrees, wheel rad/s, unit quaternion, m/s². Wheel rad/s maps onto `±125`.

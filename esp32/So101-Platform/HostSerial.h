@@ -3,8 +3,9 @@
 
 #include <Arduino.h>
 
-#define SMAXBYTES    512
 #define SMSGBYTES    256
+// A message and its CRC-16 as COBS, without the closing 0x00
+#define SMAXBYTES    (SMSGBYTES + 2 + (SMSGBYTES + 2) / 254 + 1)
 #define STIMEOUTMS   20 // 50Hz
 
 typedef struct {
@@ -26,15 +27,12 @@ private:
   int devid;
   uint32_t _timeout;
 
-  char readbuf[SMAXBYTES];
+  uint8_t readbuf[SMAXBYTES];
   int readptr;
-  char parsebuf[SMSGBYTES];
-  char writebuf[SMSGBYTES];
+  bool overflow; // the frame being read is too long: skip to its 0x00
   message_t msg;
-  int writeptr;
 
   uint32_t lastReadTime;
-  uint32_t lastWriteTime;
 
 public:
   HostSerial(
@@ -49,12 +47,13 @@ public:
     int timeout=STIMEOUTMS
   );
 
-  void begin(const int64_t baudrate = 115200, int rxPin = -1, int txPin = -1);
+  void begin(const int64_t baudrate = 460800, int rxPin = -1, int txPin = -1);
   /**
    * Read message, null if there is nothing, STIMEOUT on timeout
    */
   message_t *readMessage(void);
-  void writeBytes(void *data, int size);
+  /** Send a message, the device id in front. Longer than SMSGBYTES with it: not sent */
+  void writeBytes(const void *data, int size);
 
   void print(char data);
   void print(int data);

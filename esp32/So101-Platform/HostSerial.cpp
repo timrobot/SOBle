@@ -1,26 +1,59 @@
 #include "Arduino.h"
 #include "HostSerial.h"
-#include "Base64_bot.h"
 #if defined(ESP32) || defined(ARDUINO_ARCH_ESP32) || __AVR__
 #include <HardwareSerial.h>
 #endif
 
-#define TOHEX(x) ((x) > 9 ? (x) - 10 + 'a' : (x) + '0')
-#define FROMHEX(x) ((x) <= '9' ? (x) - '0' : ((x) >= 'a' ? (x) - 'a' + 10 : (x) - 'A' + 10) )
-
 // Pi heartbeats at 100 ms in stream mode; tag detect can take several hundred ms per frame.
 static constexpr uint32_t kPiAliveTimeoutMs = 1000;
 
-/// Drain UART RX without blocking (never call readBytes — it can wait on timeout).
-static int readAvailableNonBlocking(Stream &ser, char *buf, int readptr, int cap) {
-  while (ser.available() > 0 && readptr < cap - 1) {
-    buf[readptr++] = (char)ser.read();
+/// CRC-16/CCITT-FALSE: polynomial 0x1021, initial value 0xFFFF
+static uint16_t crc16(const uint8_t *data, int len) {
+  uint16_t crc = 0xFFFF;
+  while (len-- > 0) {
+    crc ^= (uint16_t)(*data++) << 8;
+    for (int bit = 0; bit < 8; bit++) {
+      crc = (crc & 0x8000) ? (uint16_t)((crc << 1) ^ 0x1021) : (uint16_t)(crc << 1);
+    }
   }
-  buf[readptr] = '\0';
-  return readptr;
+  return crc;
 }
 
-/// Wrapper for integer communication, sends byte arrays as b64
+/// Encode len bytes, returns the encoded length (no 0x00 in it, nor after it)
+static int cobsEncode(const uint8_t *in, int len, uint8_t *out) {
+  int code = 0, w = 1;
+  for (int r = 0; r < len; r++) {
+    if (in[r] != 0) {
+      out[w++] = in[r];
+    }
+    if (in[r] == 0 || w - code == 255) {
+      out[code] = (uint8_t)(w - code);
+      code = w++;
+    }
+  }
+  out[code] = (uint8_t)(w - code);
+  return w;
+}
+
+/// Decode len bytes in place, returns the decoded length, -1 if it is not COBS
+static int cobsDecode(uint8_t *buf, int len) {
+  int r = 0, w = 0;
+  while (r < len) {
+    const int code = buf[r++];
+    if (code == 0 || r + code - 1 > len) {
+      return -1;
+    }
+    for (int i = 1; i < code; i++) {
+      buf[w++] = buf[r++];
+    }
+    if (code < 255 && r < len) {
+      buf[w++] = 0;
+    }
+  }
+  return w;
+}
+
+/// Messages as COBS frames: COBS(message, CRC-16 little-endian) 0x00, see comms.md
 /// Byte formats must be specified beforehand - this includes any calls for RPC or otherwise
 /// <param name="ser">the serial interface</param>
 /// <param name="devid">the id of this device</param>
@@ -35,11 +68,7 @@ HostSerial::HostSerial(
 #endif
   int device_id, int timeout) :
     ser(ser), devid(device_id), _timeout((uint32_t)timeout),
-    readptr(0), writeptr(0), lastReadTime(0), lastWriteTime(0) {
-  // b64data CC\n
-  // CC = checksum 0-F 0-F
-  memset(readbuf, 0, sizeof(readbuf));
-  memset(writebuf, 0, sizeof(writebuf));
+    readptr(0), overflow(false), lastReadTime(0) {
 }
 
 void HostSerial::begin(const int64_t baudrate, int rxPin, int txPin) {
@@ -68,103 +97,56 @@ void HostSerial::begin(const int64_t baudrate, int rxPin, int txPin) {
 }
 
 message_t *HostSerial::readMessage(void) {
-  uint32_t msec = millis();
-  int nbytes = 0, i, length = 0;
-  uint8_t chksum = 0, chkA, chkB;
-  char *ptr = parsebuf, *delim;
+  const uint32_t msec = millis();
 
-  if (ser.available()) {
-    readptr = readAvailableNonBlocking(ser, readbuf, readptr, (int)sizeof(readbuf));
-    // Floating RX with no Pi can accumulate garbage without '\n' — drop if full.
-    if (readptr >= (int)sizeof(readbuf) - 1) {
-      readptr = 0;
-      readbuf[0] = '\0';
-      return nullptr;
+  // Only what has arrived (never call readBytes - it can wait on timeout)
+  while (ser.available() > 0) {
+    const uint8_t c = (uint8_t)ser.read();
+    if (c != 0) {
+      if (readptr < (int)sizeof(readbuf)) {
+        readbuf[readptr++] = c;
+      } else {
+        overflow = true; // a floating RX with no Pi, or a lost 0x00
+      }
+      continue;
     }
-    if ((delim = strchr(readbuf, '\n')) == NULL) {
-      return nullptr; // partial line, wait for more bytes
-    }
-    delim[0] = '\0'; // marker
-    strcpy(parsebuf, readbuf);
-    nbytes = (int)(delim - readbuf);
-    readptr -= nbytes + 1;
-    if (readptr > 0) {
-      memmove((void *)readbuf, (void *)(delim + 1), readptr);
-    }
-    readbuf[readptr] = '\0';
 
-    if (nbytes >= 4 && nbytes % 4 == 0) {
-      for (i = 0; i < nbytes - 2; i++) {
-        chksum ^= (*ptr++);
-      }
-      chkA = (uint8_t)(*ptr++);
-      chkA = FROMHEX(chkA);
-      chkB = (uint8_t)(*ptr++);
-      chkB = FROMHEX(chkB);
-      if (chksum != ((chkA << 4) | chkB)) {
-        return nullptr;
-      }
-      length = (FROMHEX(parsebuf[0]) << 4) + FROMHEX(parsebuf[1]);
-      if (length != nbytes) {
-        return nullptr;
-      }
-
-      lastReadTime = msec;
-      msg.length = nbytes = decode_base64((uint8_t *)&parsebuf[2], nbytes - 4, msg.data);
-    } else {
-      msg.length = nbytes = 0;
+    // End of a frame. One that is cut, garbled or too long is dropped
+    const int length = overflow ? -1 : cobsDecode(readbuf, readptr) - 2;
+    readptr = 0;
+    overflow = false;
+    if (length < 0 || length > (int)sizeof(msg.data) ||
+        crc16(readbuf, length) != (uint16_t)(readbuf[length] | (readbuf[length + 1] << 8))) {
+      continue;
+    }
+    lastReadTime = msec;
+    if (length > 0) { // an empty message only says the host is alive
+      memcpy(msg.data, readbuf, length);
+      msg.length = length;
+      return &msg;
     }
   }
 
   // safety turn off command
-  if ((msec - lastReadTime) >= kPiAliveTimeoutMs) {
-    return STIMEOUT;
-  } else if (nbytes == 0) {
-    return nullptr;
-  } else {
-    return &msg;
-  }
+  return (msec - lastReadTime) >= kPiAliveTimeoutMs ? STIMEOUT : nullptr;
 }
 
-void HostSerial::writeBytes(void *data, int len) {
-  uint32_t msec = millis();
-  int nbytes, i;
-  uint8_t chksum = 0, chkA = 0, chkB = 0, lenA = 0, lenB = 0;
-  uint8_t *ptr = (uint8_t *)writebuf;
-
-  if (len >= 0) {
-    nbytes = encode_base64((uint8_t *)data, len, (uint8_t *)writebuf);
-    for (i = 0; i < nbytes; i++) {
-      chksum ^= (*ptr++);
-    }
-  } else {
-    nbytes = 0;
+void HostSerial::writeBytes(const void *data, int len) {
+  uint8_t message[SMSGBYTES + 2];
+  uint8_t frame[SMAXBYTES + 1];
+  if (len < 0 || len + 1 > SMSGBYTES) {
+    return;
   }
+  message[0] = (uint8_t)devid;
+  memcpy(&message[1], data, len);
+  len++;
+  const uint16_t crc = crc16(message, len);
+  message[len++] = (uint8_t)(crc & 0xFF);
+  message[len++] = (uint8_t)(crc >> 8);
 
-  nbytes += 5; // devid len1 len2 DATA chk1 chk2
-
-  lenA = (uint8_t)((nbytes & 0xF0) >> 4);
-  lenA = TOHEX(lenA);
-  lenB = (uint8_t)(nbytes & 0x0F);
-  lenB = TOHEX(lenB);
-
-  chksum ^= (devid + '0') ^ lenA ^ lenB;
-
-  chkA = (chksum & 0xF0) >> 4;
-  chkA = TOHEX(chkA);
-  chkB = (chksum & 0x0F);
-  chkB = TOHEX(chkB);
-
-  lastWriteTime = msec;
-  ser.write(devid + '0');
-  ser.write(lenA);
-  ser.write(lenB);
-  if (nbytes > 5) {
-    ser.write(writebuf, nbytes - 5);
-  }
-  ser.write(chkA);
-  ser.write(chkB);
-  ser.write('\n');
+  len = cobsEncode(message, len, frame);
+  frame[len++] = 0;
+  ser.write(frame, len);
   ser.flush();
 }
 

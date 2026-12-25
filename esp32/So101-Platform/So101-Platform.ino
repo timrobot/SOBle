@@ -26,7 +26,7 @@ Arduino_GFX *gfx = new Arduino_ST7789(bus, 42 /* RST */, 1 /* rotation: 90° CW 
 // Pi USB (Type-C → CH343P USB-UART bridge → ESP32 UART0). Not USB CDC Serial.
 #define RASPI_RX 44  // U0RXD ← CH343 TX
 #define RASPI_TX 43  // U0TXD → CH343 RX
-#define RASPI_BAUD 115200
+#define RASPI_BAUD 460800
 
 // STS serial bus on the 16-pin header (see Waveshare schematic GPIO_OUT / H2+H1).
 // ESP32 TX → STS RX, ESP32 RX ← STS TX

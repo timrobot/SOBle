@@ -4,11 +4,12 @@ import numpy as np
 import picamera2
 from libcamera import controls
 import serial
-from base64 import b64encode
+from binascii import crc_hqx
 
 from apriltag_c import AprilTagDetector, ENABLED_FAMILIES
 
 
+SERIAL_BAUD = 460800  # RASPI_BAUD in So101-Platform.ino
 MAX_TAGS = 8
 UINT16_MAX = 65535
 # tag_family byte values from comms.md
@@ -35,15 +36,22 @@ FAMILY_ID_MAX = {
 def pack_status_byte(ntags: int) -> bytes:
   return bytes([min(max(ntags, 0), MAX_TAGS) & 0x1F])
 
-def build_write_message(payload: bytes) -> str:
-    b64 = b64encode(payload).decode("ascii")
-    nbytes = len(b64) + 4
-    len_hex = f"{nbytes:02x}"
-    chksum = ord(len_hex[0]) ^ ord(len_hex[1])
-    for c in b64:
-        chksum ^= ord(c)
-    chksum &= 0xFF
-    return f"{len_hex}{b64}{chksum:02x}\n"
+def cobs_encode(data: bytes) -> bytes:
+  """COBS: data without its zero bytes, each replaced by the distance to the next."""
+  out = bytearray()
+  for block in data.split(b"\0"):
+    while len(block) >= 254:
+      out += b"\xff" + block[:254]
+      block = block[254:]
+    out.append(len(block) + 1)
+    out += block
+  return bytes(out)
+
+
+def build_write_message(payload: bytes) -> bytes:
+  """The serial frame of comms.md: COBS(payload, CRC-16 little-endian), then 0x00."""
+  crc = crc_hqx(payload, 0xFFFF)  # CRC-16/CCITT-FALSE
+  return cobs_encode(payload + struct.pack("<H", crc)) + b"\0"
 
 
 def release_camera(camera: picamera2.Picamera2 | None) -> None:
@@ -111,13 +119,13 @@ def atag_detect(camera: picamera2.Picamera2, detector: AprilTagDetector, ser: se
     ntags += 1
 
   message = pack_status_byte(ntags) + b"".join(tag_records)
-  ser.write(build_write_message(message).encode("ascii"))
+  ser.write(build_write_message(message))
   ser.flush()
 
 if __name__ == "__main__":
   # Initialize the serial port
   serial_port = os.environ.get("SERIAL_PORT", "/dev/ttyACM0")
-  ser = serial.Serial(serial_port, 115200, timeout=0.1)
+  ser = serial.Serial(serial_port, SERIAL_BAUD, timeout=0.1)
   if not ser.isOpen():
     raise Exception("Failed to open serial port")
   ser.flushInput()
