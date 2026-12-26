@@ -1,0 +1,12 @@
+<mujoco model="lined-legal-pads">
+  <custom>
+    <numeric name="diameter" data="0.417025"/>
+    <text name="lined-legal-pads_visual" data="lined-legal-pads.glb"/>
+    <text name="lined-legal-pads_pose_class" data="planar"/>
+  </custom>
+  <worldbody>
+    <body name="lined-legal-pads">
+      <geom name="lined-legal-pads_col" type="box" pos="0 0 0.0045" size="0.1085 0.1785 0.0045"/>
+    </body>
+  </worldbody>
+</mujoco>

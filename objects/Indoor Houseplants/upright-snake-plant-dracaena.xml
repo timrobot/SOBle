@@ -1,0 +1,12 @@
+<mujoco model="upright-snake-plant-dracaena">
+  <custom>
+    <numeric name="diameter" data="0.926300"/>
+    <text name="upright-snake-plant-dracaena_visual" data="upright-snake-plant-dracaena.glb"/>
+    <text name="upright-snake-plant-dracaena_pose_class" data="box_upright"/>
+  </custom>
+  <worldbody>
+    <body name="upright-snake-plant-dracaena">
+      <geom name="upright-snake-plant-dracaena_col" type="box" pos="-0.000292 -0.00158 0.452472" size="0.152485 0.150616 0.452472"/>
+    </body>
+  </worldbody>
+</mujoco>

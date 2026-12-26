@@ -1,0 +1,13 @@
+<mujoco model="undermount-drop-in-kitchen-sink">
+  <custom>
+    <numeric name="diameter" data="0.895286"/>
+    <text name="undermount-drop-in-kitchen-sink_visual" data="undermount-drop-in-kitchen-sink.glb"/>
+    <text name="undermount-drop-in-kitchen-sink_pose_class" data="box_upright"/>
+    <text name="undermount-drop-in-kitchen-sink_z-symm" data="flip"/>
+  </custom>
+  <worldbody>
+    <body name="undermount-drop-in-kitchen-sink">
+      <geom name="undermount-drop-in-kitchen-sink_col" type="box" pos="0 0 0.1095" size="0.39 0.255 0.1095"/>
+    </body>
+  </worldbody>
+</mujoco>

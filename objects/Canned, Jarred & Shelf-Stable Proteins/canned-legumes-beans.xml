@@ -1,0 +1,14 @@
+<mujoco model="canned-legumes-beans">
+  <custom>
+    <numeric name="diameter" data="0.133368"/>
+    <text name="canned-legumes-beans_visual" data="canned-legumes-beans.glb"/>
+    <text name="canned-legumes-beans_pose_class" data="radial"/>
+    <numeric name="canned-legumes-beans_pose_axis" data="-0.000007 0.000061"/>
+    <text name="canned-legumes-beans_radial_axis_mode" data="smallest"/>
+  </custom>
+  <worldbody>
+    <body name="canned-legumes-beans">
+      <geom name="canned-legumes-beans_col" type="cylinder" pos="0.000017 -0.000012 0.0555" size="0.03798 0.0555"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,28 @@
+<mujoco model="refrigerator">
+  <!-- refrigerator.glb has a node for each piece: body, door_1, door_2, drawer. refrigerator_visual is the whole object, shut; a door's _visual names its node. -->
+  <custom>
+    <numeric name="diameter" data="2.108672"/>
+    <text name="refrigerator_visual" data="refrigerator.glb"/>
+    <text name="refrigerator_pose_class" data="box_upright"/>
+    <text name="refrigerator_door_1_visual" data="refrigerator.glb#door_1"/>
+    <text name="refrigerator_door_2_visual" data="refrigerator.glb#door_2"/>
+  </custom>
+  <worldbody>
+    <body name="refrigerator">
+      <geom name="refrigerator_col" type="box" pos="0 0 0.9" size="0.45 0.34 0.9"/>
+      <geom name="refrigerator_drawer_col" type="box" pos="0 -0.375 0.316" size="0.4475 0.032 0.256"/>
+      <body name="refrigerator_door_1" pos="-0.226 -0.375 1.193">
+        <joint name="refrigerator_door_1_hinge" type="hinge" pos="-0.223 -0.032 -1.193" axis="0 0 1" range="-110 0" damping="0.3"/>
+        <geom name="refrigerator_door_1_col" type="box" pos="0 0 0" size="0.222 0.032 0.585"/>
+      </body>
+      <body name="refrigerator_door_2" pos="0.226 -0.375 1.193">
+        <joint name="refrigerator_door_2_hinge" type="hinge" pos="0.223 -0.032 -1.193" axis="0 0 1" range="0 110" damping="0.3"/>
+        <geom name="refrigerator_door_2_col" type="box" pos="0 0 0" size="0.222 0.032 0.585"/>
+      </body>
+    </body>
+  </worldbody>
+  <contact>
+    <exclude body1="refrigerator" body2="refrigerator_door_1"/>
+    <exclude body1="refrigerator" body2="refrigerator_door_2"/>
+  </contact>
+</mujoco>

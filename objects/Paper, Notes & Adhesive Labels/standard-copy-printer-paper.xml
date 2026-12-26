@@ -1,0 +1,12 @@
+<mujoco model="standard-copy-printer-paper">
+  <custom>
+    <numeric name="diameter" data="0.355710"/>
+    <text name="standard-copy-printer-paper_visual" data="standard-copy-printer-paper.glb"/>
+    <text name="standard-copy-printer-paper_pose_class" data="box_upright"/>
+  </custom>
+  <worldbody>
+    <body name="standard-copy-printer-paper">
+      <geom name="standard-copy-printer-paper_col" type="box" pos="0 0 0.026" size="0.10806 0.139555 0.026"/>
+    </body>
+  </worldbody>
+</mujoco>

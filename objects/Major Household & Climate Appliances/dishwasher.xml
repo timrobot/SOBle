@@ -1,0 +1,21 @@
+<mujoco model="dishwasher">
+  <!-- dishwasher.glb has a node for each piece: body, door. dishwasher_visual is the whole object, shut; a door's _visual names its node. -->
+  <custom>
+    <numeric name="diameter" data="1.171038"/>
+    <text name="dishwasher_visual" data="dishwasher.glb"/>
+    <text name="dishwasher_pose_class" data="box_upright"/>
+    <text name="dishwasher_door_visual" data="dishwasher.glb#door"/>
+  </custom>
+  <worldbody>
+    <body name="dishwasher">
+      <geom name="dishwasher_col" type="box" pos="0 0 0.4225" size="0.3 0.28 0.4225"/>
+      <body name="dishwasher_door" pos="0 -0.314 0.468">
+        <joint name="dishwasher_door_hinge" type="hinge" pos="0 -0.028 -0.364" axis="1 0 0" range="0 90" damping="1"/>
+        <geom name="dishwasher_door_col" type="box" pos="0 0 0" size="0.297 0.0285 0.3635"/>
+      </body>
+    </body>
+  </worldbody>
+  <contact>
+    <exclude body1="dishwasher" body2="dishwasher_door"/>
+  </contact>
+</mujoco>

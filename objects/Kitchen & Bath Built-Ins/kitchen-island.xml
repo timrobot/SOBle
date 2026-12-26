@@ -1,0 +1,40 @@
+<mujoco model="kitchen-island">
+  <!-- kitchen-island.glb has a node for each piece: body, door_1, door_2, door_3, door_4, top. kitchen-island_visual is the whole object, shut; a door's _visual names its node. -->
+  <custom>
+    <numeric name="diameter" data="2.284918"/>
+    <text name="kitchen-island_visual" data="kitchen-island.glb"/>
+    <text name="kitchen-island_pose_class" data="box_upright"/>
+    <text name="kitchen-island_door_1_visual" data="kitchen-island.glb#door_1"/>
+    <text name="kitchen-island_door_2_visual" data="kitchen-island.glb#door_2"/>
+    <text name="kitchen-island_door_3_visual" data="kitchen-island.glb#door_3"/>
+    <text name="kitchen-island_door_4_visual" data="kitchen-island.glb#door_4"/>
+  </custom>
+  <worldbody>
+    <body name="kitchen-island">
+      <geom name="kitchen-island_col" type="box" pos="0 0.0055 0.434" size="0.9 0.3775 0.434"/>
+      <geom name="kitchen-island_top_col" type="box" pos="0 0 0.891" size="1.005 0.5 0.023"/>
+      <body name="kitchen-island_door_1" pos="-0.6752 -0.383 0.352">
+        <joint name="kitchen-island_door_1_hinge" type="hinge" pos="-0.224 -0.011 -0.352" axis="0 0 1" range="-110 0" damping="0.3"/>
+        <geom name="kitchen-island_door_1_col" type="box" pos="0 0 0" size="0.223 0.0115 0.339"/>
+      </body>
+      <body name="kitchen-island_door_2" pos="-0.2248 -0.383 0.352">
+        <joint name="kitchen-island_door_2_hinge" type="hinge" pos="0.224 -0.011 -0.352" axis="0 0 1" range="0 110" damping="0.3"/>
+        <geom name="kitchen-island_door_2_col" type="box" pos="0 0 0" size="0.223 0.0115 0.339"/>
+      </body>
+      <body name="kitchen-island_door_3" pos="0.2248 -0.383 0.352">
+        <joint name="kitchen-island_door_3_hinge" type="hinge" pos="-0.224 -0.011 -0.352" axis="0 0 1" range="-110 0" damping="0.3"/>
+        <geom name="kitchen-island_door_3_col" type="box" pos="0 0 0" size="0.223 0.0115 0.339"/>
+      </body>
+      <body name="kitchen-island_door_4" pos="0.6752 -0.383 0.352">
+        <joint name="kitchen-island_door_4_hinge" type="hinge" pos="0.224 -0.011 -0.352" axis="0 0 1" range="0 110" damping="0.3"/>
+        <geom name="kitchen-island_door_4_col" type="box" pos="0 0 0" size="0.223 0.0115 0.339"/>
+      </body>
+    </body>
+  </worldbody>
+  <contact>
+    <exclude body1="kitchen-island" body2="kitchen-island_door_1"/>
+    <exclude body1="kitchen-island" body2="kitchen-island_door_2"/>
+    <exclude body1="kitchen-island" body2="kitchen-island_door_3"/>
+    <exclude body1="kitchen-island" body2="kitchen-island_door_4"/>
+  </contact>
+</mujoco>

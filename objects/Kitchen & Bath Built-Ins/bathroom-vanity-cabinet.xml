@@ -1,0 +1,28 @@
+<mujoco model="bathroom-vanity-cabinet">
+  <!-- bathroom-vanity-cabinet.glb has a node for each piece: body, door_1, door_2, top. bathroom-vanity-cabinet_visual is the whole object, shut; a door's _visual names its node. -->
+  <custom>
+    <numeric name="diameter" data="2.127634"/>
+    <text name="bathroom-vanity-cabinet_visual" data="bathroom-vanity-cabinet.glb"/>
+    <text name="bathroom-vanity-cabinet_pose_class" data="box_upright"/>
+    <text name="bathroom-vanity-cabinet_door_1_visual" data="bathroom-vanity-cabinet.glb#door_1"/>
+    <text name="bathroom-vanity-cabinet_door_2_visual" data="bathroom-vanity-cabinet.glb#door_2"/>
+  </custom>
+  <worldbody>
+    <body name="bathroom-vanity-cabinet">
+      <geom name="bathroom-vanity-cabinet_col" type="box" pos="0 0.0235 0.935" size="0.448 0.2665 0.935"/>
+      <geom name="bathroom-vanity-cabinet_top_col" type="box" pos="0 0 0.843" size="0.46 0.2905 0.027"/>
+      <body name="bathroom-vanity-cabinet_door_1" pos="-0.2238 -0.256 0.327">
+        <joint name="bathroom-vanity-cabinet_door_1_hinge" type="hinge" pos="-0.2232 -0.012 -0.327" axis="0 0 1" range="-110 0" damping="0.3"/>
+        <geom name="bathroom-vanity-cabinet_door_1_col" type="box" pos="0.0001 0 0" size="0.22175 0.0115 0.314"/>
+      </body>
+      <body name="bathroom-vanity-cabinet_door_2" pos="0.2238 -0.256 0.327">
+        <joint name="bathroom-vanity-cabinet_door_2_hinge" type="hinge" pos="0.2232 -0.012 -0.327" axis="0 0 1" range="0 110" damping="0.3"/>
+        <geom name="bathroom-vanity-cabinet_door_2_col" type="box" pos="-0.0001 0 0" size="0.22175 0.0115 0.314"/>
+      </body>
+    </body>
+  </worldbody>
+  <contact>
+    <exclude body1="bathroom-vanity-cabinet" body2="bathroom-vanity-cabinet_door_1"/>
+    <exclude body1="bathroom-vanity-cabinet" body2="bathroom-vanity-cabinet_door_2"/>
+  </contact>
+</mujoco>

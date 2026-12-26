@@ -1,0 +1,14 @@
+<mujoco model="single-use-cups">
+  <custom>
+    <numeric name="diameter" data="0.197801"/>
+    <text name="single-use-cups_visual" data="single-use-cups.glb"/>
+    <text name="single-use-cups_pose_class" data="radial"/>
+    <numeric name="single-use-cups_pose_axis" data="0.000037 0.000011"/>
+    <text name="single-use-cups_radial_axis_mode" data="smallest"/>
+  </custom>
+  <worldbody>
+    <body name="single-use-cups">
+      <geom name="single-use-cups_col" type="cylinder" pos="0 0 0.0915" size="0.04606 0.0915"/>
+    </body>
+  </worldbody>
+</mujoco>

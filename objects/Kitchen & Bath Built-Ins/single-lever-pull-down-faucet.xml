@@ -1,0 +1,12 @@
+<mujoco model="single-lever-pull-down-faucet">
+  <custom>
+    <numeric name="diameter" data="0.474826"/>
+    <text name="single-lever-pull-down-faucet_visual" data="single-lever-pull-down-faucet.glb"/>
+    <text name="single-lever-pull-down-faucet_pose_class" data="box_upright"/>
+  </custom>
+  <worldbody>
+    <body name="single-lever-pull-down-faucet">
+      <geom name="single-lever-pull-down-faucet_col" type="box" pos="0.039 -0.0915 0.2235" size="0.078 0.1305 0.2235"/>
+    </body>
+  </worldbody>
+</mujoco>
