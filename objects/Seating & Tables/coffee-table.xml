@@ -1,6 +1,9 @@
 <mujoco model="coffee-table">
   <custom>
+    <numeric name="diameter" data="1.279043"/>
     <text name="coffee-table_visual" data="coffee-table.glb"/>
+    <text name="coffee-table_pose_class" data="box_upright"/>
+    <text name="coffee-table_z-symm" data="flip"/>
   </custom>
   <worldbody>
     <body name="coffee-table">

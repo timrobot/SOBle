@@ -1,0 +1,12 @@
+<mujoco model="two-piece-one-piece-flush-toilet">
+  <custom>
+    <numeric name="diameter" data="1.019515"/>
+    <text name="two-piece-one-piece-flush-toilet_visual" data="two-piece-one-piece-flush-toilet.glb"/>
+    <text name="two-piece-one-piece-flush-toilet_pose_class" data="box_upright"/>
+  </custom>
+  <worldbody>
+    <body name="two-piece-one-piece-flush-toilet">
+      <geom name="two-piece-one-piece-flush-toilet_col" type="box" pos="0 0.0042 0.401" size="0.2015 0.3543 0.401"/>
+    </body>
+  </worldbody>
+</mujoco>

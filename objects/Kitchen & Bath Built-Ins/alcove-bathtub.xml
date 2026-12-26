@@ -1,0 +1,12 @@
+<mujoco model="alcove-bathtub">
+  <custom>
+    <numeric name="diameter" data="1.778573"/>
+    <text name="alcove-bathtub_visual" data="alcove-bathtub.glb"/>
+    <text name="alcove-bathtub_pose_class" data="box_upright"/>
+  </custom>
+  <worldbody>
+    <body name="alcove-bathtub">
+      <geom name="alcove-bathtub_col" type="box" pos="0 0 0.255" size="0.762 0.381 0.255"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,6 +1,8 @@
 <mujoco model="nightstand">
   <custom>
+    <numeric name="diameter" data="0.847952"/>
     <text name="nightstand_visual" data="nightstand.glb"/>
+    <text name="nightstand_pose_class" data="box_upright"/>
   </custom>
   <worldbody>
     <body name="nightstand">

@@ -1,0 +1,23 @@
+<mujoco model="kitchen-range-oven">
+  <!-- kitchen-range-oven.glb has a node for each piece: body, door, drawer, panel. kitchen-range-oven_visual is the whole object, shut; a door's _visual names its node. -->
+  <custom>
+    <numeric name="diameter" data="1.319878"/>
+    <text name="kitchen-range-oven_visual" data="kitchen-range-oven.glb"/>
+    <text name="kitchen-range-oven_pose_class" data="box_upright"/>
+    <text name="kitchen-range-oven_door_visual" data="kitchen-range-oven.glb#door"/>
+  </custom>
+  <worldbody>
+    <body name="kitchen-range-oven">
+      <geom name="kitchen-range-oven_col" type="box" pos="0 0.0055 0.465" size="0.38 0.3095 0.465"/>
+      <geom name="kitchen-range-oven_drawer_col" type="box" pos="0 -0.336 0.1126" size="0.377 0.03105 0.07207"/>
+      <geom name="kitchen-range-oven_panel_col" type="box" pos="0 -0.0248 0.8205" size="0.38 0.33975 0.0725"/>
+      <body name="kitchen-range-oven_door" pos="0 -0.3394 0.4558">
+        <joint name="kitchen-range-oven_door_hinge" type="hinge" pos="0 -0.0346 -0.2658" axis="1 0 0" range="0 90" damping="1"/>
+        <geom name="kitchen-range-oven_door_col" type="box" pos="0 -0.0001 -0.0001" size="0.377 0.03455 0.28675"/>
+      </body>
+    </body>
+  </worldbody>
+  <contact>
+    <exclude body1="kitchen-range-oven" body2="kitchen-range-oven_door"/>
+  </contact>
+</mujoco>

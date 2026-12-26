@@ -13,6 +13,8 @@
       foot width        = 2.263780 in = 0.0575 m
       foot height       = 55 mm  = 0.055 m
       joint motor       = 55 mm diameter, 3.170138 in long, 800 g
+      stand uprights    = 48 in = 1.2192 m    (two, 22 mm wide and 35 mm deep)
+      camera housing    = 3.7 x 0.75 x 0.8 in (wide, tall, deep)
 
     The robot alone. It is opened in a scene (objects/Scenes/stairs.xml, a saved
     object scene, or an empty one), which brings the ground and starts the robot
@@ -38,6 +40,7 @@
     <material name="wheel" rgba="0.12 0.12 0.12 1"/>
     <material name="leg" rgba="0.72 0.42 0.18 1"/>
     <material name="foot" rgba="0.08 0.08 0.08 1"/>
+    <material name="stand" rgba="0.81 0.86 0.9 1"/>
   </asset>
 
   <worldbody>
@@ -237,6 +240,26 @@
       <site name="ray_179" pos="-0.08255 0 0.3048" zaxis="0.99939083 0 0.03489950" size="0.004" group="3"/>
       <geom name="chassis" group="1" type="capsule" material="chassis" mass="0.9" size="0.00635" fromto="-0.08255 0 0 0.08255 0 0"/>
 
+      <!--
+        The stand, the color and depth cameras and the IMU of SimpleSim's monopod
+        (its env-multiplayer.html), whose stand weighs nothing and touches
+        nothing: all the weight is in the low chassis.
+        Both cameras and the IMU share one point, 1.3296 m above the floor in the middle of
+        the housing, and look 0.08 rad (4.6 degrees) down. MuJoCo's cameras look
+        along their own -Z with +Y up. SimpleSim's depth reaches from 0.1 to 10 m,
+        which MJCF has no attribute for. Its cameras also tilt by a motor, 45
+        degrees either way; here they stay at its rest position.
+        The IMU reads in this body's axes. A robot that streams says itself how
+        its own IMU sits (docs/robot-stream.md).
+      -->
+      <geom name="stand_left" group="1" type="box" material="stand" mass="0" pos="0 0.026 0.6088" size="0.0175 0.011 0.6096" contype="0" conaffinity="0"/>
+      <geom name="stand_right" group="1" type="box" material="stand" mass="0" pos="0 -0.026 0.6088" size="0.0175 0.011 0.6096" contype="0" conaffinity="0"/>
+      <geom name="camera_post" group="1" type="box" material="stand" mass="0" pos="0 0 1.2338" size="0.008 0.008 0.035" contype="0" conaffinity="0"/>
+      <geom name="camera_housing" group="1" type="box" material="stand" mass="0" pos="0 0 1.2788" size="0.01016 0.04699 0.009525" contype="0" conaffinity="0"/>
+      <camera name="color" pos="0 0 1.2788" quat="0.51959472 0.47960539 -0.47960539 -0.51959472" fovy="57" resolution="1280 720" output="rgb"/>
+      <camera name="depth" pos="0 0 1.2788" quat="0.51959472 0.47960539 -0.47960539 -0.51959472" fovy="57" resolution="848 480" output="depth"/>
+      <site name="imu" pos="0 0 1.2788" size="0.003" group="3"/>
+
       <!-- Y-left frame: left wheels at +y, right at -y. -->
       <body name="front_left_wheel" pos="0.08255 0.1397 0">
         <joint name="front_left_axle" type="hinge" axis="0 1 0"/>
@@ -259,19 +282,21 @@
       <!--
         J1 is 0.48 in forward of the rear axle (+x) and 1.875984 in above it.
         Zero points along -x. Positive rotation lowers the link. J2's zero
-        continues J1. The foot box runs 7 in from J3, and its frame is turned
+        continues J1. The bodies are placed in the home pose, how the robot
+        stands at the base of the stairs, and each joint's ref is its angle
+        there. The foot box runs 7 in from J3, and its frame is turned
         so +z is up when the foot is parallel to the body.
       -->
-      <body name="L1" pos="-0.070358 0 0.04765">
-        <joint name="J1" type="hinge" axis="0 -1 0" range="-90 33.528" damping="1"/>
+      <body name="L1" pos="-0.070358 0 0.04765" quat="0.922378131 0 0.386288212 0">
+        <joint name="J1" type="hinge" axis="0 -1 0" ref="-45.447475" range="-90 33.528" damping="1"/>
         <geom name="motor_j1" group="1" type="cylinder" material="leg" mass="0.8" size="0.0275 0.04026075" quat="0.707106781 0.707106781 0 0" contype="0" conaffinity="0"/>
         <geom name="L1" group="1" type="box" material="leg" mass="0.15" pos="-0.09525 0 0" size="0.09525 0.02875 0.0275"/>
-        <body name="L2" pos="-0.1905 0 0">
-          <joint name="J2" type="hinge" axis="0 -1 0" range="25 165.174" damping="1"/>
+        <body name="L2" pos="-0.1905 0 0" quat="0.130570394 0 -0.991439041 0">
+          <joint name="J2" type="hinge" axis="0 -1 0" ref="164.994891" range="25 165.174" damping="1"/>
           <geom name="motor_j2" group="1" type="cylinder" material="leg" mass="0.8" size="0.0275 0.04026075" quat="0.707106781 0.707106781 0 0" contype="0" conaffinity="0"/>
           <geom name="L2" group="1" type="box" material="leg" mass="0.15" pos="-0.10795 0 0" size="0.10795 0.05375 0.01975"/>
-          <body name="foot" pos="-0.2159 0 0">
-            <joint name="J3" type="hinge" axis="0 -1 0" range="38 132.43" damping="1"/>
+          <body name="foot" pos="-0.2159 0 0" quat="0.864043887 0 -0.503416489 0">
+            <joint name="J3" type="hinge" axis="0 -1 0" ref="60.452583" range="38 132.43" damping="1"/>
             <geom name="motor_j3" group="1" type="cylinder" material="leg" mass="0.8" size="0.0275 0.04026075" quat="0.707106781 0.707106781 0 0" contype="0" conaffinity="0"/>
             <geom name="foot" group="1" type="box" material="foot" mass="0.15" pos="-0.0889 0 0" size="0.0889 0.02875 0.0275" quat="0 1 0 0" friction="2 0.1 0.05" condim="6"/>
             <site name="foot_bottom" type="box" group="3" pos="-0.0889 0 0.0275" size="0.0889 0.02875 0.001"/>
@@ -311,16 +336,19 @@
     Control is wheel speed in rad/s, limited to ±145 rpm. Torque is limited to ±5 Nm.
     J1, J2, and J3 are position servos limited to ±40 Nm and 15 rpm. The gain is
     high because the hardware PID holds the commanded angle. J3 is set from the
-    current J1 and J2 so the foot stays parallel to the body.
+    current J1 and J2 so the foot stays parallel to the body. The kv are what
+    dampratio 1 gives with the leg straight. MuJoCo works dampratio out in the
+    pose the bodies are placed in, and folded it would make J2 half as stiff
+    again against motion.
   -->
   <actuator>
     <velocity name="front_left_wheel" joint="front_left_axle" kv="1" ctrlrange="-15.18436449 15.18436449" forcerange="-5 5"/>
     <velocity name="front_right_wheel" joint="front_right_axle" kv="1" ctrlrange="-15.18436449 15.18436449" forcerange="-5 5"/>
     <velocity name="rear_left_wheel" joint="rear_left_axle" kv="1" ctrlrange="-15.18436449 15.18436449" forcerange="-5 5"/>
     <velocity name="rear_right_wheel" joint="rear_right_axle" kv="1" ctrlrange="-15.18436449 15.18436449" forcerange="-5 5"/>
-    <position name="J1" joint="J1" kp="2000" dampratio="1" ctrlrange="-1.5707963 0.58517399" forcerange="-40 40"/>
-    <position name="J2" joint="J2" kp="2000" dampratio="1" ctrlrange="0.43633231 2.88283014" forcerange="-40 40"/>
-    <position name="J3" joint="J3" kp="2000" dampratio="1" ctrlrange="0.66322512 2.31133953" forcerange="-40 40"/>
+    <position name="J1" joint="J1" kp="2000" kv="13.784128" ctrlrange="-1.5707963 0.58517399" forcerange="-40 40"/>
+    <position name="J2" joint="J2" kp="2000" kv="12.750398" ctrlrange="0.43633231 2.88283014" forcerange="-40 40"/>
+    <position name="J3" joint="J3" kp="2000" kv="9.616345" ctrlrange="0.66322512 2.31133953" forcerange="-40 40"/>
   </actuator>
 
   <!-- Home: J1≈-45.4°, J2≈165°, J3≈60.5° (2.05 in drop, 1.07 in behind the hip). -->
@@ -332,5 +360,8 @@
 
   <sensor>
     <touch name="foot_bottom" site="foot_bottom"/>
+    <framequat name="imu_quat" objtype="site" objname="imu"/>
+    <gyro name="imu_gyro" site="imu"/>
+    <accelerometer name="imu_accel" site="imu"/>
   </sensor>
 </mujoco>

@@ -1,6 +1,9 @@
 <mujoco model="dining-table">
   <custom>
+    <numeric name="diameter" data="2.090185"/>
     <text name="dining-table_visual" data="dining-table.glb"/>
+    <text name="dining-table_pose_class" data="box_upright"/>
+    <text name="dining-table_z-symm" data="flip"/>
   </custom>
   <worldbody>
     <body name="dining-table">

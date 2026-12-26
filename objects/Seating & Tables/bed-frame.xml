@@ -1,6 +1,8 @@
 <mujoco model="bed-frame">
   <custom>
+    <numeric name="diameter" data="3.014994"/>
     <text name="bed-frame_visual" data="bed-frame.glb"/>
+    <text name="bed-frame_pose_class" data="box_upright"/>
   </custom>
   <worldbody>
     <body name="bed-frame">

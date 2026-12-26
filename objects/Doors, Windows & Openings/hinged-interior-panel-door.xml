@@ -1,0 +1,13 @@
+<mujoco model="hinged-interior-panel-door">
+  <custom>
+    <numeric name="diameter" data="2.189008"/>
+    <text name="hinged-interior-panel-door_visual" data="hinged-interior-panel-door.glb"/>
+    <text name="hinged-interior-panel-door_pose_class" data="box_upright"/>
+  </custom>
+  <worldbody>
+    <body name="hinged-interior-panel-door">
+      <joint name="hinged-interior-panel-door_hinge" type="hinge" pos="-0.4065 0 0" axis="0 0 1" range="-90 90" damping="1"/>
+      <geom name="hinged-interior-panel-door_col" type="box" pos="0 -0.0035 1.016" size="0.4065 0.0245 1.016"/>
+    </body>
+  </worldbody>
+</mujoco>

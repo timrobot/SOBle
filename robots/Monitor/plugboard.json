@@ -1,0 +1,14 @@
+{
+  "communication": {
+    "connectivity": "ble",
+    "microcontrollers": {},
+    "webrtc": {
+      "signalling": "http://127.0.0.1:5180/offer",
+      "stun": "",
+      "turn": "",
+      "username": "",
+      "credential": ""
+    }
+  },
+  "skills": {}
+}

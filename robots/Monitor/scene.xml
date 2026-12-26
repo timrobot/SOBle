@@ -1,0 +1,38 @@
+<mujoco model="monitor">
+  <!--
+    Monitor: a color camera, a depth camera and a 6-axis IMU, and nothing else.
+    It is what SLAM Op needs of a robot (docs/slam-op.md), and all a drone or
+    a camera held in the hand has. Its plugboard streams them over WebRTC
+    (docs/robot-stream.md).
+
+    Axes: +X forward, +Y left, +Z up. MuJoCo's cameras look along their own -Z
+    with +Y up. The housing is an Intel RealSense D435i's size. Both cameras and
+    the IMU share one point. The robot that streams says itself what its lenses
+    are and how its sensors sit to each other; fovy here is only nominal.
+  -->
+  <compiler angle="degree" autolimits="true"/>
+  <option gravity="0 0 -9.81" timestep="0.002" integrator="implicitfast"/>
+
+  <asset>
+    <material name="housing" rgba="0.72 0.74 0.78 1"/>
+    <material name="lens" rgba="0.05 0.05 0.07 1"/>
+  </asset>
+
+  <worldbody>
+    <body name="robot" pos="0 0 0.0125">
+      <freejoint name="root"/>
+      <geom name="housing" type="box" pos="-0.0125 0 0" size="0.0125 0.045 0.0125" mass="0.072" material="housing"/>
+      <geom name="color_lens" type="cylinder" fromto="-0.001 0 0 0.001 0 0" size="0.006" mass="0" contype="0" conaffinity="0" material="lens"/>
+      <geom name="depth_lens" type="cylinder" fromto="-0.001 0.03 0 0.001 0.03 0" size="0.006" mass="0" contype="0" conaffinity="0" material="lens"/>
+      <camera name="color" pos="0 0 0" quat="0.5 0.5 -0.5 -0.5" fovy="57" resolution="1280 720" output="rgb"/>
+      <camera name="depth" pos="0 0 0" quat="0.5 0.5 -0.5 -0.5" fovy="57" resolution="848 480" output="depth"/>
+      <site name="imu" pos="0 0 0" size="0.003" group="3"/>
+    </body>
+  </worldbody>
+
+  <sensor>
+    <framequat name="imu_quat" objtype="site" objname="imu"/>
+    <gyro name="imu_gyro" site="imu"/>
+    <accelerometer name="imu_accel" site="imu"/>
+  </sensor>
+</mujoco>

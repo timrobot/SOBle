@@ -1,6 +1,9 @@
 <mujoco model="console-table">
   <custom>
+    <numeric name="diameter" data="1.513533"/>
     <text name="console-table_visual" data="console-table.glb"/>
+    <text name="console-table_pose_class" data="box_upright"/>
+    <text name="console-table_z-symm" data="flip"/>
   </custom>
   <worldbody>
     <body name="console-table">
